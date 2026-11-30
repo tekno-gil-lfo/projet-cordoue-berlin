@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyage Cordoue – Berlin 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Jost:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a split "two-countries" home, then one view per menu item; Spain = red/gold, Germany = black/red/gold, the school's navy holds it together. Single light theme by choice. */
+:root {
+  --ink: #16213A;
+  --navy: #1F3A5F;
+  --paper: #F4F6FA;
+  --card: #FFFFFF;
+  --line: #DCE2EC;
+  --muted: #5A6478;
+  --es-red: #C60B1E;
+  --es-gold: #F1BF00;
+  --de-black: #1B1B1F;
+  --de-red: #D40000;
+  --de-gold: #FFCC00;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --bh-paper: #ECE6D8;
+  --bh-blue: #2349A0;
+  --font-bauhaus: "Jost", "Futura", "Century Gothic", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --radius: 14px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+img, svg { max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); color: var(--navy); }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+a { color: var(--navy); }
+:focus-visible { outline: 3px solid var(--es-gold); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- header ---------- */
+.top { background: #fff; border-bottom: 1px solid var(--line); }
+.top-inner { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top img { height: 68px; width: auto; display: block; }
+.top .title-mid { text-align: center; font-family: var(--font-display); font-weight: 600; color: var(--navy); font-size: .95rem; letter-spacing: .02em; }
+@media (max-width: 640px) { .top img { height: 40px; } .top .title-mid { display: none; } }
+
+nav.menu { position: sticky; top: 0; z-index: 20; background: var(--navy); box-shadow: 0 2px 10px rgba(20,30,60,.18); }
+.menu-bar { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding-right: 12px; }
+.menu-inner { flex: 1; min-width: 0; padding: 0 12px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.lang-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: .9rem; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.lang-btn:hover { background: rgba(255,255,255,.22); }
+.lang-btn svg { width: 22px; height: 15px; border-radius: 2px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
+@media (max-width: 640px) { .lang-btn .lbl { display: none; } .lang-btn { padding: 7px 9px; } }
+.menu-inner::-webkit-scrollbar { display: none; }
+.menu a { flex: none; color: #DDE6F3; text-decoration: none; padding: 14px 14px 12px; font-weight: 600; font-size: .98rem; border-bottom: 3px solid transparent; white-space: nowrap; }
+.menu a:hover { color: #fff; }
+.menu a[aria-current="page"] { color: #fff; border-bottom-color: var(--es-gold); }
+.menu a.cta { color: var(--ink); background: var(--es-gold); border-radius: 999px; margin: 8px 0 8px 8px; padding: 6px 16px; border: 0; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
+.view { display: none; }
+.view.active { display: block; }
+.section-head { padding: 40px 0 20px; display: grid; gap: 8px; position: relative; }
+.section-head.emb { padding-right: 150px; }
+.emblems { position: absolute; right: 0; top: 36px; display: flex; gap: 10px; }
+.emblems a { display: block; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 14px rgba(20,30,60,.18); transition: transform .2s; }
+.emblems a:hover { transform: translateY(-2px); }
+.emblems svg { width: 64px; height: 64px; display: block; }
+@media (max-width: 640px) { .section-head.emb { padding-right: 0; padding-top: 96px; } .emblems { left: 0; right: auto; top: 22px; } .emblems a, .emblems svg { width: 54px; height: 54px; } }
+.eyebrow { font-weight: 700; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--es-red); }
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 68ch; }
+
+/* ---------- hero split ---------- */
+.hero { margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; border-radius: 22px; overflow: hidden; position: relative; min-height: 360px; box-shadow: 0 14px 40px rgba(20,30,60,.18); }
+.half { position: relative; display: flex; flex-direction: column; justify-content: flex-start; padding: 30px 32px; color: #fff; text-decoration: none; overflow: hidden; isolation: isolate; }
+.half .art { position: absolute; inset: auto 0 0 0; z-index: -1; display: block; }
+.half small { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; opacity: .95; }
+.half .city { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; margin: 6px 0 8px; }
+.half p { max-width: 30ch; font-size: 1.02rem; }
+.half .go { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); padding: 6px 14px; border-radius: 999px; width: fit-content; transition: background .2s; }
+.half:hover .go { background: rgba(255,255,255,.3); }
+.es { background: linear-gradient(160deg, #D21428 0%, #A8091A 70%); }
+.de { background: linear-gradient(160deg, #36363D 0%, #232328 75%); color: #fff; text-align: right; align-items: flex-end; }
+.de .city, .city-hero.de h2 { font-family: var(--font-bauhaus); font-weight: 700; text-transform: lowercase; letter-spacing: -.02em; }
+.half.de .go { border-color: var(--de-gold); }
+.city-hero.de, .city-hero.de h2 { color: #fff; }
+.de p { margin-left: auto; }
+.city-hero.de { text-align: left; align-items: stretch; }
+.city-hero.de p { margin-left: 0; }
+.flagbar { position: absolute; top: 0; left: 0; right: 0; height: 8px; display: flex; }
+.flagbar span { flex: 1; }
+.badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 112px; height: 112px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.3); z-index: 3; font-family: var(--font-display); color: var(--navy); }
+.badge b { display: block; font-size: 1.9rem; font-weight: 800; line-height: 1; }
+.badge span { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .half { min-height: 0; padding-bottom: 150px; }
+  .badge { left: auto; right: 14px; top: 14px; transform: none; width: 76px; height: 76px; }
+  .badge b { font-size: 1.25rem !important; } .badge span { font-size: .6rem; }
+  .de { text-align: left; align-items: flex-start; }
+  .de p { margin-left: 0; }
+}
+
+/* ---------- generic blocks ---------- */
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.card h3 { color: var(--navy); margin-bottom: 6px; }
+.card p { color: #2E3850; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 24px 0; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+.fact svg { flex: none; width: 34px; height: 34px; }
+.fact dt { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.fact dd { margin: 2px 0 0; font-weight: 600; }
+.ideas { counter-reset: idea; }
+.idea { position: relative; padding-top: 56px; }
+.idea::before { counter-increment: idea; content: counter(idea); position: absolute; top: 18px; left: 22px; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-family: var(--font-display); font-weight: 800; display: grid; place-items: center; }
+.block { margin-top: 40px; }
+.block > h3 { font-size: 1.4rem; color: var(--navy); margin-bottom: 14px; font-family: var(--font-display); }
+.note { border-left: 5px solid var(--es-gold); background: #FFF8DC; padding: 14px 18px; border-radius: 0 var(--radius) var(--radius) 0; color: #3B3420; }
+.note.blue { border-left-color: var(--navy); background: #E9EFF7; color: var(--ink); }
+
+/* liaison steps */
+.steps { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; }
+.steps .arrow { display: grid; place-items: center; color: var(--navy); }
+.step h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.15rem; }
+.step ul { margin: 0; padding-left: 1.1em; }
+.step li { margin: 4px 0; }
+.step.y3 { border-top: 5px solid var(--navy); }
+.step.y2 { border-top: 5px solid var(--es-gold); }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } .steps .arrow { transform: rotate(90deg); } }
+
+/* subjects */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.filters button { font: inherit; font-weight: 600; border: 1px solid var(--line); background: #fff; padding: 6px 16px; border-radius: 999px; cursor: pointer; color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.subject { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: start; }
+.subject .ico { width: 76px; height: 76px; border-radius: 16px; background: #EEF2F8; display: grid; place-items: center; }
+.subject .ico svg { width: 56px; height: 56px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #EEF2F8; color: var(--navy); }
+.chip.c-es { background: #FCE6E8; color: #9E0A18; }
+.chip.c-de { background: #FFF4C2; color: #5C4A00; }
+.subject.hide { display: none; }
+
+/* city pages */
+.city-hero { margin-top: 24px; border-radius: 22px; overflow: hidden; position: relative; color: #fff; padding: 34px 34px 0; min-height: 300px; display: flex; flex-direction: column; }
+.city-hero h2 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.city-hero p { max-width: 60ch; margin-top: 10px; font-size: 1.05rem; opacity: .95; }
+.city-hero .art { margin-top: auto; display: block; width: 100%; height: auto; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.day { display: grid; grid-template-columns: 74px 1fr; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.day .num { display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: #fff; }
+.day .num small { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .1em; opacity: .85; }
+.day .body { padding: 10px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.slot { border-radius: 10px; padding: 8px 12px; }
+.s-m { background: #FFF6D9; }
+.s-a { background: #FDE9E3; }
+.s-e { background: #E6ECF6; }
+.day .body b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 2px; }
+.day.partner { border: 2px solid var(--es-gold); }
+@media (max-width: 760px) { .day .body { grid-template-columns: 1fr; gap: 6px; } .day { grid-template-columns: 56px 1fr; } }
+.es-day .num { background: var(--es-red); }
+.de-day .num { background: #2B2B31; box-shadow: inset -3px 0 0 var(--de-gold); }
+.act { display: flex; gap: 14px; align-items: flex-start; }
+.act svg { flex: none; width: 44px; height: 44px; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.checklist li { padding-left: 30px; position: relative; }
+.checklist li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--es-gold); box-shadow: inset 0 0 0 5px #FFF3BF; }
+
+/* money */
+.bar { display: flex; height: 64px; border-radius: 12px; overflow: hidden; margin: 14px 0 8px; font-weight: 700; }
+.bar div { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 10px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.bar .a { background: var(--es-gold); color: #3B2F00; flex: 150; }
+.bar .f { background: var(--navy); color: #fff; flex: 550; }
+.legend { display: flex; justify-content: space-between; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.pay { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+.pay div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; }
+.pay b { display: block; font-family: var(--font-display); font-size: 1.35rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+.pay span { font-size: .85rem; color: var(--muted); }
+@media (max-width: 560px) { .pay { grid-template-columns: repeat(3, 1fr); } }
+.pot { letter-spacing: 2px; font-weight: 800; color: var(--es-red); }
+.pot i { color: #D9DEE7; font-style: normal; }
+.cal { list-style: none; padding: 0; margin: 0; position: relative; }
+.cal::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 3px; background: var(--line); }
+.cal li { position: relative; padding: 0 0 18px 36px; }
+.cal li::before { content: ""; position: absolute; left: 2px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: #fff; border: 4px solid var(--navy); }
+.cal li.big::before { background: var(--es-gold); border-color: var(--es-red); }
+.cal b { display: block; color: var(--navy); }
+
+/* form */
+form { display: grid; gap: 18px; }
+fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: 18px 20px 20px; margin: 0; display: grid; gap: 14px; }
+legend { font-family: var(--font-display); font-weight: 600; color: var(--navy); padding: 0 6px; font-size: 1.1rem; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+label.f { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
+input[type=text], input[type=email], input[type=tel], textarea, select { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #C4CDDB; border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+textarea { min-height: 90px; resize: vertical; }
+.opt { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.opt:has(input:checked) { border-color: var(--navy); background: #EEF3FA; }
+.opt input { margin-top: 4px; accent-color: var(--navy); }
+.opts { display: grid; gap: 8px; }
+.err { color: var(--es-red); font-weight: 600; }
+.btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; cursor: pointer; background: var(--navy); color: #fff; }
+.btn.gold { background: var(--es-gold); color: var(--ink); }
+.btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+.actions-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#recap { display: none; }
+#recap.show { display: block; }
+#recap pre { white-space: pre-wrap; font-family: var(--font-body); background: #F4F6FA; border-radius: 10px; padding: 14px; margin: 12px 0; }
+
+.next { margin-top: 44px; display: flex; justify-content: flex-end; }
+.next a { text-decoration: none; font-weight: 700; background: var(--navy); color: #fff; padding: 12px 22px; border-radius: 999px; }
+footer { background: var(--navy); color: #C9D5E8; text-align: center; padding: 22px 20px; font-size: .9rem; }
+footer .tri { display: flex; justify-content: center; gap: 4px; margin-bottom: 10px; }
+footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAD5AggDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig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3/8AiK6qigDlf+FYfDX/AKJ54U/8FNv/APEUf8Kx+G2Mf8K98K4/7BNv/wDEV1VFAEFnZWenWEVjp9pBaWsKhIoIIxGkajoFUcAewqeiigAoIBGDRRQBlw+GvDlvcLcW+gaXFKpyskdrGrA+oIFaZUMpVgCD1B70tFAGP/wiXhX/AKFnR/8AwCj/APia0ZbKznto7ea0gkhjKskbxgqpX7pAPTHb0qeigCK5tbW9tXtry2iuIH4aKZA6t9QeDUgAAAAAA4AFLRQBDLaWs9xDcT20Mk0BJikdAWjJGCVJ6ZHpU1FFAEMNpaW8001vbQxSTNvleNApkOMZYjqcetJHZWcM880VpBHJcEGZ1jAaXAwNx78cc1PRQBFbWttZ2qW1nbxW8CDCRRIEVR7AcCkS0tIryW7jtYUuJgBLKqAPIB03Hqcds1NRQBFb2ttao6WtvFAruZGESBQzHkscdSe5pIbS1t5ppre2hikmbfK6IFMjYxliOpx61NRQBl6l4b8O6zewXmr6BpeoXNvzDNd2scrxd/lZgSv4VoyRRywtDLGrxsCrIwyCD1BHpT6KAIora3gtEtYIIooEXYsSKFVV9ABwB7VENN05dL/sxdPtRZbdv2YRL5eOuNuMYq1RQBkx+F/DMMySxeHdJjkRgyutpGCpHQg44Na1FFAGdq2gaFr9ulvrui6dqkUbb0jvbZJ1VvUBgcGr0MMNtbpb28SQxRqFSONQqqB0AA6Cn0UAQ21pa2cJhs7aG3jLFykSBBknJOB3JpLezs7QSC0tYIBK5kk8pAu9z1Y46k+tT0UAZL+FvDEuvDXJPDmkvqinIvms4zOD6+Zjd+takkcc0LxSxrJG4KsjjIYHqCO4p1FAGOPCfhYEEeGtHGOmLOP/AOJq7faVpmpxpHqWnWl4kZyi3EKyBT7ZBxVuigDPstC0TTbk3GnaPp9pMV2mS3t0jYj0yB04q3Ha2sV1LcxW0STTY82VUAaTAwNx6nA6ZqWigCEWlqt816ttCLlkEbThBvKg5CluuM9qmoooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9k=" alt="Lycée français d’Oslo – Den franske skolen">
+    <div class="title-mid">Projet de voyage scolaire • 2027</div>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbgAAADnCAYAAABsZUMlAAB9/UlEQVR42uydd3gc1bmH35nZXrTSqvdmuVdsMMYYY8D0EmogIYGQQAohBchNISEECDUkIaRBAqEk1EDoHWNsDBgb9y6r977aXqbcP1aWJVu25Ypszvs8vrmsZqecnTm/+b7zFRAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEgv1FGu6GhmGUAMeJIRMIBALB58g6SZLWDGdD017sdC7wqBhbgUAgEHyO3AUMS+DkvdipJsZVIBAIBJ8zieFuKIuxEggEAsGRiBA4gUAgEAiBEwgEAoFACJxAIBAIBELgBAKBQCAQAicQCAQCgRA4gUAgEAiBEwgEAoFACJxAIBAIBELgBAKBQCAQAicQHFw03WDB+mZW13WJwRAIhMAJBEcO4bjKJX9ewN0vrRaDIRAIgRMIjiwURUaRJTEQAoEQOIGAL2YjRIFAIAROIBAIBAIhcAKBQCAQCIETCAQCgUAInEAgEAgEQuAEAoFAIAROIBAIBAIhcAKBQCAQCIETCAQCgUAInEAgEAgEQuAEAoFAIAROIBAIBAIhcAKBQCAQjHhMYggEAoHg4BGLawRjCaKqjqbpKLJEVoods0nYF0LgBAKB4DCh1Rdhc7OPlXVdbGjsYUtHgC5/hJ5QnGBcJaHpmGSJ8gw3l8+p4NpTxmE1K2LghMAJBALByGNTs4+31jTy5ppGVtR10d4bAVVL/lGSQJaS/7utT5MBK2s7WFnVxuItbfznO3NxWMVULAROIBAIRgBxVeeNlQ38c+Em3t/USigUTYqYIicFzWLafTNCWQGTwotLKrmvyMuvzp8mBlUInEAgEHy+vLy8jrteWc3HW9tAN8Ak717QdodZ4eFFW/jBaRPwOCxicIXACQQCwaGnoSvEjU8u5dlPqpLCZlZgf5fPZInmnhD1HUEmFXvFIAuBEwgEgkPLextauOahRVS3+JLWmnLg9m0AqqaLQRYCJxAIBIeWV1fU89W/vo8/HIMDHQxigMduIc/rFAONSPQWCASCQ8ay6k6+9veF+MNxMCkHI1qFC6eXkJ1qF4MtLDiBQCA4NASjCa555EN8gWhyve1AohsQV5k8KpvfXDRdDLYQOIFAIDh0/GPBZlZtbdv3CEldB80AwwCkZHoAgCyR5rRy7vEV3PHlo8kR1psQOIFAIDhUhGMqDy3cBPJeruIYBiQ0UBTyvC4mF6QxvjCNigw32WkObBYFi0mhIiuFokyXGGghcAKBQHBo+aymk80tvckct+GGQiZU3G4b5xxbzqWzypk1KouMFJsYTCFwAoFAMHL4tLoDI64OL2pS05EkicvnjuHn50xlXEGqGEAhcAKBQDAyaegMbl8z24O45Xoc/PHrs7jk2DIxcELgBAKBYGQTiCQYTiRkdqqD1248jWmlGWLQEHlwAoFAMOIZjvGGpjOjOEOImxA4gUAg+IIKoUAInEAgEAgEQuAEAoFgBFhmwoJDBJmMBJY1+WkPxTmtPB2TIm5LwcjH0A003SChG9sfWFnCrMiH/cxq6AZxTWfbpVkUCUU59O/bqqaT0IydPh845rv9vm4QiWvsXQs4CdMhvtaRMt5C4A4CW7rC/GpJPb88tlCIm2BE0ROMUdcRZEu7n/o2P1VdQTqDUfyhOMFogmhCJxhX+7d3mBVSbGa8KVbyUp2Mz0ulIieFsXmpFHqdSPLIur8jcZWGrhDrm3xUNvnY1O6nozdCTzBGTySO2jfjplhNeBwW0j12Sr1ORuelMi7XQ0Wuhwz3gU+WXrC+mScWVbK2sRt/XBv0viBJ0Nwb2XP9SZPMB1vbmHrT//aqNY7HamJsXipXzKnglEn5B/S6YnGNus4gG5t9VLb0sr61l47eML5gnN5ogrimI0nJ8U6xW/Cm2Cj1uhibn8r43FRG5aaQ7rYJgTscqPNF+bChl+qeKMdmu6nxRfHaTGS5LLy6pQtZSr4Ry5JEXNNRDYOZuSlMyE62rnizshurSWZe6eDEzY5QnMX1vfhjGrIE4zKdHJ3n7v/7po4QDf4Y88t3bmC4ui1IVyjBSWVp/Z+taAnwbn0vmm4wPcvJSaVpmPomqnpflFequumKqYxOtXP2KC8ui0J3ROWdqm5ierLWnWZAodvCKX3HXNkSoKo7ytmj07GZt7+pBWIqr1V2MynLyYQsZ9+2QdZ1hDCM5GSjGTC3yEOZ105jb5SPG/2cWZGO07L9gV9U6yPTaWZcppMXNnXgj2oosoRFkYhpScsj12nh9ArRxHEg/kiClTWdLNzYwpLKNjY1+2j1R0jE1L6ahQNmWYnBNQy3zZAYoPf/B5gUPE4rY3M8zK7I5vQpBRw7Kgu33fy5XGNzT5jFm1p5e00jn1R3UN0ZIBpJJGszDrw2SRp8XYYxaAxki4nsFDuTC72cND6PUyflM7nIi7wfIm4Y8OsXVnDHiyvQ4hrsyhqWpcHnNxSSRDiWYEtzz163yFle2cZTH23l5+dO5TcXT0eW9v2a2nwRFm1q4c3VjXxa00FVR4DIPo53ToqdKUVe5o3L45SJeUwuSkc5jI2CI1rgljUH+MWSek4o9CBJsM4XId1uxmpReL3ehyJJVPdE8MU1jsp2kdANsh0WJmQ7afLHuO79auwmmYU5k/AOmCw+bPTzow9quWpcJlHN4P6VLXxpVDo3zS5EliQW1Pl4eWvPkAL3YlU3nzUH+wXu6Q0d/HZpA6cXpWKSJV6s7GJOkQeTrLC6NcjVb21lcqaDIreV17Z2c0yuC5fFTl0gxg8/qGVWnhubSSahGxyd5ewXuKc2dvDnVa285jQxr2S7mL5d08MVb23l5lkF/QL3TGUnz27qZGauu9/tMtprp8xrZ217KLm9P8bPZhX27+dvq1o5Lt/NuEwnHzQHaAnGCSc0VreHmZnrRpJgUrqd00d5v/ALFXFV58NNrTy3rIZ31jVR1e6HuJacRJW+iXQ/q9X3hmIsrWxl6aYWfv/mWkbnePjS9BKumDOK8QVpB98FZhi8v6GFRz/YwhvrmujsCSUnT0Wm701yr5f8dQNafGFauoK8tbKOX9ksHF2awVeOG8WFx5SQ7dn7IsX/WbKV2/67PHleB6K3m9T3G+71zCuj6Qa3v7CCUTkerjihYq93sXB9M48truTNtY20dh+Y8W72hWnuCvLGijosNjMzSpLjfdHM0n0abyFwBxHdMJiU4eCJs0bv9Ldnzx0LwB8+aeTTtgBPnTNm0N/fq/MxJs2OP66xuMHPeaPTB70F5jgt3DK3BIDTan188+2tfGtqDrkuC4osYd7FTW8a8DdNN3hwVQs/mJrL1dNyd9r2kXVtjM1w8M8zRw+5r1SbwkOnlpPptOz0t1BCpzzVxitVPf0CZxjwalUPM7KchOPbOwhrBpxYkMIjQx5HYlSqjac2dnB6aRpTc1z96wjbXqTvP6ms33K94vVK/nXGKNxWUUMA4O21Tfzq2WV8WtMJap/FIMsHvnGmLIGs9D/RW1p83PPiCv767nrOn1HCT8+ewoTCgyN0r69q4L7X1rJgU3Oy0LBJOTDtZbZZHXJyX3FNY8nmFpZsbOauV1bx3ZPGcfXJY4ftwowlNH7/xtrt4/V5I0sgw+/eWMslx5ZhtwxvzN5e08i9r63lvQ1NGAd1vHU+2tLKR5tauOuVVVx94liuPXX8YeXClL/o0VCaYTDUevJrVT1cNCaDk4s9vFLVtdsd90RVMmwmHKa9H06zLFHdG+33Ng3Eqsi0heKEdrOILe/iCjujKueUprGsNUhXOFmVYWt3hMZAjLkFKfREEztcjrSLRXSdiRkOzixN45cf1g25IM+AhXkDiGsGAnh5eR3n3/c2n25tT05mFtOuXWIHmj4LJRhXeWLhZo77zcv8+r8rCMfUA3aI2o4Alz2wgLN+9xYL1jUmHwqL6eCJhyQlJ3OLiYauIL94ainH3/IK/11aM6yvN3SH2dC6FwWUOTS/U2VrL3XtgT1uWt8Z5Kt/eZ8z7nmTd9c0YBzC8W7sDvHrZ5dx3C0v88zH1ULgRsa9I1Hrj3HLB7Xc8kEtN71fw7q2EHteu4tQ1RvhzPI0zh3lZXlriPbgdkGQZYmuSIJff1DLd97cyq0f13P3CSV4bKa9Pr+fHFPAC5XdXPC/Dby2tRtjgNp+e2oOgbjO6c+t5+HVrQQGTE4SENMM7vi4nls+qOUX79fwTnVPv7uoN65xXK4bmyKxsL43OeFu7WJ8hoMyr52OqDZIZFd3hLjlg1p+/UEttyyqpS0Y73fVxzSD64/Op94f57G1bUK5GF7wyA+f/IRwPHHgm2Xu7SRlNeGPJrj1uWWcee9bbG3z7/du31rdyNzbXuXpDyu3u1ilQysMWE1sbvFx8Z/e44ePf7zHaEZV09F0fcTdK5puEIrtvjTYu2ubmXv7qzy5aAu6xOc23ltaern0zwu47rGPicRVhMB9nhhJl6DXZsZrN5NuN2Mx7fmueLeuF7tJoSWcQDWSk/zixt5B6w1mWaI01cbkDAf5LisvbOkkktD2+hTnl6Xx+oXjGZ/u4Ib3a/j+O1VEE8mHsDzNzqsXjuPSsRn8fXUrF7y4iUZ/bJDIpVpNfddmwt4XTBJXdeKqTq7bygmFHl6t6kbTDd6u9XF+X7CIf8C5GiTDhr325Dh5bWaUvrdCSZIIxTUyXRZ+PrOA3y1voskfwyx/wRfW9sDiTa3UtvQm34BHxJOeFLoP1jZy+l1vsK6+e5939diHWzn/j+9Q3xlMulo/z1vBJIMMf3ptDZf99X38u6khmeqw4LFZhvSWfJ5zlMNiInM361vPfFTFeb9/i9r2QN94S5/zeEv8+fXVXPG3DwhFE4g1uM/rzcgwKHBZ+MHMvQvFfbfOR1jV+Pn7NUhScj9v1fRw4diM/rWsFKuJK6fkAHDh2HROeGodp9X6OLsifa/Ps9xr5/a5JVw2LpNzX9zIWfU+zuwLFvHazVw7PY+vjM/ivBc28PDqVn49pxgDsCoS35ueR7pjcLRcVNOJazp2i8x5o7xc/fZWFtb6UHWD4/JTeLu6B13T0TQDRZFQdYNxXgc/OCZ/N82JDS4Zl8F/t3Rw79LGQRGVgp2p6Q6NrIl0G1YTVa29XHD/e7z78zMpynCyt+tt3/7nImIJbeS4+vqs1Jc+3so1FhP/+fYJQ+Z45aTaOXlCPs8u2gw288g494TG8dNyKPA6d7He1sQ3/7GIcFwdQeMNWM0899FWTCaZx79z4ohNvxKVTHag1hdlbUeIf546ipcuGM+L54/n3hNK+LDZT2sgvkO4dpIUiwmzIhFS9UEvzHvLhCwnGXYzXZGdTf80u4kJ6XY6w4mdIn13JKLqRFQDi0lmQqaTDJuZu5Y2ckJBChaTjMMsJ608Td+r8GpFlrj1+GI+aPTzWVtQWHG7wTOSg2zMCpWN3Xz30SWoe3EPNHaFuOaRD4ltC68fceJt5plFm/nzOxt3ucltFxxFUbYH4urn/wISV0lPdXD7hdOHTH1o7gnzrUcWJ92XI3K8TTy1aAt/emudsOA+J+ufpkCcFzZ29IfBFrgtHFvoYWAlgoFBES9VdpFuMzMp29Wfi3ZCkQeLLPNmTQ9XTs5GB3piKosa/UTiGv9e347HonBi334NAxr6jiv1RSmWpdo4Ks896HihuMZ9SxuZku0kw2Hh5couNE1nbmEKAH9d3ozdLDM208nKlgALGvz85ZSy/mME4xovbu4k3WFCN8Bpkplf7iWY0AmqGjaTjCJLzClI4bdLG7n7xBIgmSzsj2vENB07CroBW3sivLipE70vp25ipoNxmU40wxgkhBMynXxtfCY//bCer4/L3CnMOKbpI9JwOdQcXZaJ1W4mpmrDdykZRnIQ+3Ib92i1yNLw8rV2MTm9/lktz31Sw2Wzy4f1ld+8tIqmNv++R4AaRvJh0A12qS7bwu6lfQzGMcnc+uJKzpteTEmma6c/j87z8PINp/LdRz/i48pWUPWhj2NShveWqhvJ6Ni9nZgUmRnlWfzh68cxrWRor89tL62ioaV3ZI+3Web2l1fxpRkllGW5hcAdSkpSbUzMdvJiTTL4Iq4bHJftGiRwYzMcmAaY/nHd4JqpOf3iBuC0KHx7Sk6/hVbssXJUlpO/fNaMSZYY77VzxwklZLuS4fqjvQ7GZw04rmYwv9DDUXluxqc7sMnJ4ymShMOi8Ni6dhK6QVGKlcfOHE2RJxmGm2E388LWLp7f0kWazcQDJ5dxSmlan+tS4dTSNBa1BvoXqrPsZuaVpmFRZM4r9+IxJ3/eC0anowCT+vLeclwWTihO7Z8YZ2Q7aQnFeaG6u/98FUViXKaTfLeVuUWpg+bQa6blUhuIU5Jq2yFtwcSppWlYFeEYGF+QxoUzSnjyg924w3QDND05EckyLoeFjBQ7JV4HXo+DXLeNdIcV57bgJQniCY1mX4Ta7iCVrX7qO4PEo/Fk6sHeurAk+OPb67loZinmPXy3qs3P0x9X7X3AjGEkRQRwu2yMynJTku2hJNVBlsfWn+AcjCao94Vp7Ayyuc1PU3co2VFbkffOepFluntCPPzBFm676KghN5lSks7CX57F4k0trGvoIRrXBt3fkiTxzNJqPqvp2P2xdZ2xuWlcNadi2C91hgFWs8KEglSOH5uD3TL0FFzTHuDJj7aCZf/GuzzLTXl2CkWpTjJTbCiyhCQl+901+sLUdQbZ1NpLc084adXuw3j39IT5x/ubufPLMzhsuz0YhnE58IR4Nz94ibLSLt7EDd0YcSWYDmcC0QQVNz7H/LG5PPH9eQftOE09Yc763VusrmxLCoMsbX+rBlLcNqYXpXPc6GxmVWQzNsdDVpod9zDXh0Ixla0tvby1ppGnl1azsrYzuf/hBrYYBooss/TX5zK9bPc9ze5/cz0/evTDZFj6cCfahIbDaWX+xAIuPrqEWRXZFKY79yimvlCc9Q3dvLqynueW1VLV4utLih/mxKvqTCxJZ/lvzsO6jxGs3/nHYh58b8Purzehcd70El688dQDfu/89Z0NXPvw4r0eb7vDyikT8jn/6BLmjskZ1nh3B2Osb+zhtVUNvLCshsrmvR/v8UVePrv1PGyWQ2Iz3SZJ0s2iFuVhhLQbN5MQt8OT/DQHb//0DO56aRWvrqynJRAlzW5mRmkmZ00t5KQJeZTuh1vHaTUxpSSdKSXp/OD0ibyxqp7fvrSKz6o6wCwznFJTWizBsuqOPQrch1tah/8+rOnIsszlc8dww5mTmVy8d+XaUp0WZo/NYfbYHH567hSeXFLFXa+uoaG9d3gTviKxtc1PbWeQMbmefRpbdZjFljX94DjkP9zctjd5BsiyzGUnjOH6MydxVMneBbp5XVbmjM1hztgcfn7OFP69ZCv3vraGurbhj3dVe4DajiBj81OFi1Ig+KKQlWLj9187llsvno4vHMdpMZHmsh7w49gsCucfU8r8yQXc88oa7n51VXKtdxgvR5UtvXusRF/fFRrempSqUZiZwl+uOI5zjira7+tKdVr53qnjOWd6MT964hNeWDoMN6kkEY0maNwPgfu8YweqOgLDG++ERlFmCvd/fRZfmlG838f2OC1ce+p4zptRzPX/XspzH28d1njHYuqIFDixWCIQHAJcNjMFXudBEbcdj3PrxdP593fn4bSY9hysAvgiiT2WuAqE48MoC6QzuSiDd392xgERt4EUpjt5+rp5/OjMyUjDqZRjgD8c53Bdrggl1D1bzJrOpJIM3v75GQdE3AZS4HXy9Pfn8aMzJiENJ9LWMIhpukgTEAgEB58LjimhIN0Fw3Ch7cmTqRsG+jCEEk3nG3MqGH2QrCazIvO9+eMxW4cn3BzpDVdVnS/PKj9oVqosS3z7pHFYh/miJIk8OIFAcCjQdeNzqXghHYIGpWJFevDLx8Ee78MZIXACwRFIQ1cYfyR+yF+rRQ6kABFkIjhSCcQ0Fjb0MiPHRa7LIgaEQ9dItbKll5W1nSza0sY765po9YWT+XECwX64KSVJNDwVCFB1gx8vqCauG/1VXQQHh+5AlA1NPpZWdfBRZTsr6zpp6A6hbqtKP9xKHAIBuw9asphkInEOy8bFpiO9k/Ly1iD1vVFkSaIi3c6ULGd/9QTDMPi0JUhVdxiX1cQxOW5y3NutjnBCZ017iAqvjfQBHb2bAjF8UZUJmU4qeyIkNIPxGY5Bx27wx+iKqEzNdlLfG6MhEOt33+hGsrhxptNMRzhBtS/KUdmuQU1SN3aGSbWbyLab+awtSFQz+hpAS2h6spxWqlVhcpaTrT0RJJLdBwaytj3Ehs4QZllmWo6L0gGVR3TDYGVbiGyHmYKU7ZF9XRGVhkCMKVlOJKAxEKc1GGdGjqv/BjeA1e0hCt1W0u0mIgmddZ0h6vu6DHx5XCZVvgiTB4y1YP9o6QmzrrGHpVvbWbKljXVNPTT2hCGhDi7bZTF9zmUu5YNcblIU+R5cUezgjrfNrBzWa55HrMCtag1y/cIaOsMJRnlsRDU9WYLnvLG4LAodoTg/fK+GdZ0hxnvtNIcSdEZVbj++iAvGJJNeq31Rzn5hA2eUpvLYWaP7J+un13Xwdl0Pb106ibere3hwdSsffnUKKdbtD99PFtZgkWUeP3s0D69u4R/r2ynu64Qb13R+O7uI00d5eb++lyvfqOR3JxTzvel5/d//+eI6zihL48rxWdz2YT2tUZW4ptMRUcl3WdB0ODrbyd9PH8V9S5vQJYkHTyvvr3H5s4W1vNfgY4LXQW9co2ZRlOtn5PPdo3L7Og4YXPVmJWlWE69eOB5XX0mgDxv93PlpA0u+MhlFknh+Sye/XFzPU2dV9HdK0A2Db7+zlV/MLOS8UV4aeqNc8vImvHYLKRaFmxbXUZ5i5bGzRg+rPZFgMAlVp7E7xLqGHj7c3Mqn1R2sbfLR5Y+Apg2uH2gZQY+wLLG8rouXltcdtLW42s4gCU0/PM2JgzDea+u7D+p4d/ijxHX9sB3uI1Lg6nqjXP76Fk4s8HDzOYVkOS1gGATiGk6zgqYb/HhBDU3BGK9eOJ4ij41oQueupQ38YEE1FWl2JmU5MTDwWBUWNfp5bmMnXx6fuT2suk/sTilJ5a5Pm1jeEuCkktR+6+3T1iB/nFfaX9txTkEKj50xesCbrtQfdua2KDywqoX5pWlUeO39nxuA1Szz3AXjMAxYUt/LdxdU899zx5LlNPcLriQNLvN11ycNvNfQyzPnjGVSlhNNN3hiXTv/t6iWEo+VM/pa8djNChu6wvxlRQs/PbZgQA3f7fuSJAmrSeK3SxuZlZ/S35pHkbb3ADdIfucfp5UzPt3Rvx+LqEk5LNp7I2xs8rGytpNl1Z2sb+5ha0eQUCgGut4naHJS1BTTSDYneHTxFh79YDMHNUzzUHVFH+mYFZ76aCtPfVh5CMZbEgI3UnhoVSsus8J9J5Vi3VaHTZJw91XlXtUaZEFDL8+cPaa/sLHNLPPzYwt5s8bHY+va+d1JpRgkxefEPDe/XdrI3CIPOX2BE1LfzD4qzc64dDuvV/f0C9x7tT4cJpm5A9ahLIqMbYiacKpuMCnTgdei8KsP63jynDHIA8QD6C9ebDUlP7ebh94XQJM/xn82dnLr8UX9xZUVWeLKydm8Vt3NP9a0cXqZd1uFHa6amMU/1rZyRmkak7N37kmV0HVOyE+hO6py99JG7ukT7aGeg1SraZfnJWCQ63xVXRcL1jWxcGMrqxu7kwEh26rSy31iZpIPv0Dnba5SgRhvIXAchCoA8FFLgPnFnu3itgOfNAfw2s0clePaoYOIzHG5LtZ2hrZPRprBtybnsLwjzG8/buCB+eWDgqIVWeKs0jT+vbGDSELHbpZ5uaqb+cWpePqqwJtkiWpflH+saetf+zu73Euey4IBmBSJX80q4vQX1g+yFIe6tm1F6HfFZl+UhG5wXN7ONQ5PLk7lgRUthBIaZkUiouqcPSqdxkCcXyyu5ZULx+/0oqYbyaar35+Wy+Wvb+GCinSOLUgZ8tj/3thBrtOCphuUp9mYX5wqnrCBv02zj6c/rubFz+pY29SDFk1sL2o7AtbPBIIjTv+PtAuKqTqhuE6GbdeThS+enOCH6kLrsSrE+tpNSEhohkG6w8xtxxfx3JYuPm709wvnNp2ZX5JKezjBxq4QTf4Yq9tDXDg6fdBLVlckwZI6H0vqfHxY10sgpg14ozeYlO3kWxOzufWTBrrCCUz76BIIxlQcJhnnEBXl3SYZ1TD6BXKbuN4yu4jVHWGe3tCBfYiXgpimc1JJKvOLU/nFh3WE4tqgl0apb1+rmgMsqfOxqNbHlo6weLr62Njk4xsPLeaYm1/ilueWsaq2M1mk12ra3mVAIBAIC449RlnJpNkUtvbGdrlNrsNMMKYRimlYHYMn9Fp/nEynpU8AkkoQVXXmFady3igvt3xUz7z8lEFz0uh0B2UeG+/V9pLrspDhMDMj1z3ICpyR4+LRs8bs9tyvPzqf16p7uG9ZE8o+ClyazYw/rtEeSZDtHpyHVheMk2oxYVOkfpGLawajvHaum5bLXZ828YOj8rDsMOFusxxvmV3Iyc+s59G1bdgGrK8ZfSJ317xSRnvt4qkaUE3kD2+s486XVtHVG06KmbDSDqk3R/DFTvKXj8QabicXeXitpoc6X3TIbeYUegirGi9Wdg36vL43yvuNfuYXeYb8xX41q5C2UIK363yDmnqaZIkzStN4p87HC1u6OLM0dYi1qD0Llsdm4jezi3h2cyebu8KY9+HNfny6Ha/NxDObOhicgK3y/JYuTipKwWKS2bEAz7VH5ZJuN/HPNa07Cdw2SlPt/OToPP68soWWYHyndlEiI2A74ZjKFQ8t4sYnPqIrHEtaa4fKUjPY3kj1i4oEDpt4mTiUmEegJ+KIjAj45uQcSlOsXPTSJp7b1MnmzjCrW4O8Vd1DQtOp8Nr5zuQcbvmogcfWtlHVHebDhmS4/ug0G5eOz+qfJxK60a9zBSlWrp+Rx9L2EKpuDJKsM8rS2NgTYUVHkC9VpO8037SE4nzQ0MsHDb0sqO+lqk98dWNw76mzyr2cUpzKup7ILpr17jxpaYaB1jeZpTvM/OSYfP6xto17lzZS2RVmRUuAb75RCRh8b1pu/0mputE/BzotCr+eVcQWX5TIgGrtumEMOuZVk3MoS7VR3RtlWyjMtnH6qCnQf40fNvqJJHS+qM1rr3viE/69YGPSYjvYD77R1xk8rkJcRZElCjNTSHVYv5gipxu4HFbG5qcJ1TlE4+10WBiX5xEuykNBusPMM+eO5b6lTdzzaSOyAYYEY7x2TijyYAZ+MasQr83E31e18reVLRjAcfkp/PzYgv58NrtJZkyafVC4+1fGZ7GwoRfLDubKmHQ7x+elYFUkJmYOjkYsdFt5r9HPzxfVAUmX5xUTs/jh9DxSrQolAxKtkeCmYwvZ3B3Bs0O7eqdFYVSqHWWHCTPPZR1kIV45KRuHSeavq1r476ZOkGBChoNnzxlLYV/UqCxBuceGw7z92uYWe/julGy29sb695ZuN1M84PysJplbjiuia0E1zr7v2hSZijQ7f1/VitTXtNphknj0jNEUeqxfuOf9qY9reOS9DUmr7SBNKOh68n8lCYfDQkmmm2nF6cwelcVRpRmMyUvl0gcW8Naq+j338+KIC1Plq/PGUpLpEuJziMb7yyeMpjQ75fDsytD3Vno58MThNvZRVccXSWAzK3ispp3caDFVpyeSwGlR+tMIdrSYTMrgsH3DANUwdjLJt3X3VYb4XN3hTVqRJEyyhG4YaDqDqphA8rhSX+WSQV3pdQPzDuezzcIyDXHcjlACm1kmdQh3TVwzMMnSTgZGXDOw9J2P1mfB7rjvhJaMIJX78vUSmoExwKcrIe10niOFQDRBxY3PMX9sLk98f94B3XcsoTHzN6+wuro9WS7rQFhnet8/wwCTQqbbRkVuKseUZTCrPIvJxV5KM907Vfk4/e439yxwcZVvnjyef149Z5ebhKMJjvrli2xu8cFwchs/L6tRNyChcdzEfF780XwyU2z7vKtvPbiIh9/fuPs104TG2dOKeeX/TjvgHQKm3PQ/1tV29aWKjOzxnj0+n/9dfwqZKYds/f02SZJuFrUoAZtJJse9ayvCupu/S9LOwtP/+RALTsouXFGKLLGrgjeyJCEPMf+Y5KGPaxnifEy7OW6Oe9cFj4fa146f7+qaBo6L1P8dsQi3qq6bdXVd+y5u2wStr1qH2WYmP8PBxAIvs8ozObosg4mFXnLTHIzMtCwJi6IMetk5JK4oWSLH4+DSmWXccPZk0pxfjELfiiRh/lzGWybHY+PimeX831mTDnojX+GiFAhGAKtrO9ESGliUvXsT7gsKsdgtlGe5mVmexfEV2UwvzaA8OwX3gFqoI5aExo/OnMxVJ4w+pNOtYYDNopDrdeCymb84N1tc49unT+R788Ye8vG2WxRyDoPxFgInEBxAOkPx4QdMa8l1NK/HwbHlmZw5pZA5Y3IYnevBZlEOy7j80gwXE4q94kY4ROOdn+4U4y0ETiA4NEjS8K22yUXpfOekcZw9rZDCDNcR0zJJcOjQxHgLgRMIGGFh1TkeO6/feBr56c7PX2wFAkSpLoFAwIFxLaW7bWQd5Kgzp90synkIhMAJBIJDK3A2iwnTQe6V93k0mxUNbjnELnEx3kLgBIIRKHJHonEViKnitz2ExOJivIXACQQjLBLFH04QP0xKmSmyjHk4Cd4mhT++vY6XlteJ3/hQFC42K/zjvY28sKxWDJgQOIFg5DSprOv088Hm1sPCXWgxKbgdlj3PurJEpz/Clx94j188s5zecJyD2QX908p2PtrUSv2A/o1Hitsx1W7Zs8zJEm3+CF9+YAE/f3oZvtBBHG9/lKWV7SzZ1EptRxARRSkQCHZpwcU1nSsfXMhdlx7DxceU4jjAdStjCY1AJH5AQiklGSqyU/h4Y/Oe34kVmZiuc+f/VvDqyjp+eNpELjimhDSndb9NmpqOAIs2t/LaqgYWb2qlzR/BMAzSnFYuObqU2y6ZsV/luUZS/cSxOR6WrG8ajnmNaujc9eIKXl5Rx/VnTuKCGSUHpLJIXUeQxZtbeWVFPYsr22jxhQGDVJuFL80o4Z7Ljhnx4y0ETiA4gOSm2IcnKrJMqy/MlX9byO9eW8Npkws4riKbsbke0t023FYzVrOMsgfXYCyu4YvE6eiNsLnNz5YmH6sbe9jQ1MPGFt8BK7R88oQ8Hl+4efj5CRaFtfXdfOuhD7jjldWcMbmA0ycXMKnQS3aKDdtuBD0SVfFF47R2h9nU2suKmk6WVrWzurEHfyDaX5MTSQJJoicU48G31rGu2cdrN56Kx3H4l+maNz6Xhxds3IvxNrGhsYdvPfgBd7y0itMnF3Da5AImF6WTnWLDvpvxDkdVeqNxWnvCbGr181lVB8tqOljd2EOvPzJ4vJHwReI8+t4GNrf5ee2GU0d0WTQhcAfDnA/GCSY0XGaFLJdFDMgXiKmlGZitJhKasefSnH3ita6hm3W1ndwny1isJlLsFjKcVhxWE3arCYfFhNUkI0sS6XYLOtAZjuGPJugJRGnzR+mNxInH1GSXgW37Hs662TA5bXIB2Rku2npCw99vX6Hg6rZe/vJmD395Zz1up5XCVAfpqQ5SrWbSHRZU3cAXTRBVNYLROL2hOG2BKP5IHDWmJidYWQJZHlqwJQnsZpasa+S+19dy60XTD/v76LTJBRRkumnsCu79eLf7+etb6/jrOxtwuawUpTrITHWQYjXjdVjQdANfNE5M1QlGE/QEY7QFowT2ZrxtZj5e18jvXl3Db788QwgcX4BV4a5QnDs/aeCNul6imo7HonD78cWcOUqU0vmiMKEglaNKM1m6qWX41tMAMYqrGp3+CJ294eQSzI6hltv+e5uVKEt9lsy2CU4+KNeV7bHzvZPG8etnlu69cA64vkA4zoZQDBq6B1yPtP1lQKLfMkNi7yxQs8J/PqriJ2dNPjxqd+6GDLeN7508nl88+cl+jXcwcnDH+9+fVPF/50wesVazCDIZAl03aPHHWN0a5PXKLhbV+eiNqruMdtrUFuT7b1Zy5+I6PmoK0B1XSTHJROIa71R1o4tyOl8YzIrMT8+cTH9jPPah/IgsJScoU98b9MB/FlPy37b/VuTtIneQ+dHpEzlqdA7Etf0KsEGRd7ieAddn2o9rkiXqu0PUdwWPiHvputPGc8zY3GQjW/ajnM1BHO82X5jGzqCIojyc+PuyJs58fgNfeXUzP1xQw1der+Sbr2/hD580MtQayHu1PtZ1RVjbE6EpquI0KUR0A79u8FKtj5sX19EWjIuB/YLwpRnFXH3K+P2bmEYgKQ4zj19zAvkZLkhojNRu6qp2ZLxQumxmHrnmBAqzPSN4vEd2PUwhcAOo7o7w4PJm/rSmjZZIgpBmEDaSaylLWoPc/Vkzf/usGYDNnWG2doW5/9MmNvuitEUT1IYT6IZBRNPxJTRMkkRUN/jPpk5qfFExwHxxCi7f/9WZXDZnNGxb0zhCmFDo5fkfnkJJVsrIE3DdIMNto8DrOHLGOz+Vl348n+Jsz8gbb8Mg1Wkh1+tECBwjuY2VwbvVPdy8qI67lzehGslu1QnD6HdV633h0r2RBD9+t4oLX9zIs2vbeb/JTyCeXG/rjWv9yyblLivnlqRxen4KdxxbgGJAfXcEXyRxyN4wE1qyWoYoR3josVtN/Ovbc/nhOVOTzW5VjZFb+3nvbpCZFVm89bMzOGlSQXLSHSlv8AmNrxxXTrrbdkTdS9NK0nnnZ2dwyuTCkTXecY3LZpaN6FQBIXBAvS/CLR/W8WZTLzEgqieFTepbY5OBWRkOHjqpjJBm8L/Kbvyqzr+3drGpN8o7Tb10RNX+7teyBAnd4OXabhpDcf69qZN1HSE+aw5w6rPr+cG7VQfdrI+pOqtbAsRVnZ6wcI9+HljNCn+8fCYvXj+faaVZybUrVQNj5Fg8JDSy9kEQRud6eP3/TufOrxxLhsuatFQ/r4lX0yGa4LSjirn5vKlH5L1UkZPCqz85jbu/OotMt21EjPcJkwu5+YKjEHlwI5jqngifNAU4p9xL5/p2VCCo6dhkGc1INoI3SRJ2s4JVlmgNxQnrBhZFwpfQ+4OPtoniNhrCCUwSVAdjOE0y7zX08mFrkJ6YyrkV3oNalFY3DBZW9yADEVXjoZUtfP/oAlzWXUdIRVWdFn8MJFBkiSKPDcGB4expRZw0Po+nP67mwfc3say6AyOuHtIAkX5TXjOSE6NJJsNt59ipRVw7f/w+C/jPzp3CJTPL+NOb63jykyo6ekLbA0kO1nUZJNMhNB1kmbLsFL5+fAU3nDXpiO7obTUr/N85k7loZikPvL2B/3y0lY7uYHKcTYduvEuzUrhyTgU/PnPSiI9W/cIL3Nq2EHcvb+LmmQWMTbVRHYhT7rGSazXzflsATQdNgtNK0/jdihZWdYaw9IXgytLg6gMDUaTkfRFSDdLMEp+2JyONzi/38uOj8w/4vbi2LciKRj+KWea8MRls6QhRlGrjz8uaOTrPjc28e2PdoshYTDIXvLiReYUe7ppXKpTpAOKwmrjqxNF8fc4oPtrSxgvLanl7XRNb2vxosUR/8ndS8PajmZsxQMx0oz8sXLGayPXYmZCfxtHlmcwalcXUIi95B2D9pCzbzR+vmMUNZ0/mxWU1PP1JDSvqO4mG48knQ5H2T8i3Xcu26zErFGemcMLYHL50VDEnTcgj9QAnG6u6kZzQNX23lszn0eC1LMvNHy6fyY1nTuT5T2v576c1LK/tJBKOHbTxLsl0c+K4XL40vYS543JIdVoRpbpgRK876Aa8X++jKZzg35s6OavMS0coTqU/xvstAVQDErrOtZNzaQzE+awjhN20d15dRYLWqIoBFNvNfHNiFs69rC7x9tZuNN2gNM1GmdfeL7AD8VhMfNwSIMdlJRBVmVXkYUmjn2Py3Jw6jDw8WYLKrgg9URVZrNkdvAdOkTlhXC4njMslHFPZ0OTj06p2llZ1sLGph5quEP5wnHg8kVz4xUiKlrQbQZPoz22SzAopDgtZbjulmW7G53qYXJLB5II0SjLdpLsP3sRUmO7kutMncu2pE9jQ2MOiTa18sKmFlfXdNPvChCLx7YKxq2sa+HlfiLvbZibbY2dcXhrHlmdyXEU2U0vSD7ioDeT0yQV8tLkVVZZ2eZomXef8GcWf272U73Xyg9MncN1pyfFeuKmFDza1sqa+m8buUHK89WGM98B8OEXGbTeTnWJnbF4qM8symTMmhynFB3e8hcAdYNoCcdoCcWJ9AR8ftwVJqDq1wRiyATHNQDcMipwWrpqUjWoYvFXfQ2VvDJO8d29GOqAAY712pmS7hvWdWl+UFn+MzV0RXqrqZlVHCA144dwxzMhP2Wn7ojQbvzmxFFXVcVtNlKYrpNnNlHqH31QzGNeYm+vmxZoexq118LVJ2UKRDrJVN6MsgxllGXxvPmiaTncoTnN3iObeMC1dIZp6I3SG4kRjCULRRH//L8MwMJlk3A4LHpuFAo+dHK+THI+d/DQH6W7bAa9vOVxkWWJikZeJRV6+d+p4wjGVpq4QNV1Balv91HaH6AnHCEYSg8L7FSV5PXaLiVyXjXyvg+xUB0VeJ9lpDpyH8HounV3OuTOKdxuAI0vS5zbG7BC1O6EwjQmFaVw7fzyRuEpjZ4jqzgB17QFqukP0hJLjLQ0cb1nG7TTjtJjJclrJ9zrJ9joo8TrJSj204y0E7gDR2BujLRRneq6bXLeV8yMJ6vwxVnSHaY8kSLeYqAvHsckSx2W5uPn4YnJTrGztiiTFcB+sfgkIqzonl6btdh1sIM9s7ODh1a3YzTLXH5VPYYoF1YBJuxHI7B3KgqU79s4/ftaYdFZ1hHh0Sxf1/hhvV3Vzcmlaf/CM4OCiKDKZKTYyU2xMIf2IEvKKPA8VeR6YlH9YnffhiN0yYLy/6B6TL8qFbu2KkOE0E05ofP31LXxnSg4VaXaOzXdjXy0TU3Uy7eZkYEgIVMPAaVHIT7Fw+4f1PLqhnbBmYNoHv7ZmQIHTwtRMB7oO8jA0riLFRkg3iCZ0Ht3Yzr9Or6BkL6yxfa1i/qNj8slzW4glNL7+RiV/OrmMS8ZlCvURCASIfnAjkM5Qgn+tbqW6O0JJmo0zilN5t9bH4+vbeWFzF6eWezmjMJUMq8LanggGENV08lOsPLaunTuXN9Gb0NlXQ0bVDSZkOBif7cKkDG8no9JsfGtcJsUuC5O8Dl7Z0pUs4HuQcVkUrpqSg0mWOafcS3maXTwlAoFAWHAjke5QnOXNAap6oxR5bHQEE9xwdD4buyM4LQqL6nxcNS2XE/Pd/GdtG9XBOBt9Uebmuvn+9DwCMZXNHWG2+KJs6o0OSv4e9iDLUNUT4d0tXcwtTxtWd+TJeW46Iwmequzi0olZ3L+siYn1vcwrTT0k4/bViVkcnesiruriKREIBMKCG2k8vqaNy1/ZwsQsF787qQyXRUEzDOxWEyeVpTE+04HNYiKW0FndFuKNBj+NwTiGbnByUSrpDjNui4LNJBGIayR0A20fyoLIkkRrROW1Ol9/kMDwatGZmJzu4KgcF/ecVMbR+e59Hov17SGa/LG9EGWJ771XzW8/aaDZHyOa0I+4OnUCgUBYcIclK5sD/G1lC8fnuHintodzyr08vrqVr03O5sWNHaxqCzEt383KtiDv1/sodFkYl+FgtkUhnNCw9LkS050WTixK5YWqHgpcFuKaTlMo0f93hlky6+KKNK4cl4lh7C7mezDH5Kdw6/FFWBSJYs++hXdv7Y7wYUMv969o4c45xeSn7H4/XaEEMU3n2Q0d1AXitIQTXPLSJjIdZh48bdRu+9sZQG9EJcWqIMtSsqC+MAAFAoEQuAOLwyzzrYlZVPVE+cmiOup7Y1T5InTHVIocZt5p7CUiwY+m5fCn1a3YLAq/npHPWzU9qJrOOQNyx04d5eW1NBu5biuBuMYvF9fxWm3PkPloDNlCReLlGh+nFKUyZS97O40fZlrBULy+tZvrFlQzKcPBX+eXc+wQ6QXb6IkkeGFzF39f00pU1fEnNHQM4hpsDcZY3R3hxcourpmWu0trbVFND7d80kCmzcQZZV7OG52OxyZaDgoEAiFwB5QxmU7GZDp5u6qHlnCC16q6KUuzYTXJnD46HcOsIGk6dy5rIt1q4pH17Ty9uZPuqEqew8ylE7IGuevGZCYrPqTYTPxweh7vN/aS0IdfLMDos6YCURX3IZj036/t4Vtvb+WskjT+elr5btf9qrojXPtOFZ+2h/ot00yrCbMsoRoGbVGVLJuJcemO3ebi5LitZDjMpJgVshxm3qv10RKKc92MA1+5RSAQCL6QAhdJaNy8qI4Um4lzytL46XGFtATjzCtJHRREEYqq5KRYUXWD80Zn4I+puCwKqTbTbl1xU7KdHJvt4r2mANZhuCpV3aDQYWK0147rEOXWvFzVw1ivnd+fXLbHoJZlzQE+bQ/i6KuwohmQYlZIGAbtEZV0q8I3RmcwaoCb1DAGi7tmGOS6LTx46ih6oirlfSkNkb56nQKBQCAE7gAQjGu8XNtDUzDO85s7eersMcwrSSWh6TywvJmvTsji2Y0dtAfi+BIaC5v8PHLaKBbU+ShPs/FxS4AljX6+Mz23f9IfbK1IzM1PYUGTf4/raYYBY1KsFLmtzCryHJLJviMU57OmALfOLcY9ILE8ENPQNJ3UvgTwxQ29/HVlCw2BOHaTMqi8WE0ojo6Bx6xwbnEaH7YGaYqoqMD1M/JwWRTu+LiBU4pTOXt0OnJfQepwQuN/mzr59vQ83FYFu1k0rBAIBELgDhjLW0N0RVSKXFa8VhPfeLOSiyrSsUqwsN7POaO8fNQcoDOcIN9h4cfT83ir1sfSlgDPV3XjMslkWBRKUqxcMH7oJOdj81OwyDJ7ChmRJHDJMl8dm9EvLAebF7d0kZtiYW7R4EoGj61pxR/XuHpSDlaLTLM/ztv1vZhkCfMOSX7Jmr/JOnz/rekmmND5uD2EqhssawuS77KwriPEwkY/xxd5SLWZMCsSJMCkSLxd3c2sPDfZbquohCIQCITAcQALKVtkiUtGeVnY5KfSH+PeFS0UOs3YzQqpVhMzct08v7mTsel2Lh2XyQ/eraI3riFLEFR1QqrOH1c0U+G1Myln50CPtkiCXLuZpkhil1bZtn5ylcE4xi6KtnLAu6IYLKzvJcNuHpSSEE7oPL+1mxSzQjjaSE0gRm9CZ0aGgzU9kV2ef6AvD25b/U2LIlEXiFHjjyHL4LQohOMaG9pD2Mwytd0R7lzehNdiwiJLXDstl2uOymU4kaZ1vgjFqfakUAoEAsGRLnAxVefFLV2sbgtyUkkqcwo8WPfg9jprlJf/WscwIdNJcHEdXRGVgKrTHFExwglWd4T40Yw8Tiv28M23tnJUvpt5hR5er/UhSxKxvmRuv6px0Sub+d0JxZwzJmPQMWbmurlqTDp/29hBR0xFGULldKDUYWZ0mp3lLUHOrNj3+oIJVWdTe4jGYJxjClJ2WWdSkiS+NzWHv61qpTUQJ8edXEv8oM7H6s4QJxd4WNsTYWtvDF9C4/hs15Dnvqs2QAPFzgC6Yxq3ftTA+429RFUdhyJjVmR6VR3NMLh7eRNNoTgpZpkUi4lvTMnGNMSaYJM/youV3Xx7ag5mRUReCgSCI1zg4qrOtW9v5X/VPUjA45s6GZVqY1qmk4kZdipS7czIc+OwKEQSGovq/azvCDGvyEOpx0aKVeGsUV42dYWpCSWIxFQMA657r5rHz6gg1WqiN6bxVk0Ptx1fTF1PlFdqfaTbks1NP+0M05vQ+PEHtTjNCieVpfWfm2okXXW5djPtMXWX4iBLEiZJYm5Byj6Pw0c1Pp7d3Mn7zX46oirXT83luzPycFqUIdo4GcwuTmVarpsN7SE2d4WZku3CY1WQJAlNN4iqOq3RBC6TTF0gxv7UrtQMg+erujH35b31qsmSZsl/EhHN4C9rWlF1gyybmblFKdjNCppu0OyPU9kbJdNuYnahhxuPLRBPpEAgOPIFrj0U5+8rW3mppgebSe53923sibCuK4wB2BSJyelOvjMlm1cqu1jYHCCg6jy9uZOYZjAu3c6cvBRSbCYi/hhlLgtFTktyZlYN7l3dyNklqbxb52NSmp2vTcnm1Tof35mcQ6HDzN2fNfNuSwB/QqN5ByHw2MxcNS2P3y9vSnaOl3Z0k0JM09nYG2VucSrHFe99Ze9QTOPZtW3cs7KZzriGSZaQZYm/rG1jSWuQCyu8fHViFpIkEUlotIUS1PdEKfHaSLGaiGs69y5tpCWq8q2JWczKdtETV5mS5qA9otIWTVAfSrC/S2QDI0l3NAZlCWyKDArEdJ3r36thayCG3SRzQq6b56t7iGo6Y9Ns/OyYAs6uSBdPpUAgONIFLsHzlV3A9rUrCTAPCIgwgBWdIa55txpFTloMZlmiIRwHoLkxwXsNvXx7YjbnjkrHH0nw363dXDY2A90kEdcMorJOe1Tjb2taaQ3FqfJHQZbI9NgYl2ojpOksaQvyv+puZuSnMDbDsX0tqjfK0vbgTgEammGQaUs2N51dkML0HPdeR08aBlR2hPjnhna6EzrWAW69uGGwqNnPoqZelrcG+fXxRfx1eTPnVKSzpCXAPZ82EtB0GoNxVAMims4dy5qwyhJFbitB3UAxDBRJ6u93eCjQDFjRnVzv601oPFvdjSJJ2EwyW3pjXPNuFb8OxPn2MNbsDjsMg84nX6Xr2XdwThlN7k+uRHG7xAwkEHwRBW5ilpN75xRzx9JGKgOxIdeCtgkeO3XRlvr6a4GBxNOVXUhbu0g3K/QkNH7+cQNmRUIG5L49t0Q1/rOlC4siY1Ek3HYTZ4/LJLGlk4/agnzQFOArr27mb6eUM7PP3bi8PUhUM7Cbtp9DQjeIqzrfnJ7FD4/O368mhut7ImwNxDArMom+mo7mvmCVEpeFrpjGIxvaObfcS7rNxMNr2niqshOzLKMZBrKUdBtaZAnNAKssMSvbyaKWIA1RdcixO9hsP+TgY1tkiYRucPPHDdT1Rjl/TDpH56UcMQ+af/Eyqr92K4ah0/3y+xiGQeFt14kZSCD4ogmcbsAdS+p5vbYHWZJg+OUbhxTBiKaDkYwklKRkkIRuJINAwECSklWnc+1mfjQ5h1PLvSQ0A5MEz1V2IyFxzfhMlrQG6Bmw3jZqh1YyumEwM9PJhaO8fHli9qBAmcdXt2IzK3zS5GdOkWdQpRR2EVX4r/XtGJKEZhhMzXCgSBIrO0PoBuQ4zDx4Sjm1gRgPr21jY0+UhlCs39LbsW+dLEHcgBdqfPjin4+47Y64ZnBMlpOwqvOn1a3ohsH0HDeyfGREVHY+8SaYTIz+329puvkRup94h7yfXYXidA5t8KkJDE1Ftu6+XZGRiGPoOrLVtvtnKhZBUhQkk2W39Xb0SATJYkHaRaCPoSYwVBXZNvw2SlogiKHrmDy7fmHR/MmcUiXFvX9zRziCHouiuFxIZrOY4YXAjTBPTt9kfHSOi7WdYYIJbX/0bbutIO06OlA3wGqSSLOa+E9lFyeUpbG5M8wja9qQAR2D5R0h7ji+mGMLtz+kZ5Sm8cCKFvyqDn1rTfecWMrYTMdOLRtaAnHuXNmCgUGKzcSlE3Z/zv/d2MH67ggmSULVdX47u4jXq3tY1h7ELMtUB2J0R1Va/HE+bQ/i38GNORRhTcdQ2W3U5OeBqhvMzHby5/nlOE0Kt35Uz3VHFxwx4qb2+Oh9eQkpc6eSdtZJxKpaqP3hPQSWrCT11OMHbdv73sd0PvoK4c+q0BMJrMXZpH1pDhnfOG+7GBo6Pa9+QOcTrxNdW4uhaVgr8vFeNI/0r5yFbE1WnNFCYToffZGeFxcTr21DMpuwTysj84pz8Jw6e/vLRWMzbX97Dv87K1C7epHtdmwT8sj7v2/gnD4xaYEu/JSOR15KnlcshqUoi7Tzjifzm+ejuIZ2tfa++xG+t5YgmcDAwIjppBw3De+F80GSQdfpfuEdAh+vRrJKoBkYOqSeejye+ccBEFy2inhzG97zThv8QtTUin/Rp2Rcdi4Aoc/W0/HEK0iyBDYJ4pD17QuxV5SLWV4I3MjBF06wqSPMaaO8TM528tuPGljeEUpacgfJWrTKEvefWEo0obOsNUBlZ5gJXjv/OWcM79b5uG5BNY3+GHX+GMcNOI8ij40xXjsftQaQJYkij5WClJ3fkM0mmUsnZtESVxnntfOtKTm7PacP63z8dmkjRp9VeH65l/WdYf6xvh2LLCejFeM6Ny2ppzuqEjWMYVlkEnxuZbOMPiFTJAmlzyjf9nlU0/HHdXKdFiwmmT/NP7ImJf/CZcTaW8i/9BoAUs86HuUnf6H7mfcGCVzX069RdflvQAPHtAos6SmEV1TS896H+BeuYNRTdyCZLbT+6T/U/ej3yIoNx1EVSGYzwQ/W0P36QoKfbqT0r7/A0DRqrrqFjmffwJKahWNiKXo4SveTC+h++j1KH7mJzCu+RLyplU3zryO8aSv2kmIsJblogRA9Ly3BNWsizukT6Xr2Taou/zUkdBxTK7BkZBJZU43v/SX4F65i1NN39IvqNoJLV9P9wjvk/fRbWAtzQZJItHfS+sBTSBYLaefOo/uV9wl+uo68n16FOTMdDINYfTMtv38cxePGdcwk1G4f8ea2nZ/bSJRYQ0vyBaK7h7Z/PE3WVRfjnDYOyWxCD0eQTCLdRAjcCCPNYWZ6gZvOcIKLXtrM5t5IMgqvL/BCliCmGyh9YejSAUgKv3F6Pqf3dQ8o99pxmGSWNvtZuaaVEws8PHnmaD5q6OX4HarxmxSJH03PY+lrmwmrOheNSt9lrcnRGQ7+duqoPZ7P8uYAV79bRXdMQwLGpdm458RSLnxpE2FVxywn0w5kCRrD8QMyBodC3DBgfJqdtnCCqV47C1oC6H2/51dGZ3BmWRpx3cByBD5k3U+/i8mZRuqZSTGzlReTMu8ofK8sQe3uxuRN3nudj7+FZLMw+tV7SZlzNJKiEG9po/rrt+P732Ki9U3Yy0vofPxNLLnZjHnrDzgmjQMg1tDM1ot+Sve/F1B453VoAT89L3xI6rzjKH/iFiz5ORi6RmDRcrac+xO6n3yfzCu+RPDjlYQ2bSH/J1eRf/PVKC4Xhq4Sb2xD6nvuuv/9DpKiMPqNP+A5eRYgoXZ1U33lrfS+uIR4Qwu2USWDrjm6sRHPvGOxFm9fhzZnZ5J+0Rn431ue3GZDA2nnn4Q5K6N/4dlaUkDqaScSq2zBdcwkkGUkRRlykXrb55o/gG10Aa5jJm/3mjgcYnYXjMyGpxZFpjecAF1HlvrWywzwWhSyLAon5rhJt5qSOV2avs+RgHHN4JhsF98ZELU3KdtJcaqNkGbwwJo2rl1YQ0sozvXHFuKx7vygzStJ5b4TSpjgtTMuY/8fqifWtdMaTqBIEjoGGVYTDpNMkdNMus3EBK+9f31NGaHipuoGEVUnoupEteT/XjjKyysXjOM3MwsIqjr5TjPjvHZum1XIX08bxdkV6bgsyhH3gMVb2+h961M884/ClJmGocYx1DhpF88l3tGGf8Gy/m217hjmTA+eE4/tWwOTsOTm4DxqAoauYsQSgIGRUDGlpaJ4HERr64jW1IGkYynKBE3DSMQwEhroOs7JFVjyc5PRyLIJ9wnTMWeng7ptTU1FQsZ93OR+V6Mkm7AW5fd9DwxdR3E4MOd4iNY2EK2pQwuHsY0pSLoEdH2ImUXGULUh1gzVfuGUZBkjoQ6xzqf1b8NwI7JEY13B4RRFaTUrPDC/nLs+bmBpe4iobnDF2EzcNoULxmQQUXVqfFHeqPXxxMZ2dKS9zufSDYMxqbadaiWalGT4vNMk44trvFjZxaz8FB5e3cpNxxfvdJyvTsrm9DLvTonX+8LULCdPbO4g226iNZJgeUeYjV1hfnlcEY+taSNhGNQHYiQ0RqS4xTSD8ak2TiryENEMcpxmPqjv5foZeVhMMq/V9jA7183VR+ViM8k4jkBRG0jv25+g9voIfLiOddO+yraIKSMcAxS6n12A96Lk+pK5IIXgZ220/uFx0i48BdluI7xmMz0vL0C22VHcTjAMJIuJ8GdbWTPqskGryXoihmJzbg/KkqSdRMaIJ/paQQxOXBxKaPr1w6SQ6O5l/bRrBvm7jXgCCTm5P4FACNzwKfBYKfBYefD0Ct6t7uGBVS2kWRW+OT2vf5uiVBtzS1IZ5bbw6Lp2qsN7l7RsNck8v7WbU4pTOW1Ag1MAp1nGJEtYJIlP2kJc8spmav0xzij3MiNv50ivdOfeR2zFEjrPbmjHYTVxwZh0JEniqBwXd84uwiZL/GBRHReM9lLmsbGmNcj7TX7WdkdwmOURKW4J3aDIZeah00YxZoA1+/3peaiawfXvVbOwKcAvji3E6/giRLgZ9Dy7ANnmwJqfh6EOsHScdqzZCfwLPiPe3IolL4fcG79KaMUm6q5/gMab/oVkkUn09iBJCvk3XYm1IA9DS2BoOqb0FNIunMtAG96QQHHZkR0OtGCIvc5L2c1CtWyzkn7pycm1tm2CJoFkNaOkpoiZVCAEbl/WblpDcZpDCf56yq6bdl4+OYdIROVvGzvoUXWGW6tXAiK6zk8W1/FmnY//OyafXLeV3qjKqFQbbotCMKET1nS29kZJ6AZvVvcMKXD7ZKWaJNa2h9jYG+WCMckKHlNyXDT4otT1RhmdamNWrgurInPfyhbaIwnsppEpbroBGVYTf5s/WNy21a58cUsXT2zqpMBh3mO055FCrLaR3veW4734JMofv22nv3c9+yaVX/4/fG9+RNZVF+A6dipFv/8Blef/DOesCmxjijDnZuI5ZSbuWdO2PxUJDUteJqUP/nK3rtHh/XB60u2pabveRFVRXHZK/v4TZOteJKfL8tCfGQOqGQz1RjrcbQSCw1XgInGNTR0hemIaV0zOJtW+61O1mWXOn5BFd0zlwS1de3UcRZLoiCZ4fGMHi5v8nF7k4Ycz8nlhSxfBuNYfqr6tTNajG9pxWxSunZ6HaT+r3i9u8GMCgjGNrT1RKvqahCJLyJLE3bOLyHZbebOmh3XdYXr7ynUxQjs4nJDrIttmIhLXsJjkQa7f2r4XhNOKUyn0WOkOxXHbTHtsxno40/PyIrRokPRLTxny7575M7FmZNP91DtkXnEukmIisnorOnGsxTmknT8P5+TRmLOzBrgLLVjLC+h5eSHV37yFtAtORHHbiNW241+4nLRz5uA9f/6A6J5dvDn2/c2cm4WEiaZfP4zmC2AbV4QWiBD4aA3uYyeQds4pWEty6H7jfbZe9msyvn4GpnQXieYe/AuX45w2jqxrLhryGGqnj6FSJlCSB5esMlqPf+dturr6q7xIFjNqV+9O22g9vSA8o4LDUeB6IwmafFHGZ7uwmoY3AdqsCnMKPXzUEWJ1d2SvhECRJOwmiYZgnMc2dnBRRTqbfVFUg0FRfTIQ0Qx+s7QBs0nie0fl7fM1BmMqP3ivmq+MzaAwkuCWj+p59IwK1neE+e+WLlZ1hshzWqjqjdIb11BkacSKG4AiS7zZ6OfjlzdxXJaLX84pJs+9ffRKPDZmZDr51ewiZFki1WFm5Md/7h++VxdjzcnFffy0oR++tDQ8Z86i68l3Ubt6MWelg0nBXlpE57/epv1fL6OYXdgnl5Bx5ZlkXX0RstVK4Z3fQ+3uoeORl2l/5H+AjIGKLFlwTCztt3wMPYGhDxHooScw9OSam/v4oym47du0/O5Jqr9zO6D0ZX7qlP8jaSHm3XQVsYYWev73Ad3/e6dvGxUwkfPdi4f2jphNdPzrJfRYGMeEMUgmK9HaGgKLV5L/y+RaXtr5J9J469+JN7ZiH12BoWuEVq0j3tBCwS3fB8A1Ywq+lxfR9Nu/4ZoxBclkIVpbTeDD1eTeeMWAa9XEbC4YVjeUXfUZuxx44lC5u+R9qN0YV3Ve2tzBDz6oQ5Il9sXASugG5xanUhOIsW6AUOpGMllV1aHIaeaq8Vlce8y+l+LqiST4y2fNzCnwcN2CaiQJ7jiumFs/baCyN4ZVSUaPKn3ltqTDo9wiJhlOyUvhxzMLmJi1vUrHiuYAvTGVeaVpn/t5BqIJKm58jvljc3ni+/MO3nE+WoGhaqSccPQut4lWNxBetZm0c+ch9XVV1wIBopV1hJZvJLBoJYHFa4jWNzLq6dvJ+PLZ/RVMgp+tI7q+Hj0Sw5SdhmNyObaKUiRZRguF8H+wFGtRPo6JY7b/RpqGf9EnyA4H7pnbhTdW30ho2QYSLd0obhe2sfk4Jo9Fttv7k8tDK9YTWVuLFgxhykjFPr4Y+/hRSCbz0JVb9Bi2CaVE1lajh6JYSrJwz5kxqKKJFgwR+GgFsa2tSLKEbVwh7lnTkCyWQecc/HQV0Q316NF4cj+zp2PqW/vTwxHiLS3YysvEjP7F4DZJkm4+bAVuf9jaFeHnC2vY0hulM67tkzCoerKO4zaRlYBZ2S6mZ7koTbURVTVWtgW5aXYxGc79C5ZoC8RY3hKkORDjoXVt1IUSWA7TCh66ARk2hSvHZFKRbu/voadqBr2RBOmukZHldqgEbq8tvjc/xFqah310SbLSx7aXoTffZ/MZP6b4Dz8i90dXHhb3QufjbyBZIP3SM8R0LPjcBO6IS/UflW7n18cX8aP3qumIqYO6Wg+Xga5AA3CZZNZ3hbliQhZnVaTz5xXNLGj0M3lLJ9+Ytn+V711WEytagzyyqYOIpg8St32xZPlcUwR0jstNY3qOi1Hp9n6rLhRXSXOKuoB7oumXDxNctQ7H2HIsZVnIVgtaT5DQ8kpkxYJ9bNnh9baj6eJHFSDW4A4wZV47Ps04IAIhkexabZbh5S1dtPqjfGNSDpeNySBxAPJ/nBaFq6bm8Fqtj9pgDJ2km9SqSKRYFHwxdUSvvW17CUhoBjl2Mz+dmU8gquKyKHSHE0QTGlku60ErtXYkkfuLryTrS66vI/ThJtB1lFQn7nmTyLzqPFJPP+GwuRYl3YlkFr+5QAjcAScc11E1/YDUXYzrBicWpHDxKC++iMopo7w4rQpO6/4nKHeE4vhiGm6TjMsiI0vgNstMzXRS549ycXk6r9X5WNsd7g+t39/C0wdS1KQ+C02RwGs3cfvxxRR5bPx0RQ25djOXjM0gb4hEesHQeC+Yj/eC+ejxOHowjKFrKE4nst122F1L6pnHf36FTwWCI1ngEppOQjf2Wwg0wyDdrPCbYwsZl+084Of55xUt/GNdG+lWE20RlQvK0vjV7CLiCY23qnt4va6XH0/L5d+bOni/yY9JlrArMqphoBmfn7DphoFJkojpBjJw27GFnDsmgwyHmaquCBlWE2dWeCn02sUTtg/IFguy9/Cuyjlk/UiBQAjc/uO2mki1KHRG1X12Uaq6QYnLwj9PHcWYzINTuDWo6oRUnYia4KR8NzcenU9+ipX3tnZzdkU6xxZ6eGpdO6cVpbKuM8w1E7J4q87HRn8Mtc89Kh1icbNIEtdOycFmknmxqpsit5UrpuT0W2mdkTg2s8y4TKd4ugQCgSi2fKBxWRUuHZtBYj/MHM0wuHRMBhNzXAetL1maWSHdaiLTbuKSMRk4LQrN/hgeuwmTItMcjPGl0elcMj6TWVkujspy4rWb8fdFh5qkQ58GYFYkYqrO7PwUfnlsIVW9UYLxZA5SbU+EPy5rpjxNWG4CgUBYcAeNyydk8UJlF+u6I3tdGkrVDSySxFHZroN6jr+cXYimG6TZTCxrDXLHsiY03SCc0PjzSWWcUJyKVZExKxJ3nVxKRyDBz2cWcM20XGp6IqxsC/FkZSeWQ1QNRJagO6ayuTfKDZlOAgmN0ak2qrsivFXXw9LmIB6rwqx8UZtQIBAIgTtopNnNPHnWGG5aXMfLtT1YlaFrOBoDSk3pfUXWcxxm7plTzJxiz0E9x6c3dvCfzZ0EVA1Nh206ZRiwtCVAWZqdsRkOwgmNxkCMslQ7KbbkTzanIIW367cMqla0bX3sYHbsNksSG7ojdEUSZDrN3HtiKb//uIFxGQ4unFdCRbrowzUwQRldRzKbB1Tc0MX61BcFXRc1M4XAHTxyU6xcNz0Pk2GwuC2EL64Nqm6i9QVLSECe00KazcTGrgg3TM/j1HLvQT23UEzjzqWN+BIaFlli0Jwnwd/WtvPEpk6umpCFXZb4w6oWpmQ4mZHjIhzXSAAfNgf6rTcDsCkSXouZ+lAck3xwCmEpskS9P8a6jhCnpXixOGSumZFHgccmnqYdCH62luiWajIvvwCAuht+h/f8ebjnzBix56yFQgQ/XYdr+niUFLf4EXWd5t89hrUwh/TL9py0rvn9dDz6Cr7XlxCraSX/5m+S8dWzDrvLDq/ZDIBj8hghcCOZqTkuJmc40YHXG3ox+iogaoZBnsPM704oJd1hwmlRKEqx8uLmLj5rD2EYxj4liQ9L3OIaf1jeRGdU22XVEosiEdUM/riyBXNfoedlHSE+aQsCMNFjw2tVaI0km6MaRtK6+s2sQn6/spmtvihRLRlt2dcaDPMBWEvUDIMMu5niPkGLxDXyUqxiIhxqbgxH0LqTBYcTHV1Et9ThmDJmhFcgeZmt3/slpXf8jLyfX/2F/w3VYIDWu/+DY9KoPQqcFgqx9ZKf0f3WIqypOVjGZiHbD79nQ+3tZdPJ1yFbFCZtfhbF5RYCxwgutnnO2AwcVTKSLPFCdQ92k0xCNzgxL4V5pamDtj9jlJemYIzqzjC5HttBach518cNPLC6dY8NUmUJbAOKTVtkCWSJhG7gtpu4cVI2332/pr+jSHdc4+H17fxlXhkLantoCMZZ64tikiTCcY3VXeFdJo1vq7U5lHvT6E+/MFB1nW9OyyLHaUHXtyXTi3ynXfZY63NRBT9ZjXvu1BFvFbmPm0r2Ny7BPXe6+P36uo5LVjOSdc+VeOI1bfjeWkrmpWdR/OefYk73HpbXrDgdZH3vPCRFQrbZhAU30ilOtTEjP4U5xakEEjoLmvxgwPgd+pZpukF1d4QJXge+qIpViWP12FCUAzeBL28J8O9NnTjMyj67EM2yxLK2ENdMgmsmZnP/qhbsJhmLLPFRS4DrFlTTEk5wSpGHZ84eg8Oi4I+qXPX6FhY0+3GYlJ0KTGdYFawmmeZQYpAIbnPjyhJMyXJy8Zh0JnkdVPdEmJbrOiAJ718Iay4exXvB/J0+j9U1EN3cgB5WsZSk4xg/Csli3aH6v0Zk41bi1e0gS1hH52Gv2LlslxYOEVlfSaKpF8luwlqSja20aFDhYi0QILx+K2qrHyXVhn18GeaszP6/28ePIvtbl+A8atzge6Szi8jGarSuMKYsF/bxozCl7rxGHW9sJlJZjxFWsZRmYh9TjqSYdmxnQKSyhlh1K5IiY6vIx1pStPOYRSKE125CbQ9iKc3CMaECkIk1NRPdUAuyhH18KZbcnCHb8kS2VKO1BzHlerCPKe9vwTPofJtaiFbWo4cSWEoysI8ZhWTafr6xxhaMhIoWCBFauwEMA9lhw15eNiiRXQsGCa/bBEhYR+WSaO8g0dqOrbQY2ZGMKo41NBGrakTzx7AUpmEfPxrZakXt6iFa14Da6kcyK1jLc7GVlew8HrEokc3VJOq7kD1W7BUlmHOydr727h4im6tRO0KYMhxYSwux5GT21zdVfb3E6hpItPQCBtayXOwVpf1/l0xmMr5+NsjS4ELaA343AEtRBrbSou0FuYXAfX5Mzkne3BdWpPN6nQ9ZkvikNcg3t7Wuebeaqydnk+e0kHCYWdLop9xjxZ/QyHRZyHQemMTbT5sD+BMadtP+LT4bEjy0to3bZxfx743tBFQDRUquka3qjhBVdVpCiX43a4rNxO/mlfLQ6lYe3tDR764MqzpnFHm444Ri6ntjXPnWVsKajiJJqLrB1AwHXxuTQdyAr0/ORpEldMNA5jBpcTBCSL/wjEFZi4nObhp+8ge6n12IGvYDBhIWnNNHU3j3dXhOnpX8fVZvpO7Hvyfw/mp0osk3bJMTz9kzKf7DDVhLCgHoeu4tmn71IJHNtRiogISETPHvrifnhq+BYdD5+Ms03vowseoGdDQkJCwZmWR993zyf3k1ksWCf/GnbDz5Wsa8ch9pZ5+MoSZoufcxWu9/lnhbO6AjoWApzCXvp5eT/d1LQZZRO7tp+MUDdD21ADXoAwxkbLhmT6Dw7u/jnp20CENrNtJw/f0E3l+FpocBCZPNTeqXZlN074+wFOT2FZ5eTMNP/kR43VYMNGRspJ49C2t5Pp2PvkGitwuQMKd5yf7+ReT98mpkiwVDU2m9/9+0/v4Z4k2tGKhImLGWFZL3s6+T9a0LQJJQu3to+Omf6HpmAWpg+/k6Z42j8J7rSDl+Bno4zNYv/Ry100+ocxPrJ1+BgYpzxhgmLP03kmQa0DniM7ZedhMyDlpuf5qW2/+DToyS3/+EjKvOo+4H99Dz/CLUUC8GOhIy2d+8gLxfXMWGY68m3tHe/7spFhep58yk6L7rsRYXANDzyvs0/upvhFfXYBADZMzedDK/eTb5v/42itOBoam03PcEbfc/Q7y5re83ljG5Uxi34O84Z4wn0d3NphOuIby+uu94oMhOXCdNofiP1+OYMBpDU6m67CYkTIz/9NG+NblN1N/wRwILtv1uAAoZXz6NUU/fJQRupHDmKC+3heI8ubGDF6u6ib+6mUBCp9IX4Y+Z5aTYFIoBj1VBVXXerO6hwGNjRrYLi5LsY7Y/bsvxGY4DshZmliVWdYTpiWn8cmYhP1lch6xIJLSk0J1R5OEPJ5VhN28X0pI0OxeNyeRfGzowSLYXurQinXtOLMVlVShOtfOlci/PbOlKRmQCTrPC9Dw3aXZzfzL3lq4IW7rCnNvXLUCw9407mu/+F22PvkjqicfhvexkFLeN4JL1dDz8KjVX3M7E1U+gpKZQ+527CCxdT8blp5Ny6gxQdXpeXEz3iwuQZBMVz/+OaFUNNVf9FslkIvcnX8cxfRR6KEZo+XpkV9JLEVq9gZqr70LxuMn7+TexTy4m0dhFxyOv0XDbg9hGF5Bx+Xno0Xiyw3c8kZxYX19E/S/+jL2ijKIfX4q1NIvopiY6HnqZ2u//HvukUaSccAxNtz1E2z/+i+eEY0m78ERkl5XgkvV0Pv4G1VfezsQVjyNbrdR843ZCKzaTful8Uk46CkPT8L2wmI6n30BSFMr/fQexukaqL78FQ9PJ/9XVWEqzCS1ZT8cjb6AbUTyzp+P9+ndB1eh87C0ab3sQS0EWWddcTM8rC6m74Y/YS4spuOU7mEsyiG1ppuPhV6n9zt3YJ5fhnjmNptv/Ses//4tn9jF4L56H7LYTXLKOzsdep+brtzFhxWMo7hRyrv8y9Tf8BXOmF++lJ4GhYynMRJIGv6DayovIvPJcOh99i5T503AdPQFk8Jw5m7Y/Pkn74y/hOf4Y0s6fi+J1El1Xg31SOXpMwzaxmIyZZ2EdlYehavS+/gldz78PhkTF8/cRq2ug+mu3YagqOT+4GPu0crTOAF2Pv0XTvY9gzksn90dfp+fl96n/6Z+wlxVTcOt3sZRkonYGCX64MrkGkWztgaU0l5TTZmEfVwyA/73P6Hr6HWq/dQfjFv0DZNBDUSTD2mc5xqj55h0El28k47L5uOdNA1kisq4aI64mw75H6DLFF07gnBaFHx6dz9cnZvF+nY/2iMpDq1sxDImfLqrlnNI0zqzwUu51IEkwti8XzugrAdbuj2G32PfZeNnUGUbVjf0uoCwBccPgt580cs+cIjLsJjoiKkdlOvnOlGzOHpU+ZMfx0V47Y9PsrOwM8Z2J2dw6pxhLnzWpGwbfnZbLhHQHP/uwDmSJhU1+HlrTxu9P3u4Sq+mJsKUrckCu44tKdFMttsICxr73AJKc9A5kXHYuaArtf38OtceH7LQRq2kh7dzjKX/i9v7vZl75JdaMvYzIxpqk66uylUSwm+J7fkjeTwYEhlx14fbjba1HTQQove+XZHx9e1Sf55zZrB17KeFl1XB537ohUv+EFa1qQEKm/D834zp66nZX5pgyNl/6Y6J1TaQA4U+rsObnUfHq7zC5k67LrKsuQkKh45GXibd3YvZmEF3XiPfCOYx66s7+fWV/51LWjruMyJb65DE3NxHv6qDsoZvIuvrLyY2+cSFqux/fu59Q9tQtWAuTlk3qWXNZU34xgSUrybrmYiIrawGD8mdvwTVje7871zGT2fyl60g0tsJMiCyvwZqVzehX7sWU5u073wuRTVY6Hn4JtceHKTWVjCvOpuk3j2IfU0jhHdft8ve0lZeS95Mr6Xj0VdIumEP2d76y3c1Z1YzZlkL5k7dgLSzcwVurM27Bg4M+8150EtG59US3NvS5fVtJ9HZRePO15P/mmv7t0i48iXUTLiO6pQ6AyOaa5G/19G9wHT1l+w5//DUwkp0dzJkZjHnlgcHehctOI97YSnRVA3oohuyxJxf1jeQ9oPX2EtlUS+r8WZQ/eccuqtIKC46Rlid3wdjk2sMFFem8X+fjpiX1ZNiTdRQlKfnbVXaFkQ2D8kwnFkXGYVbQdWOfCwjrUnJd60DcFhZZYk1XmO+9V83lozOYnuuiJMXG6N2UFnNZFS4anc4nrUGOy0/pF7dknzSVslQbhm7w/UnZrPdFeb22h1pfFF03+iu6jPXaWd8SYFF1DyeN8gq12pcXFLOCHorRcud/kBRz/1tLZFVVct1j2xuxLCE7bTtGPiBbrei6BhiYclJRFAet9zxLaOkWXMdOxDGtAue0cZi8af0BLxJmet/4lERzz3ZXaVfXHltDGoAeje2wHhTf4VsSktWyU/NT2TW4ZJtkMROrbqflnv8k3/wBSZJQfQGs3owB5yKjpA0uGCDb7UiKvD2vEJCtViTZNCgyS0Kh64n3CLy3frvAb25AwrQ9L02WkSymQfsCUDwpycm9b/z1aDyZvziM1j9J65ekVTM4tya5viXtvCwhyTKJji5CK9YTWrqRwOLVRNZUkejw4Txm9PZgJaSdxlJ2OZAs269JkmUkFGT3EGXyth1bklB9PkIrNhD6dCPBj9YS+mwLiZZuzBnpQ16X7LBjzk7Dv2g5W87+Ic5ZE3FOH41j8lgsedmIIJMRTpbLwpcnZJFmN/NOdQ9LG/04LTKPr2tnYX0viiwxPceFoRucmJ/CxZP2/Ue9YkI21T1RHtnQgWOA+9DoC3LZ1sF72CKnSNSG4qzsDLG4JYBdkXjy3LFYd7PGd8HodF7Y3Imq6sn1tL4D2s0KkiShA8cXerhxViF3f9zAVVNy+sUtEFVRZInxmU6WNvqZXZq615ViBCApMmq3n8Zf/nVAnCpIsgk51T7Y5TNUW6a+zww1gXPyGMoe/SXtD/4P/5uf0vX8O0mroiSfoj/8GO+XTumry2ei6+k36Xr69QHHlJEsyX9D4RhXhiRJVH/1NrxfOQVrSRbRTY10PfE2ismFraJk8DnteK66sZOwh1ZuIbhy/Q4eCQnb6MydE6WHuOZBx9hx/33j1vqnJzHQB+xf7ksQMgYr907nqx/cWnc7vDq0/+N5Gn/9EPGWVkDB4k3HMXUUxvrqnUVVH+Jch6pGuJtr6H7hbepv/BPRmqR1aE5JxzGlHEmRMEJDf09xuSl95Caa73qUwJK1dL+2CNAxe9PJueEy8n/2zRGb0C4EbgCnlqVR6rGyrDnA2q4wD2/owGaSMQyorOzCMOD1ul664hqXjs8k1b73TTydVoVfzS6i1h9jQWMvcl+iuc0kU+Sx0hJMENjLIBSTJLGwOUBU1fnbSWW7FTeAXLeVZ88byz9Xt9ITUUl3mPteaiV6wglSrSbebO8my2XhN3NLBn339a3dnFDsIcdt5e2GXqIJXQjcvsx1CQ1LQSajX7kbSTFjbMvQ7BtLS0Fuv5W0xwrYskzG5eeScfk5xFvaiW6pI7hsHc2/+Retdz3VJ3AGOnGK770BzxnHJCuq9FkyACZv6pC7Tz3teEr+dAP1N/yZ5rsfR8IAFOzjiym6/4e4j522dx6MaALPadPJv+Xq/glckpIW07b1Qvajz6KhG4BB6aM3JcV3m5Uoy4CBraJ0n4RJOgj3uBaN0HL3v0GTKbzjB6TMmYptXBnmdC8bT/oWandgH70Dpl1chkrL3U+QaO8l/5dXk3LidBwTR2HOzqTykhsIvLl6l/tMOeEYUk44JpnPWVlHaOUm2u7/L62//Q+ZV52HZYhoTiFwI5CKdAcV6Q6e39zJg+va+5OkbX03eFQ3uO3TJv6xto3p2S7umVdKqm3vhtFjM/HE2WN4dE0bsmSQajVRkGJjWo6TN6t6eK26m/ca/CSM4bX8MYC4pnNeaRoXjR1e4Ee608JPZhUOSmY3yRKqYXD/8iY8VhP3L2/ioTNHI5GsvHLbx/W8WtXDi7lujipIYWymE7NJrMHtK3ooimSx4Rg/moEh3rLdhmyx7uQW3NVirKGqJDq6sORmYcnNTv4rzqb1d09hJLS+0G8TBjpaIIxjwph+56Iej6H1BjBnZuwqEYy08+fR8JO/kXbWbHL/72tY8rKwlReCpOx9MVPJwIiqOKeOR7bZB4T192BKS9t/y9gkYaCh2J2kHDdjQJpGDCORQHG69nJ/JiSziWh1I5GNW5Nd1SX5gFVJMRIqjnFl5P/8Wzu9AO2LEOskCK/cNCiNROvtRbJYkKxm9Egca342Bbd+G0na/oK+k1t1BxKdXZi8HsyZ6Zgz03HOmIDvpcUk6jpHdOd2IXAM1Yg0wcNr2oasMqJISUFpCieoquxibr6br07O2etj2M0y352eu7P7cGwGc4s8nPD0Wrpj6h7rSm7rpv31sRn85vjiPVpvg+cbaUh37bnlXv5vUS2TvHYM3WBVe4gfL6hmdVeE0alWAlGVxVu7KU13UOOLMCXXjd0sYxaW3E4TjrELd5HnjOPofukDNsz4Fu45k1E8bhLtnYRWbMJ7wYmUPXobkgRGQsVQtSEsQBXDUEGW0XsjbJx1Daa8VKwFeeihMIHFa0gEusm54TIAXNMnYi8tpfHWv+N77UNsZQXokSiR9dXo4Sjjl/8La0E+6AYGiUFursBHq0lEewgsWIsRfxTnjLG4Zk7ANWsK5qyMPlepNvR5anoyHF3VMLnteE6fTucLb7F2wqW4jp4Eiky0qo7whq2UPXQT6ZeemRw31J1ccoam7zzxG0kx2GYNpsyfjunOFKq+fAsdf38JS2E+ak8P4ZWbMGWmMf6jfyLb7Ls/34TWb/kpTifpX5lP092PsH7qldimFZF2zonk33T1zuuW/eet72KfOzx/Vhv2cSX43lrC+qO/hm1UCZLJTLylmeDHG7GPL9rtfrcJ4bZrdx9/FIrDQfVXbqfz4dex5OSQ6OoktHITo568A/fco3BOG0P74y+xbsrX+nMuE+1t+D9YhSxb+8/RUDUwto9P7fduJ1rVgmNMBRgGwU/XEa6uIv3cUzBnZwiBO5z4z/p2PmoN4DIru4xgVGSJNKuJf65pY01nhIvGZjA123lAJvlGf4yemMpwqkkmNJ2vjMngDyeXHbDSYjMLUrhwVDoPrGnl1c1djM500BvT0A2DC8rTebumBwyD0VlO0qwmFlf3sKjJz6RMJ4pFYW6hhzy3hbiabDxrlqVBwSxfFBSXA3PG0EE4WVdfhCkthY6HXiK8eit6LI7idOA6fhJpF5/SHwhhn1iOtSRvp+/bxpVgGMm8OMluwX3SNAILVxLb1IhkNmGfVk7RN35AxtfO6Xd5jnn9D7Tc9ziBBavpffdTJJMZS3466V+Zjykt6aJUUlw4JoxFSd0e4OE8ahzF9/6Y0EfrCS2rpPedT9GJYSsooOSv/0faOfOwFGeBc+dwcXN2KraywqTbTFYo/eevsE8spfu/H+B7+2MwDEwpLlJPn4VjUtKSlZ02bGWFyCmDg6XMeV5so/MHFauWzDK2MXmYc5Pj7Jo5hdGv3kfrH58itGwzoZWbkUwmLMVZpF9yCpLJ0peknIluhHZaOzJnebCNyR8QfCJR8NtrcUwZRdczbxNZU0uiqX3oecFmwVZWuFNwjDm377x3mE8kxUTpv35F6x/+Q+9rS+l9+2MMXUe2WXHOHEvaObP79mtN7tfr3qmprG10HubspOXrnj2dMa/+nvrr78f39idYsr3Idju2McWY85IiVPTHG7CU5eJ7aTG9736CoWlIZgv2iaWkzJ2GZLeAYWAtzUEytuf+Oo+eQHhlDb1vLkn2hcxJp+AXV5N7w9cGJcYzopNzdvsyalwOPPFFmJhueLeaRzd1DGsdTDUM4ppBmkUhz21ldq6bH8/II9tlYd87khvc8mE9D61r3e36VkI3mJrh5H/nj8VhPrAVRWKqzq8X1+GPadx5YglxVWdjV5gx6Q5e2tyJS5G5cEIWbcEYZlnm48Ze3mvo5fnqHlIsCueWpvGj6Xk0+JKT8MRcF27ryHgQAtEEFTc+x/yxuTzx/XkHP6hgDy8eqs+HEY8jO+w71f1LrpUlS7QNGUgwYILWo1G0QADJbMKUumt3nx6JoAUDSCYTiseDJCs7WJ0G0rZIQkMf5JLToxGilfX4P/iMhp/8Gffsoxj77p/RIxEMQ0dxOAZNK3qszzXocAw+13gczd/bVxnEieJ0DurCoEfCyDb7oMlTj0YxNBXF4dw+poaBFg4hmUzI1sHRpqq/FyMaA5OCKTV10HXqkQiG3ne+A34fIx5DTyRQ7I4hAyeMeDwpfkOVtNN19HA4Gdk5IDpTj0UxVLXvWEM/z4aaQO3tBU1HsloweTz949g/HlYrktky6LdKXrsZ2bq9+k3lhTfS9cK7pJ4+E8+px5B5xfmYvN6dquOoPT7QNCTzzveBHg73RVA6Bv2Wmt/fF23qQbZ8bl3nb5Mk6WZhwe0j49Ptw24mapIkTCaJiGawpSfC+q4wn7YEePWi8fssOmZF4sZj8nmrtofGcBzTLiZIzTAYnWo74OIGYDXJ3HliKe/V9PDk2jYSBhyT5UTXDOaXpmGVJRr9UTIcFmwmmfllXs4ek4HxThXPV/ewtCXAA8ubuGpyDvkeG42+KG6LSordhNtm+uLUohzOPZSauttaiEP7l3f+XLbZhlU7ULbbd11eSZKQBuRPdjz9KoGFn5F6+vHYygswpXmRbVbM2amDohZ3tT/ZaoUBk2//5xYLckbmLiJMlSEL/A55bZK0y3U1U4oHUnY9BkMe22JFsVh3/XvsZlKXZBnF5RpiDGxg3dNanxlzesZejcdQ165Ho2R87XQspTmElm6k6eZH6X11GWPefGCQ6Eqygjk9fdf3iMMx5G8pZ2YialEe5lw5JYe36ny83+QfdoRgsg5ysrxVttOy39VK0uwmZma7qK3qGjJhO7keKLG2M0RvTMVzEKwjSYJTytI4sSSV3qhKLKERVnU6g3GsikRLKE5GcbLosqOvJuWd80q5ZFwm03NdvLm1m+ZAjFKvnTFZTtoDMba0h5hakJKsQyyKNI949GCYtoeep+2hF1CwI0lmDENFJ4o1P4fs6y8SgzSC6HlhIW3//C+eOUfjOWkmifZOopXNGJqOZEb0gxMk19d+PCOfD5sDg/LEhtMJfILXzu/nle73WpxuGLsUtoFRj5t8UWp6Y0zNMlHvi9IWSnB0/oGtWG+Spb5UguQTUp5uxzBgqgTRhM4flzbybkMvl43J4JtH5VLbGyXbZeHiCVmoutEfiZqdYsXrNPe9COhI8t7l/AkOPZmXn4djQgXhFZXEm1owNA3ZbsM+rgz33KOGLHQs+PywjS5EMqDjsZfBMLCU5ZH3f19DtllFw1PBdmbmublsTAZPbupEk4fXJTuuGZxZ7iXXvf++6VpflNdqfFjk3a/BpZhk3GaZrd0RfvZBLcfluQ+4wDFkTzuVWxbX81FrgLZIgs6ISnGKlXOD6azuCPFGTQ9Pnzd2p1Je24S/tidKjsvyxXFXHqbIdjvu46bjPk60zzkccM6YwLj3/4keCWMYxk5rol+4+1fcErta4pC4d14pj59RQYbNjD6M5FNJgoID1HUgENOIaPouLRzNMJjstfP02WMoT7NzxycNvNvQy7yiVA5+9LvBrR818PDGdqr8MaKqgdui8Fqdj3Nf2MA79b180hZkZWtwF+k/BmVeu7jJBIKD9mLiSAbjfMFbfgiB24PIzS9LY1KGg4Ru7MadCKGERo7dzImFngNy7AlZTk4p9BAfIonS6PvhfnNcETPy3MQ1nbawyjivnbEZjoM2Hu3BOA8sa+KC/23kqc3JnnbmAW5GkyxRE4rTHdOIawZXvbmVde2hnfZT1RVmfUsQu1n0khMIBELgPjcM3SAU13aZk6Yb4DBJXFyRzr1zSyjwWA/Yutdl4zJ2mdsRVQ06o8nqA1FVp6Y3yuy+hOuDxX2fNvKLj+pZ0hJE38W74bbmqIos0RRO8OP3a+gMDS45VZbuID/Vts8FqwUCgUCswR0A4rpBIKYO6So0jOQbwv0nlnJWRfoBP/b4DAces0JY0wcFusQ0nasnZHJySdIdmWI18ad5pVQcZLdfd1TFapKxDLPDuVWR+Kw9xB+WNfHbE0sHBfGkO83i5hIIBMKC+zxpCyVoDieGDDLRDAOvzcTRuQcnqCM/xcpJRZ5B7tGke1LizPJ0XAMar55SlkZxqu2gjsXJJWk7WW2aYZDQDXblwZVlqAnE+SKX61J9vuFvrqro8fighFwttIu1zFgU1edDj0bFgyoQCIHbe1qDcYKJwcEeRt8/VTf4wdRcslwHJ6NfkSSum5aLy6ygGUkxCSU0LqlIZ3ZhyiEfi3lFHnIdFuK6QUxLCpvXamKi147DJJHQjZ26d+g6lKVY+SILXNvfn6L5rn8Ma/Pg8jX4Xl2w3Wp+7k1afv/ozp6FlnY2nng1m079Tl+rle1ENlWx9YqfEd1aJx5ggRA4AXtVy8wsSUQSGpeNzuDKKQe34d9or4MCpwUZA49Z4cuj0rljbvHnsn7ltig4FZlsu4nZOS7+dGIJb180gTcumsBjp1cw3mPDJkn9Fap0AzJsJr4yLnO3uYNHeKQSOd/7GpGNtfgXfrJnPYzG0EOR/v/2v7eMlDnH7LRdy93/wv/JCnKuvQxbacmgv4VWrKPt8RcIf1YpHmABYg1OsEs+aQkQ1XRsfXUpVcMgy2riztlFnFXh3SnP60BjNcv86eQyJCDbaSbHZTlgRZX3pXzXvfNKKPHYKHBbBpWiml3o4e+nlPH75c08W92DRZEIqzpfKktjfJZzl/vsCMZpC8aZmuc+Yu8hJcVF6YO/ItHZPbzyMX3jmmjvxNA13LN37rnmOm4S5eN+TcYV5w1RTsqMjBXJahEPsEAInIBdFj1+pbq7v5u10fd/7GaZM8q9pByi4sHTclyMlAovx+8mDWJMtotbTiimV9Xpjqqk2Ux8Yw/dz3NTrNy7rIkVbSGumnbkVcUIr9lIdEsdejyCbHOg+YI4Jo4e1ndVnx/vxfMH1RAEg/C6SiSrBcXrIvDhZzimje0vVqxHIkQ21iGhEF5diSnNjWHo2EYXYMnL7u+NFl69hVh1PXo8jrW4ENcxE5BtdhIdnUQ31RJvbkv+rSgf57SxKCkpOxQdjhFavZno1jokWcZWUYJj8mgkk3mnQtKhFZuIN7aguF3YJ5RjH12207VGt9QQXleJFgxhLcjFMW3MkP3hotV1RNZXo3Z3Y0r14Jw+AUtBrpisBELg9hbNMIipyc7HEqAAdxxfzBnlaaTaxdDtqlv4U+eOoaY7QjChMznbtcfWQMGISmma7YgbC0NTCa5Yi2y2Y87PRusJ0v7wC5gz0sj76Tf32GbEPrpskBjEm1qo/d7d+F7+CJ1Ynwtdwj6unKI//IjU0+bge30xjTc/hCI5abzlbxho6EQp++NPyfnhlYRWbKD2u3cQ/HRjsscYYKBS+MvvUnDbtWw578f4P16JhNLvpLdXlFB45/fwXngqkFwnrLvuXoKfbOjfh4QJ9wlTKfnz/+GYNAaAzn+/TOOvHiJa29AvzorZSfrlp1L8hxtQPCmovl7qf3QfXU++i5YI9i8KWIsLKLz922Rcfm6fcEdp+On9dDz8CmrYDyQbmzrKypm44nEUj0c8fAIhcOxVWxW1vwGgpsMPJmfzlQlZmBWRv8VuvWwSW3qjPLiylf+eP26XZc4CMY0fvlfNj6blMqck9cgbB8VE1pWXDPrMe/6p1P30biKbq/o6aw+fxlseovvlBaSfPx/vJSch220EPl5L+wPPU3v1PUxaO5mUE48m+/sX0P7nF8m+9mKcM8dgaCruY6cCBk2/fpDgsk1kfes8Uk49GslsIbK+ipTjj8JQdRzTR+M57TgcE8uQLGbCK7bQ9qf/UnvNPbhnT8OUlUbdtfcRWr6JrO+cj2f+TDB0fK8soeOxV6m//o+MfedvRKvrqP3275CdVgpv/x6OyaPRfH46Hnmdtn89j7U8n/ybrqH9b/+l7bEXSDvxeNKvPB2T10N4bSVtf3iO2m//DtesKdjKi+l9+0NaHngS9/TJZHzrLKyFOcQa2zCi2pCV7wUCIXDsseIxqWYZHbDKMLckVYjbMDmxKJUJXscug2Gqe6Jc+24V84s9R6S47fahy0hBj+x9aH90VT224kIqXrinz58AaeedjO6L0/nYy2iBIJaCfFLmHU3rn5/BM382aefNGXhDo3b14hwzmtJ/DGin9aWT+//f0gd+NeiYKSfOINbUTOc/3kTzhVHSnCQa2kg99XhK//bL7cJ94WmE11YS29IGgNrjQwsHKbj9u+T8+LL+7dwnzWDNqIuJrmsCIFbVjtmRRvkLv8WclswlTTtnHorVSt2NfyDe1IKtvBi1qwcwyL/1W6SeOVc8YAIhcPtLZU+EKn8MXTe4alI2M/LdYlCGic0kU7ibvLytXWFy7Wa+PfXIXz9Re/3EahqJrK8iurUW/4LPSD39xL23CM0m1N4Q9T/74/au1rJEcNlaJMv2JpxGPJF04cUTDNnXSZKSnokh3j3Urm4CH60iuHQ9wcVrCa+pQvMFkc227UFFsoS0U483A8lqRpIHH1Pz+Qfvv9ufbOopb+uDpmAkEjT95iEUp71//6GPNyBhGnBMOXnChiEeLoEQuANBYyBOe0xFlmBdR5iYamA3CwvuQHBKWRqnjvIe0dcY2VRF539eQQ9FMWenY6soIv3SMzEkHSOhsg+JkWi+IK13P7Njp03MOWn7fb69Cz6h5qrbiNbVI2HGkpOF+7iJqH4/oY+3DN2tfGB26LbPDANLfi6WvGya736MyKZq7GNGofr99LzwPloijPOE8X2nLqEnErTf/yIMyKKUkJEttp2bxgp9EwiBOzB0hxMYRjL/69tTsw9qnUe+gIWsj3Q6n3iZ1HNOxHXMlEGduWW7dZ8sESOuYSnMZPTLv0sGqPRZYZKigCRhzsocJD6SZe/KoXU89D/i9Z0U3nYdKSfPwD6uDFNqKs33PUzww/V7UY1Fw5KTxajn76DqspvpfPZdJN5FQsFankvxvdeTddUFfdvqKA4Ho9+8D1Na6vZzNylJoSzOEw+LQAjcwWBCphObIjMl3cH8Mq8YEMFeIdnMOCZUDBK3/dufjBYMg6bjmLo9QCXW0IzJk9KfTrCtuaXv9Q9wHlOBJTd7WG1T9FgM2Wkn/WunYysuGtDVO7JP5+s+diomTwq2YoPSJ27CkpeFvawEpAFdJCQDPRZFD0dxzNmePpFo7UCyWfvTHwQCIXAHmHGZDmamO+gJJ6jsilCRLnqYCfbC4oqpBJeuIeXEo/vzw/RoFK0nsGsLTtcxhmiRBJB++cn4r1nGhmOuwTl7PKZUJ/G6TsIbtpB5xbmU/jMZOJIyZwaemUfR9tAzdD+zAHNhJqV/uRH3CUdjxFWM+NDu0ZQTp9P94kI2TLsK+6QSlHQXaksvkbU1g1yQRiwxpIvViKsYscSAnLV6IhtrMeJx6r99P46jynHOHE/KCdNxTBkLgOe8WXQ8/hJbTr8R59FjMeelkWjsIby+Evfx0xj7zl+S64majk48WftNIBACt/9kuCzcPLuI2z+u558rW/i/YwtId4nqEILhkXnVBXQ88jy973+EpNpB09B0P6gKlvyhk9oVrweLNrQAZV19MebsDDoee5XIimpim1tRMhx4L51PxjfOGhClmc7o1/9I579fpfft5WiBXujrveecNRY9kBhy/9nXfQVztpfuZ98jsr6O6KYWZIcZ57FjcM4YhznXC0i4TpqMfXT5Tt93HjcOvTvav25mzkyn7NGbCH6yluAn6+l54UM6/vMKsmIn92eXU3jbtaSdOZcxb95P+z/+R+jTzcTrulBSrHjOmEXmlWf3W56W/ExS5x2NKStN3FiC/Sq1uKsuzpcDT3wRBykU04ipOl7R4oUjI78xQcWNzzF/bC5PfH/eQT+eHg6jR5KiIjssyPb99wTosRhoBpJZ2aHSyR6f5GE9+kYijpHQQZGQh4iYHHof2z83NG17pGcfifYOQis30XDjAyQauplc/Rwm73bB0uNxUHUwycgWyy7OXQR5CbhNkqSbhQV3gHBaFZxW0X1asG/IDgfyAc5F3ll0Duw7rWS2IJn3dh/bPw+v3UjjTX/Hc+pMHFNGY8r0gP7/7d09SgNRFIbhb/JrxMJY2CSRVCKIomBh4y7cgm7EbVi6BntdgZBCiCuwUgiCSUzGxsIyhT8kPE89zZzmHYbLPWXKySzz8SSpVb+O/n97p0YjafzI9zgIHPA7ilo1o/tBXm7vklRSSSNl5ikzTb29le7VZWqbrtdC4IAls76/l4PBTd4eHjN+es7sdZRKq5Xm7nY2To/S3OkYEgIHLOWFpGn2e2n2e2ZBLDwFAIEDAIEDQOAAQOAAQOAAQOAAQOAAQOAAEDgAEDgAEDgAEDgAEDhYzPt0lsnH3CAg1uXAyqhXKzk/6eew2zYMEDhYHWv1aq4vzgwC4hclAAgcAAgcAAgcAAgcAAIHAAIHAAIHAAIHAAIHAAIHgMCJIQCr0a1i0QfLsuwkOU5ixwgA/xW3YVEUQ6MAAAAAAAAAAAAAAAAAAAAAAP7GJ5g+HrxBUcpGAAAAAElFTkSuQmCC" alt="AEFE – établissement conventionné">
+  </div>
+</header>
+
+<nav class="menu" aria-label="Rubriques">
+  <div class="menu-bar">
+  <div class="menu-inner">
+    <a href="#accueil">Accueil</a>
+    <a href="#pedagogie">Pédagogie</a>
+    <a href="#cordoue">Cordoue</a>
+    <a href="#berlin">Berlin</a>
+    <a href="#modalites">Modalités</a>
+    <a href="#financement">Financement</a>
+    <a href="#reponse" class="cta">Coupon-réponse</a>
+  </div>
+  <button type="button" id="lang-btn" class="lang-btn"></button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= ACCUEIL ================= -->
+<section id="accueil" class="view">
+  <div class="hero">
+    <a class="half es" href="#cordoue">
+      <div class="flagbar"><span style="background:var(--es-red)"></span><span style="background:var(--es-gold);flex:2"></span><span style="background:var(--es-red)"></span></div>
+      <small>Groupe espagnol</small>
+      <span class="city">Cordoue</span>
+      <p>Al-Andalus, la mosquée-cathédrale et la rencontre de trois cultures.</p>
+      <span class="go">Découvrir le programme →</span>
+      <svg class="art" id="art-es-home" viewBox="0 0 560 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    </a>
+    <a class="half de" href="#berlin">
+      <div class="flagbar"><span style="background:#000"></span><span style="background:var(--de-red)"></span><span style="background:var(--de-gold)"></span></div>
+      <small>Groupe allemand</small>
+      <span class="city">Berlin</span>
+      <p>Une capitale européenne, témoin de toute l’histoire du XXe siècle.</p>
+      <span class="go">Découvrir le programme →</span>
+      <svg class="art" id="art-de-home" viewBox="0 0 560 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    </a>
+    <div class="badge" aria-hidden="true"><div><b>2027</b><span>sept. – oct.</span></div></div>
+  </div>
+
+  <div class="section-head">
+    <span class="eyebrow">Présentation du projet</span>
+    <h2>Un voyage préparé en 3e, vécu au début de la 2de</h2>
+    <p class="lead">Nous proposons aux élèves qui entreront en 2de à la rentrée 2027 un voyage à forte dimension linguistique, culturelle et citoyenne. Il se prépare dès cette année : en classe, en finançant une partie du coût, et en correspondant avec des élèves d’un établissement de la ville visitée. Les élèves d’espagnol partiront à Cordoue, ceux d’allemand à Berlin.</p>
+  </div>
+
+  <dl class="facts">
+    <div class="fact"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="23" rx="4" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M4 14h26" stroke="#1F3A5F" stroke-width="2"/><path d="M11 4v6M23 4v6" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round"/></svg><div><dt>Période</dt><dd>Septembre – octobre 2027</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M17 9v8l5 4" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><div><dt>Durée</dt><dd>Environ 5 jours / 4 nuits</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><circle cx="12" cy="11" r="5" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><circle cx="23" cy="13" r="4" fill="#FFF3BF" stroke="#1F3A5F" stroke-width="2"/><path d="M3 29c1-6 5-9 9-9s8 3 9 9M19 29c.5-4 2.5-7 5-7s5 2 6 7" stroke="#1F3A5F" stroke-width="2" fill="none"/></svg><div><dt>Élèves</dt><dd>Futurs élèves de 2de (actuels 3e)</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#FFF3BF" stroke="#1F3A5F" stroke-width="2"/><text x="17" y="22.5" text-anchor="middle" font-size="15" font-weight="700" fill="#C60B1E" font-family="sans-serif">€</text></svg><div><dt>Coût maximal</dt><dd>700 € par élève, tout compris</dd></div></div>
+  </dl>
+
+  <div class="grid g3 ideas">
+    <div class="card idea"><h3>Pratiquer la langue, découvrir une culture</h3><p>Se débrouiller au quotidien, vivre une autre culture de l’intérieur, rencontrer des jeunes du pays et échanger avec eux.</p></div>
+    <div class="card idea"><h3>Découvrir sur le terrain ce que l’on étudie</h3><p>Monuments, lieux de mémoire, quartiers et musées en lien direct avec les programmes de 3e et de 2de.</p></div>
+    <div class="card idea"><h3>Réussir son entrée au lycée</h3><p>Un projet commun qui soude le groupe dès les premières semaines de 2de.</p></div>
+  </div>
+
+  <div class="block">
+    <h3>Un pont entre la 3e et la 2de</h3>
+    <div class="steps">
+      <div class="card step y3">
+        <h4>En 3e • 2026-2027</h4>
+        <ul>
+          <li>Découverte des villes et premiers travaux dans chaque matière</li>
+          <li>Recherche d’un lycée partenaire sur place, pour créer des échanges avec ses élèves</li>
+          <li>Actions de financement avec les familles</li>
+        </ul>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 20h26M22 10l10 10-10 10" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="card step y2">
+        <h4>En 2de • sept. – oct. 2027</h4>
+        <ul>
+          <li>Voyage et, si possible, rencontre avec des élèves sur place</li>
+          <li>Carnet de voyage, blog, capsules vidéo</li>
+          <li>Restitution aux familles au retour</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note blue" style="margin-top:16px"><strong>Une vraie rencontre</strong>, avec une langue, avec une culture et avec des élèves. Dans chaque ville, nous cherchons un lycée partenaire pour échanger avec ses élèves pendant l’année de 3e, puis les rencontrer sur place.</p>
+  </div>
+
+  <div class="next"><a href="#pedagogie">Voir le projet pédagogique →</a></div>
+</section>
+
+<!-- ================= PÉDAGOGIE ================= -->
+<section id="pedagogie" class="view">
+  <div class="section-head">
+    <span class="eyebrow">Projet pédagogique</span>
+    <h2>Ce que chaque matière apporte au voyage</h2>
+    <p class="lead">Toutes les disciplines participent, avant, pendant et après le séjour. Voici, en quelques lignes, ce que les élèves feront dans chacune.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filtrer par destination">
+    <button type="button" data-f="all" aria-pressed="true">Toutes les matières</button>
+    <button type="button" data-f="es" aria-pressed="false">Cordoue</button>
+    <button type="button" data-f="de" aria-pressed="false">Berlin</button>
+  </div>
+  <div class="grid g2" id="subjects"></div>
+  <div class="next"><a href="#cordoue">Le programme à Cordoue →</a></div>
+</section>
+
+<!-- ================= CORDOUE ================= -->
+<section id="cordoue" class="view">
+  <div class="city-hero es">
+    <span class="eyebrow" style="color:var(--es-gold)">Groupe espagnol</span>
+    <h2>Cordoue</h2>
+    <p>Capitale d’al-Andalus au Xe siècle, Cordoue fut l’une des plus grandes villes d’Europe. Son centre historique, classé au patrimoine mondial de l’UNESCO, permet de lire sur place la rencontre des cultures chrétienne, juive et musulmane. Ville à taille humaine et en grande partie piétonne, elle se prête bien à un séjour où les élèves gagnent en autonomie.</p>
+    <svg class="art" id="art-es-city" viewBox="0 0 1000 190" aria-hidden="true"></svg>
+  </div>
+
+  <div class="block">
+    <h3>Le programme envisagé</h3>
+    <ol class="timeline">
+      <li class="day es-day"><div class="num"><div><small>JOUR</small>1</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Vol direct Oslo – Málaga, puis car jusqu’à Cordoue ; déjeuner à prévoir (pique-nique apporté ou option proposée par l’agence)</div><div class="slot s-a"><b>Après-midi</b>Mosquée-cathédrale, visite commentée avec écouteurs ; pont romain</div><div class="slot s-e"><b>Soir</b>Installation et dîner dans les familles d’accueil</div></div></li>
+      <li class="day es-day"><div class="num"><div><small>JOUR</small>2</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Rallye-jeu dans la ville, en espagnol ; quartier juif (Judería)</div><div class="slot s-a"><b>Après-midi</b>Musée des Beaux-Arts</div><div class="slot s-e"><b>Soir</b>Spectacle équestre « Pasión y Duende del Caballo Andaluz » aux Caballerizas Reales, à 20 h</div></div></li>
+      <li class="day es-day partner"><div class="num"><div><small>JOUR</small>3</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Maison séfarade, visite guidée en français ; à midi, défi-jeu du marché de la Corredera et pique-nique tous ensemble</div><div class="slot s-a"><b>Après-midi</b>Atelier de flamenco dans une école de danse ; centre de flamenco Posada del Potro</div><div class="slot s-e"><b>Soir</b>« Mi receta cordobesa » : on cuisine avec sa famille d’accueil</div></div></li>
+      <li class="day es-day"><div class="num"><div><small>JOUR</small>4</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Journée à Grenade : l’Alhambra, les palais nasrides et les jardins du Generalife</div><div class="slot s-a"><b>Après-midi</b>Suite de la visite, puis retour à Cordoue</div><div class="slot s-e"><b>Soir</b>Dîner en famille d’accueil</div></div></li>
+      <li class="day es-day"><div class="num"><div><small>JOUR</small>5</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Balade libre en petits groupes avec un défi photo « Mi Córdoba » : retrouver des lieux de la semaine et acheter un souvenir en espagnol, jusqu’au départ du car à 10 h</div><div class="slot s-a"><b>Après-midi</b>Car jusqu’à Málaga, vol direct vers Oslo</div><div class="slot s-e"><b>Soir</b>Arrivée à Oslo</div></div></li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <h3>La cuisine, en deux temps</h3>
+    <div class="grid g2">
+      <div class="card act"><svg viewBox="0 0 44 44"><path d="M7 20h30c0 9-6 15-15 15S7 29 7 20z" fill="#FCE6E8" stroke="#1F3A5F" stroke-width="2"/><path d="M15 14c0-3 3-3 3-6M22 14c0-3 3-3 3-6" stroke="#C60B1E" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><h3>« Mi receta cordobesa », en famille</h3><p>Le troisième soir, chaque élève cuisine avec sa famille d’accueil (salmorejo, tortilla…), prend des photos et note la recette en espagnol. Au retour, les élèves refont ces recettes en Norvège pour un petit buffet partagé avec les familles, et les rassemblent dans un livret illustré.</p></div></div>
+      <div class="card act"><svg viewBox="0 0 44 44"><path d="M6 16h32l-3 20H9z" fill="#FFF3BF" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><path d="M14 16c0-6 4-9 8-9s8 3 8 9" stroke="#1F3A5F" stroke-width="2" fill="none"/><circle cx="17" cy="25" r="3" fill="#C60B1E"/><circle cx="25" cy="27" r="3" fill="#2E8B57"/></svg><div><h3>« El reto del mercado », le défi-jeu du marché</h3><p>Un grand jeu par équipes au marché de la Corredera : avec un petit budget et une carte de missions en espagnol (demander un conseil à un marchand, trouver un produit typique, rester dans le budget…), chaque équipe compose sa part d’un pique-nique andalou et gagne des points. Puis tout le groupe déjeune ensemble sur la place.</p></div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Notre objectif</h3>
+    <div class="card act"><svg viewBox="0 0 44 44"><path d="M4 8h22a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H14l-6 5v-5H4z" fill="#C60B1E"/><path d="M18 22h18a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-2v4l-5-4H18z" fill="#F1BF00"/></svg><div><h3>Une rencontre avec des élèves de Cordoue</h3><p>Nous aimerions organiser une rencontre avec des élèves d’un lycée de Cordoue, autour d’activités sportives et de jeux, préparée par des échanges pendant l’année de 3e. Les contacts sont en cours : elle sera ajoutée au programme si elle se confirme.</p></div></div>
+  </div>
+
+  <div class="block grid g2">
+    <div class="card"><h3>Hébergement en familles d’accueil</h3><p>Les élèves sont accueillis par groupes de deux dans des familles de Cordoue, en pension complète. C’est une vraie immersion dans la langue et la vie quotidienne espagnoles. Chaque matin et chaque soir, le groupe se retrouve à un point de rendez-vous.</p></div>
+    <div class="card"><h3>Bon à savoir</h3><ul class="checklist"><li>Dates à confirmer selon les vols directs : du 27 septembre au 1er octobre, ou du 28 septembre au 2 octobre 2027.</li><li>Le vol aller part tôt, vers 6 h 30 : rendez-vous à l’aéroport d’Oslo vers 4 h 30.</li><li>Le déjeuner du premier jour n’est pas compris : prévoir un pique-nique pour le voyage.</li><li>Une pièce d’identité en cours de validité est indispensable.</li></ul></div>
+  </div>
+  <div class="next"><a href="#berlin">Le programme à Berlin →</a></div>
+</section>
+
+<!-- ================= BERLIN ================= -->
+<section id="berlin" class="view">
+  <div class="city-hero de">
+    <span class="eyebrow" style="color:var(--de-gold)">Groupe allemand</span>
+    <h2>Berlin</h2>
+    <p>Capitale d’un empire, puis d’une dictature, ville coupée en deux pendant la guerre froide et réunifiée en 1990 : Berlin permet de parcourir à pied l’histoire du XXe siècle étudiée en 3e. C’est aussi une métropole jeune et créative, idéale pour pratiquer l’allemand.</p>
+    <svg class="art" id="art-de-city" viewBox="0 0 1000 190" aria-hidden="true"></svg>
+  </div>
+
+  <div class="block">
+    <h3>Le programme envisagé</h3>
+    <ol class="timeline">
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>1</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Vol vers Berlin</div><div class="slot s-a"><b>Après-midi</b>Porte de Brandebourg, Mémorial aux Juifs assassinés d’Europe</div><div class="slot s-e"><b>Soir</b>Coupole du Reichstag</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>2</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Mémorial du Mur, Bernauer Straße</div><div class="slot s-a"><b>Après-midi</b>Palais des Larmes, Checkpoint Charlie ; East Side Gallery, croquis et photos</div><div class="slot s-e"><b>Soir</b>À préciser</div></div></li>
+      <li class="day de-day partner"><div class="num"><div><small>JOUR</small>3</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Journée avec l’établissement partenaire : cours partagés, activités en binômes</div><div class="slot s-a"><b>Après-midi</b>Découverte d’un quartier avec les correspondants, petite enquête en allemand</div><div class="slot s-e"><b>Soir</b>À préciser</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>4</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Topographie de la Terreur ou Musée juif</div><div class="slot s-a"><b>Après-midi</b>Musée allemand de la Technique ou mémorial de la prison de la Stasi</div><div class="slot s-e"><b>Soir</b>À préciser</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>5</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Île aux Musées (Neues Museum) ou Potsdam</div><div class="slot s-a"><b>Après-midi</b>Retour</div><div class="slot s-e"><b>Soir</b>Arrivée à Oslo</div></div></li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <h3>Pour aller plus loin</h3>
+    <div class="grid g2">
+      <div class="card act"><svg viewBox="0 0 44 44"><rect x="8" y="10" width="28" height="26" rx="3" fill="#F1F1F3" stroke="#1B1B1F" stroke-width="2"/><path d="M14 18h16M14 24h16M14 30h10" stroke="#D40000" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Mémorial de Sachsenhausen</h3><p>À environ une heure de Berlin. Une visite forte, préparée avec soin en classe avant le départ.</p></div></div>
+      <div class="card act"><svg viewBox="0 0 44 44"><circle cx="14" cy="16" r="8" fill="#FFCC00"/><rect x="22" y="8" width="14" height="14" fill="#D40000"/><path d="M8 38l10-14 10 14z" fill="#1B1B1F"/><rect x="28" y="26" width="8" height="12" fill="#1F3A5F"/></svg><div><h3>Weimar</h3><p>Goethe, Bach, le musée du Bauhaus et le mémorial de Buchenwald : une étape possible si le budget le permet.</p></div></div>
+    </div>
+  </div>
+
+  <div class="block grid g2">
+    <div class="card"><h3>L’établissement partenaire</h3><p>Nous cherchons un établissement berlinois où l’on enseigne le français, par exemple le lycée franco-allemand (Französisches Gymnasium). Les échanges commenceront dès la 3e. Si le partenariat le permet, les élèves pourraient être hébergés dans les familles des correspondants.</p></div>
+    <div class="card"><h3>Bon à savoir</h3><ul class="checklist"><li>La visite de la coupole du Reichstag est gratuite, sur inscription à l’avance.</li><li>Les lieux de mémoire sont préparés en classe pour des élèves de 15 ans.</li></ul></div>
+  </div>
+  <div class="next"><a href="#modalites">Les modalités du voyage →</a></div>
+</section>
+
+<!-- ================= MODALITÉS ================= -->
+<section id="modalites" class="view">
+  <div class="section-head">
+    <span class="eyebrow">Modalités pratiques</span>
+    <h2>Dates, organisation et prix</h2>
+    <p class="lead">Les informations ci-dessous seront précisées dès réception des devis des prestataires.</p>
+  </div>
+  <dl class="facts">
+    <div class="fact"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="23" rx="4" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M4 14h26" stroke="#1F3A5F" stroke-width="2"/><path d="M11 4v6M23 4v6" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round"/></svg><div><dt>Dates</dt><dd>Cordoue : 27 sept. – 1er oct. ou 28 sept. – 2 oct. 2027, selon les vols. Berlin : à préciser</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><path d="M3 20l28-9-4 6-21 7z" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><path d="M12 17l3-8 4-1-1 7" stroke="#C60B1E" stroke-width="2" fill="none"/></svg><div><dt>Transport</dt><dd>Cordoue : vol direct Norwegian Oslo-Gardermoen – Málaga, puis car privé jusqu’à Cordoue (environ 2 h). Ce car assure aussi la journée à Grenade et le retour à l’aéroport. Berlin : avion</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><path d="M5 30V14l12-9 12 9v16z" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="20" width="8" height="10" fill="#FFF3BF" stroke="#C60B1E" stroke-width="2"/></svg><div><dt>Hébergement</dt><dd>Cordoue : en familles d’accueil, pension complète. Berlin : à préciser</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="10" r="6" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M5 31c1-7 6-11 12-11s11 4 12 11" stroke="#1F3A5F" stroke-width="2" fill="none"/><path d="M13 24l4 4 4-4" stroke="#C60B1E" stroke-width="2" fill="none"/></svg><div><dt>Encadrement</dt><dd>Adèle, Nicolas et Gilles, enseignants de l’équipe projet</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#FFF3BF" stroke="#1F3A5F" stroke-width="2"/><text x="17" y="22.5" text-anchor="middle" font-size="15" font-weight="700" fill="#C60B1E" font-family="sans-serif">€</text></svg><div><dt>Prix maximal</dt><dd>700 € : transport, hébergement, repas, visites, assurance</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><rect x="6" y="4" width="22" height="27" rx="3" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M11 12h12M11 17h12M11 22h7" stroke="#C60B1E" stroke-width="2" stroke-linecap="round"/></svg><div><dt>Documents</dt><dd>Pièce d’identité valide, autorisations parentales, carte européenne d’assurance maladie ou équivalent</dd></div></div>
+  </dl>
+
+  <div class="block">
+    <h3>Le calendrier</h3>
+    <ol class="cal">
+      <li><b>Octobre 2026</b>Validation du projet par le conseil d’établissement</li>
+      <li><b>Novembre 2026</b>Devis, choix des prestataires, recherche d’un établissement partenaire</li>
+      <li><b>Décembre 2026 – mars 2027</b>Présentation du projet aux familles, coupon-réponse, premières actions de financement</li>
+      <li><b>Avril – juin 2027</b>Préparation en classe, correspondance, soirée culturelle, inscriptions définitives</li>
+      <li class="big"><b>Septembre – octobre 2027</b>Réunion avant le départ, puis voyage</li>
+      <li><b>Au retour</b>Restitution aux familles : exposition, blog et présentations des élèves</li>
+    </ol>
+  </div>
+  <div class="next"><a href="#financement">Le coût et son financement →</a></div>
+</section>
+
+<!-- ================= FINANCEMENT ================= -->
+<section id="financement" class="view">
+  <div class="section-head">
+    <span class="eyebrow">Coût et financement</span>
+    <h2>Alléger le coût, ensemble</h2>
+    <p class="lead">Le coût maximal est de 700 € par élève. Grâce à des actions menées tout au long de l’année de 3e, nous visons à réduire la part payée par les familles.</p>
+  </div>
+
+  <div class="card">
+    <h3>Exemple de répartition par élève</h3>
+    <div class="bar" role="img" aria-label="700 euros : environ 150 euros financés par les actions, environ 550 euros payés par les familles">
+      <div class="a">≈ 150 €<br>actions</div>
+      <div class="f">≈ 550 € à la charge des familles</div>
+    </div>
+    <div class="legend"><span>0 €</span><span>700 € maximum</span></div>
+    <h3 style="margin-top:22px">Un paiement étalé, par exemple en 5 fois</h3>
+    <div class="pay">
+      <div><b>110 €</b><span>janvier 2027</span></div>
+      <div><b>110 €</b><span>mars 2027</span></div>
+      <div><b>110 €</b><span>mai 2027</span></div>
+      <div><b>110 €</b><span>juin 2027</span></div>
+      <div><b>110 €</b><span>sept. 2027</span></div>
+    </div>
+    <p style="margin-top:14px;color:var(--muted)">Ces montants sont une hypothèse de travail, ajustée dès réception des devis et selon le résultat des actions.</p>
+  </div>
+
+  <div class="block">
+    <h3>Des idées d’actions</h3>
+    <p style="margin-bottom:14px">Ces actions font pleinement partie du projet. Elles sont laissées à l’initiative des parents, qui en ont la charge principale, avec la participation des élèves. Plus il y a d’actions, plus le coût du voyage s’allège pour chaque famille.</p>
+    <div class="grid g3" id="actions"></div>
+  </div>
+
+  <div class="block grid g2">
+    <div class="card"><h3>Comment s’organiser</h3><ul class="checklist"><li>Un parent référent par action, avec une date et un objectif annoncés.</li><li>Une caisse unique gérée selon les règles de l’établissement.</li><li>Un point régulier aux familles sur les sommes réunies.</li></ul></div>
+    <div class="note"><strong>Aucun élève ne doit renoncer au voyage pour des raisons financières.</strong> Des aides peuvent être sollicitées selon les règles de l’établissement. Vous pouvez le signaler, en toute confidentialité, dans le coupon-réponse.</div>
+  </div>
+  <div class="next"><a href="#reponse">Remplir le coupon-réponse →</a></div>
+</section>
+
+<!-- ================= RÉPONSE ================= -->
+<section id="reponse" class="view">
+  <div class="section-head">
+    <span class="eyebrow">Coupon-réponse</span>
+    <h2>Votre réponse</h2>
+    <p class="lead">Ce coupon nous permet de connaître votre décision, d’arrêter le nombre de participants et d’organiser les actions de financement.</p>
+  </div>
+
+  <form id="coupon" novalidate>
+    <fieldset>
+      <legend>L’élève</legend>
+      <div class="row">
+        <label class="f" for="el-nom">Nom<input type="text" id="el-nom" name="el-nom" autocomplete="family-name" required></label>
+        <label class="f" for="el-prenom">Prénom<input type="text" id="el-prenom" name="el-prenom" required></label>
+        <label class="f" for="el-classe">Classe de 3e<input type="text" id="el-classe" name="el-classe" placeholder="ex. 3e 1" required></label>
+      </div>
+      <div>
+        <p style="font-weight:600;margin-bottom:6px">Langue vivante étudiée</p>
+        <div class="row">
+          <label class="opt" for="lv-es"><input type="radio" id="lv-es" name="langue" value="Espagnol – Cordoue" required><span><strong>Espagnol</strong> → voyage à Cordoue</span></label>
+          <label class="opt" for="lv-de"><input type="radio" id="lv-de" name="langue" value="Allemand – Berlin"><span><strong>Allemand</strong> → voyage à Berlin</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>La rentrée 2027</legend>
+      <p style="font-weight:600">Envisagez-vous que votre enfant poursuive sa scolarité en 2de au Lycée français d’Oslo à la rentrée 2027 ?</p>
+      <p style="color:var(--muted);font-size:.95rem">Le voyage a lieu au début de la 2de : il concerne les élèves inscrits au lycée à cette date.</p>
+      <div class="opts">
+        <label class="opt" for="lfo1"><input type="radio" id="lfo1" name="lfo" value="Oui, au LFO" required><span>Oui</span></label>
+        <label class="opt" for="lfo2"><input type="radio" id="lfo2" name="lfo" value="Non, autre établissement"><span>Non, il ou elle rejoindra un autre établissement, par exemple dans le système norvégien</span></label>
+        <label class="opt" for="lfo3"><input type="radio" id="lfo3" name="lfo" value="Ne sait pas encore"><span>Nous ne savons pas encore</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Le responsable légal</legend>
+      <div class="row">
+        <label class="f" for="rl-nom">Nom et prénom<input type="text" id="rl-nom" name="rl-nom" autocomplete="name" required></label>
+        <label class="f" for="rl-mail">E-mail<input type="email" id="rl-mail" name="rl-mail" autocomplete="email" required></label>
+        <label class="f" for="rl-tel">Téléphone<input type="tel" id="rl-tel" name="rl-tel" autocomplete="tel"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Votre réponse</legend>
+      <div class="opts">
+        <label class="opt" for="r1"><input type="radio" id="r1" name="reponse" value="Engagement ferme : participera au voyage" required><span><strong>Nous nous engageons fermement</strong> : mon enfant participera au voyage, dans la limite d’un coût de 700 €.</span></label>
+        <label class="opt" for="r2"><input type="radio" id="r2" name="reponse" value="Sollicite un rendez-vous avant de se déterminer"><span><strong>Je sollicite un rendez-vous</strong> avec l’équipe avant de me déterminer.</span></label>
+        <label class="opt" for="r3"><input type="radio" id="r3" name="reponse" value="Ne participera pas"><span><strong>Mon enfant ne participera pas</strong> au voyage.</span></label>
+      </div>
+      <label class="f" for="motif" id="motif-wrap" hidden>Si vous le souhaitez, vous pouvez nous en indiquer la raison (facultatif)<textarea id="motif" name="motif"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Les actions de financement</legend>
+      <p>Je peux aider à :</p>
+      <div class="row" id="help-list"></div>
+      <label class="opt" for="aide"><input type="checkbox" id="aide" name="aide" value="oui"><span>Je souhaite être contacté(e), en toute confidentialité, au sujet des aides financières.</span></label>
+      <label class="f" for="comment">Commentaire ou question<textarea id="comment" name="comment"></textarea></label>
+    </fieldset>
+
+    <div class="actions-row">
+      <button type="submit" class="btn gold">Valider ma réponse</button>
+      <span id="form-err" class="err" role="alert"></span>
+    </div>
+  </form>
+
+  <div id="recap" class="card" aria-live="polite">
+    <h3>Merci ! Voici le récapitulatif de votre réponse</h3>
+    <p id="send-status" style="color:var(--muted)"></p>
+    <pre id="recap-text"></pre>
+    <div class="actions-row">
+      <button type="button" class="btn" id="copy-btn">Copier la réponse</button>
+      <a class="btn ghost" id="mail-btn" href="#">Envoyer par e-mail</a>
+      <button type="button" class="btn ghost" id="edit-btn">Modifier</button>
+    </div>
+    <p style="margin-top:10px;color:var(--muted);font-size:.92rem">Adresse de l’équipe projet : <span id="mail-text"></span></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="tri" aria-hidden="true"><span style="background:var(--es-red)"></span><span style="background:var(--es-gold)"></span><span style="background:#fff"></span><span style="background:var(--de-red)"></span><span style="background:var(--de-gold)"></span></div>
+  Lycée français d’Oslo • Projet de voyage Cordoue – Berlin 2027 • Document de présentation aux familles
+</footer>
+
+<script>
+/* ===== Réglages à compléter ===== */
+const CONFIG = {
+  email: "adresse.projet@exemple.no",   // adresse de l'équipe projet
+  endpoint: ""                           // plus tard : URL d'un service qui enregistre les réponses (Google Apps Script, Formspree…)
+};
+
+/* ===== Routing ===== */
+const views = [...document.querySelectorAll('.view')];
+const links = [...document.querySelectorAll('.menu a')];
+function show() {
+  const id = (location.hash || '#accueil').slice(1);
+  const target = document.getElementById(id);
+  const v = target && target.classList.contains('view') ? id : 'accueil';
+  views.forEach(s => s.classList.toggle('active', s.id === v));
+  links.forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', show);
+show();
+
+/* ===== Subjects ===== */
+const I = { // small 64x64 illustrations, navy + accent
+  es: `<svg viewBox="0 0 64 64"><path d="M6 10h36a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-10 9v-9H6a0 0 0 0 1 0 0z" fill="#C60B1E"/><text x="27" y="29" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="11" fill="#fff">¡Hola!</text><path d="M30 38h22a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6h-2v6l-8-6H30a6 6 0 0 1-6-6v-6a6 6 0 0 1 6-6z" fill="#F1BF00"/><text x="41" y="51" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="9" fill="#5C1A00">¿Qué tal?</text></svg>`,
+  de: `<svg viewBox="0 0 64 64"><path d="M6 10h36a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-10 9v-9H6z" fill="#1B1B1F"/><text x="27" y="29" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="11" fill="#FFCC00">Hallo!</text><path d="M30 38h22a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6h-2v6l-8-6H30a6 6 0 0 1-6-6v-6a6 6 0 0 1 6-6z" fill="#D40000"/><text x="41" y="51" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#fff">Wie geht’s?</text></svg>`,
+  hist: `<svg viewBox="0 0 64 64"><path d="M10 22h44L32 8z" fill="#1F3A5F"/><rect x="10" y="22" width="44" height="4" fill="#1F3A5F"/><g fill="#C9D5E8" stroke="#1F3A5F" stroke-width="2"><rect x="14" y="27" width="6" height="24"/><rect x="29" y="27" width="6" height="24"/><rect x="44" y="27" width="6" height="24"/></g><rect x="8" y="51" width="48" height="5" fill="#C60B1E"/></svg>`,
+  geo: `<svg viewBox="0 0 64 64"><path d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z" fill="#E1F0E6" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><path d="M22 8v42M42 14v42" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="3 3"/><path d="M32 20c-5 0-8 4-8 8 0 6 8 14 8 14s8-8 8-14c0-4-3-8-8-8z" fill="#C60B1E"/><circle cx="32" cy="28" r="3" fill="#fff"/></svg>`,
+  emc: `<svg viewBox="0 0 64 64"><path d="M32 8v44M18 56h28" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round"/><path d="M10 18h44" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round"/><path d="M10 18l-6 16h12zM54 18l-6 16h12z" fill="none" stroke="#1F3A5F" stroke-width="2"/><path d="M4 34a6 4 0 0 0 12 0zM48 34a6 4 0 0 0 12 0z" fill="#F1BF00"/><circle cx="32" cy="8" r="4" fill="#C60B1E"/></svg>`,
+  arts: `<svg viewBox="0 0 64 64"><path d="M32 6C17 6 6 17 6 30c0 12 10 20 20 18 5-1 4-7 8-8 5-1 8 5 14 3 7-3 10-9 10-15C58 15 46 6 32 6z" fill="#FFF3D6" stroke="#1F3A5F" stroke-width="2"/><circle cx="20" cy="22" r="4.5" fill="#C60B1E"/><circle cx="32" cy="16" r="4.5" fill="#F1BF00"/><circle cx="44" cy="20" r="4.5" fill="#1F3A5F"/><circle cx="18" cy="35" r="4.5" fill="#2E8B57"/><path d="M40 60l14-24" stroke="#1F3A5F" stroke-width="4" stroke-linecap="round"/></svg>`,
+  mus: `<svg viewBox="0 0 64 64"><ellipse cx="24" cy="44" rx="14" ry="12" fill="#C9874A" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="24" cy="30" rx="10" ry="9" fill="#C9874A" stroke="#1F3A5F" stroke-width="2"/><circle cx="24" cy="40" r="4" fill="#1F3A5F"/><path d="M28 30l20-22" stroke="#1F3A5F" stroke-width="4" stroke-linecap="round"/><path d="M50 30v14" stroke="#C60B1E" stroke-width="3"/><circle cx="46" cy="46" r="4" fill="#C60B1E"/></svg>`,
+  maths: `<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="8" fill="#FFF8DC"/><g transform="translate(32 32)"><rect x="-14" y="-14" width="28" height="28" fill="#1F3A5F"/><rect x="-14" y="-14" width="28" height="28" fill="#C60B1E" transform="rotate(45)"/><circle r="7" fill="#F1BF00"/></g><g fill="#1F3A5F" opacity=".25"><circle cx="8" cy="8" r="3"/><circle cx="56" cy="8" r="3"/><circle cx="8" cy="56" r="3"/><circle cx="56" cy="56" r="3"/></g></svg>`,
+  techno: `<svg viewBox="0 0 64 64"><circle cx="50" cy="12" r="7" fill="#F1BF00"/><path d="M50 1v3M61 12h-3M58 4l-2 2" stroke="#F1BF00" stroke-width="2" stroke-linecap="round"/><path d="M6 32L30 14l24 18" fill="none" stroke="#1F3A5F" stroke-width="3" stroke-linejoin="round"/><path d="M12 30v26h36V30" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M14 27l12-9 10 7.5" fill="#1F3A5F"/><path d="M16 26l10-7.4 8 6" stroke="#9FB4D1" stroke-width="1.5" fill="none"/><rect x="25" y="40" width="10" height="16" fill="#C60B1E"/><path d="M38 38h6v6h-6z" fill="#fff" stroke="#1F3A5F" stroke-width="1.5"/><path d="M44 48c4-6 10-6 14-2-4 0-8 2-10 6" fill="#2E8B57"/></svg>`,
+  snt: `<svg viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="32" rx="4" fill="#1F3A5F"/><rect x="12" y="14" width="40" height="24" rx="2" fill="#E9EFF7"/><text x="32" y="31" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="#C60B1E">&lt;/&gt;</text><path d="M4 46h56l-4 6H8z" fill="#9FB4D1"/><circle cx="50" cy="20" r="6" fill="#F1BF00"/><path d="M47 20l2 2 4-4" stroke="#1F3A5F" stroke-width="1.8" fill="none"/></svg>`,
+  more: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M32 20v24M20 32h24" stroke="#C60B1E" stroke-width="5" stroke-linecap="round"/><circle cx="52" cy="14" r="6" fill="#F1BF00"/><rect x="6" y="46" width="10" height="10" fill="#1F3A5F"/></svg>`,
+  fr: `<svg viewBox="0 0 64 64"><path d="M8 12c8-4 16-4 24 2v40c-8-6-16-6-24-2z" fill="#fff" stroke="#1F3A5F" stroke-width="2"/><path d="M56 12c-8-4-16-4-24 2v40c8-6 16-6 24-2z" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M13 22h14M13 28h14M13 34h10M37 22h14M37 28h10" stroke="#9FB4D1" stroke-width="2"/><path d="M40 50l16-16 4 4-16 16-6 2z" fill="#C60B1E"/></svg>`,
+};
+const SUBJECTS = [
+  ['es', 'Espagnol', ['es'], 'Vivre en famille d’accueil, rencontrer des élèves andalous, interroger des habitants pendant le rallye : la langue devient un outil. Objectif : franchir un palier du cadre européen, de A2 vers B1 ou de B1 vers B2 selon le niveau de chacun.', ['3e', '2de']],
+  ['de', 'Allemand', ['de'], 'Les mêmes situations réelles à Berlin : échanges avec les correspondants, enquête dans un quartier, lecture de documents authentiques. Objectif : de A2 vers B1 ou de B1 vers B2 selon le niveau de chacun.', ['3e', '2de']],
+  ['hist', 'Histoire-géographie et EMC', ['es', 'de'], 'À Cordoue, la Méditerranée médiévale et la rencontre de trois cultures (programme de 2de) ; à Berlin, les guerres mondiales, la Shoah, la guerre froide et la réunification (programme de 3e). Les élèves lisent une ville et ses cartes, observent le tourisme, et réfléchissent à la tolérance, à la mémoire et à la démocratie, avec un débat au retour.', ['3e', '2de']],
+  ['arts', 'Arts plastiques et histoire des arts', ['es', 'de'], 'Arcs et décors géométriques de la mosquée-cathédrale, street art de l’East Side Gallery, architecture contemporaine : carnet de croquis et série de photos.', ['3e']],
+  ['maths', 'Mathématiques', ['es', 'de'], 'Reproduire les pavages et motifs andalous grâce aux transformations vues en 3e, prolongées par les vecteurs en 2de. Échelles, plans et suivi du budget du voyage.', ['3e', '2de']],
+  ['techno', 'Technologie', ['es', 'de'], 'Concevoir un habitat bioclimatique à énergie positive adapté à Cordoue ou à Berlin : climat, culture et esthétique locales (arabesques et patios, ou Bauhaus). Les élèves comparent les solutions traditionnelles (murs épais, patios, ombre) aux techniques actuelles (isolation, panneaux solaires) et modélisent leur projet en 3D.', ['3e']],
+  ['snt', 'Sciences numériques et technologie', ['es', 'de'], 'Créer le blog du voyage pour raconter l’expérience : textes, photos, code, et usage réfléchi de l’intelligence artificielle. Les élèves apprennent à publier une page web, à retoucher leurs photos et à vérifier ce que produit une IA.', ['2de']],
+  ['more', 'Et d’autres enseignements', ['es', 'de'], 'D’autres disciplines pourront se rattacher à la thématique du voyage au fil de l’année, selon les projets des équipes : musique, français, EPS…', []],
+];
+document.getElementById('subjects').innerHTML = SUBJECTS.map(([k, name, dest, txt, lv]) => `
+  <article class="card subject" data-dest="${dest.join(' ')}">
+    <div class="ico">${I[k]}</div>
+    <div><h3>${name}</h3><p>${txt}</p>
+      <div class="chips">${lv.map(l => `<span class="chip">${l}</span>`).join('')}${dest.length === 1 ? `<span class="chip ${dest[0] === 'es' ? 'c-es' : 'c-de'}">${dest[0] === 'es' ? 'Cordoue' : 'Berlin'}</span>` : `<span class="chip c-es">Cordoue</span><span class="chip c-de">Berlin</span>`}</div>
+    </div>
+  </article>`).join('');
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('.subject').forEach(s => s.classList.toggle('hide', f !== 'all' && !s.dataset.dest.includes(f)));
+}));
+
+/* ===== Funding actions ===== */
+const ACTIONS = [
+  ['Vente de gâteaux et crêpes', 'Simple et rapide à organiser', 2],
+  ['Marché d’objets faits main', 'Objets réalisés par les élèves', 2],
+  ['Emballage de cadeaux', 'Dans un commerce partenaire', 2],
+  ['Tombola ou loto', 'Avec des lots offerts par des commerces', 3],
+  ['Vide-grenier', 'Vêtements, livres, jeux', 2],
+  ['Course parrainée', 'Les élèves cherchent des parrains', 3],
+  ['Soirée culturelle Espagne – Allemagne', 'Élèves, enseignants et parents', 3],
+  ['Mécénat local', 'Entreprises et commerces', 3],
+];
+document.getElementById('actions').innerHTML = ACTIONS.map(([n, p, k]) => `
+  <div class="card"><h3>${n}</h3><p style="color:var(--muted)">${p}</p>
+  <p style="margin-top:8px">Potentiel : <span class="pot" aria-label="${k} sur 3">${'€'.repeat(k)}<i>${'€'.repeat(3 - k)}</i></span></p></div>`).join('');
+document.getElementById('help-list').innerHTML = ['Ventes de gâteaux', 'Marché d’objets faits main', 'Emballage de cadeaux', 'Tombola ou loto (lots, organisation)', 'Vide-grenier', 'Soirée culturelle', 'Mécénat : contacter une entreprise'].map((n, i) =>
+  `<label class="opt" for="h${i}"><input type="checkbox" id="h${i}" name="aider" value="${n}"><span>${n}</span></label>`).join('');
+
+/* ===== Form ===== */
+const form = document.getElementById('coupon');
+const recap = document.getElementById('recap');
+document.getElementById('mail-text').textContent = CONFIG.email;
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = document.getElementById('form-err');
+  const fd = new FormData(form);
+  const need = [['el-nom', 'le nom de l’élève'], ['el-prenom', 'le prénom de l’élève'], ['el-classe', 'la classe'], ['langue', 'la langue étudiée'], ['lfo', 'la scolarité prévue en 2de'], ['rl-nom', 'le nom du responsable légal'], ['rl-mail', 'l’e-mail'], ['reponse', 'votre réponse']];
+  const missing = need.filter(([k]) => !(fd.get(k) || '').toString().trim()).map(([, l]) => l);
+  if (missing.length) { err.textContent = t('Il manque : ') + missing.map(t).join(', ') + '.'; return; }
+  if (!/^\S+@\S+\.\S+$/.test(fd.get('rl-mail'))) { err.textContent = t('L’adresse e-mail ne semble pas valide.'); return; }
+  err.textContent = '';
+  const data = {
+    eleve: `${fd.get('el-prenom').trim()} ${fd.get('el-nom').trim().toUpperCase()}`,
+    classe: fd.get('el-classe').trim(),
+    langue: fd.get('langue'),
+    lfo: fd.get('lfo'),
+    responsable: fd.get('rl-nom').trim(),
+    email: fd.get('rl-mail').trim(),
+    telephone: (fd.get('rl-tel') || '').trim(),
+    reponse: fd.get('reponse'),
+    aide_actions: fd.getAll('aider'),
+    contact_aides: fd.get('aide') === 'oui',
+    motif: fd.get('reponse') === 'Ne participera pas' ? (fd.get('motif') || '').trim() : '',
+    commentaire: (fd.get('comment') || '').trim(),
+    date: new Date().toLocaleString('fr-FR'),
+  };
+  const text = [
+    t('Coupon-réponse – Voyage Cordoue / Berlin 2027'),
+    t('Élève : ') + `${data.eleve} (${data.classe})`,
+    t('Langue / destination : ') + t(data.langue),
+    t('Scolarité en 2de au LFO : ') + t(data.lfo),
+    t('Responsable légal : ') + `${data.responsable} – ${data.email}${data.telephone ? ' – ' + data.telephone : ''}`,
+    t('Réponse : ') + t(data.reponse),
+    data.motif ? t('Raison indiquée : ') + data.motif : '',
+    t('Peut aider à : ') + (data.aide_actions.length ? data.aide_actions.map(t).join(', ') : '—'),
+    t('Souhaite être contacté(e) pour les aides : ') + t(data.contact_aides ? 'oui' : 'non'),
+    data.commentaire ? t('Commentaire : ') + data.commentaire : '',
+  ].filter(Boolean).join('\n');
+  document.getElementById('recap-text').textContent = text;
+  document.getElementById('mail-btn').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(t('Coupon-réponse voyage 2027 – ') + data.eleve)}&body=${encodeURIComponent(text)}`;
+  const status = document.getElementById('send-status');
+  status.textContent = t('Pour nous la transmettre, envoyez-la par e-mail ou copiez-la dans un message à l’équipe projet.');
+  if (CONFIG.endpoint) {
+    try {
+      const r = await fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      status.textContent = t(r.ok ? 'Votre réponse a bien été enregistrée. Vous pouvez en garder une copie.' : 'L’enregistrement automatique a échoué : merci de nous envoyer votre réponse par e-mail.');
+    } catch { status.textContent = t('L’enregistrement automatique a échoué : merci de nous envoyer votre réponse par e-mail.'); }
+  }
+  form.style.display = 'none';
+  recap.classList.add('show');
+  recap.scrollIntoView({ block: 'start' });
+});
+document.getElementById('edit-btn').addEventListener('click', () => { recap.classList.remove('show'); form.style.display = ''; });
+document.getElementById('copy-btn').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(document.getElementById('recap-text').textContent); e.target.textContent = t('Copié !'); }
+  catch { e.target.textContent = t('Sélectionnez le texte pour le copier'); }
+});
+
+
+/* ===== Emblems Cordoue / Berlin ===== */
+const EMB_ES = `<svg viewBox="0 0 64 64" role="img" aria-label="Cordoue"><circle cx="32" cy="32" r="32" fill="#C60B1E"/><circle cx="32" cy="32" r="28" fill="none" stroke="#F1BF00" stroke-width="2"/><path d="M19 48V33a13 13 0 1 1 26 0v15z" fill="#5E0610"/><path d="M20.7 39.5A13.5 13.5 0 1 1 43.3 39.5" fill="none" stroke="#F6E7C8" stroke-width="6"/><path d="M20.7 39.5A13.5 13.5 0 1 1 43.3 39.5" fill="none" stroke="#B3121F" stroke-width="6" stroke-dasharray="4 4"/><rect x="16" y="39" width="4" height="11" fill="#E9D7B0"/><rect x="44" y="39" width="4" height="11" fill="#E9D7B0"/><rect x="13" y="50" width="38" height="3" fill="#F1BF00"/></svg>`;
+const EMB_DE = `<svg viewBox="0 0 64 64" role="img" aria-label="Berlin"><circle cx="32" cy="32" r="32" fill="#2B2B31"/><circle cx="32" cy="32" r="28" fill="none" stroke="#D9B54A" stroke-width="1.2"/><g fill="#FFCC00"><rect x="25" y="17" width="14" height="4"/><path d="M28 17l2-4h4l2 4z"/><rect x="14" y="22" width="36" height="4"/><rect x="12.5" y="26" width="39" height="2.5"/><rect x="15" y="29" width="3.5" height="19"/><rect x="21.5" y="29" width="3.5" height="19"/><rect x="28" y="29" width="3.5" height="19"/><rect x="34.5" y="29" width="3.5" height="19"/><rect x="41" y="29" width="3.5" height="19"/><rect x="47" y="29" width="3" height="19"/></g><line x1="8" y1="49.5" x2="56" y2="49.5" stroke="#D9B54A" stroke-width="1.5"/><rect x="23" y="52" width="5" height="5" fill="#D40000"/><path d="M34 57.5l3-5.5 3 5.5z" fill="#2E5BBF"/></svg>`;
+['pedagogie', 'modalites', 'financement', 'reponse'].forEach(id => {
+  const head = document.querySelector('#' + id + ' .section-head');
+  head.classList.add('emb');
+  head.insertAdjacentHTML('beforeend', `<div class="emblems"><a href="#cordoue" title="Cordoue">${EMB_ES}</a><a href="#berlin" title="Berlin">${EMB_DE}</a></div>`);
+});
+document.querySelectorAll('input[name=reponse]').forEach(r => r.addEventListener('change', () => {
+  document.getElementById('motif-wrap').hidden = !document.getElementById('r3').checked;
+}));
+
+/* ===== Illustrations ===== */
+const NS = 'http://www.w3.org/2000/svg';
+function arches(svg, w, h, n, opts = {}) {
+  // row of horseshoe arches with red / cream voussoirs (mosque of Córdoba)
+  const step = w / n, r = step * 0.38, cy = h - step * 0.95;
+  let s = `<rect x="0" y="${cy - r - 14}" width="${w}" height="${h}" fill="${opts.wall || '#8E0816'}" opacity="${opts.wallOp ?? .55}"/>`;
+  for (let i = 0; i < n; i++) {
+    const cx = step * (i + .5), x0 = cx - .866 * r, x1 = cx + .866 * r, y = cy + .5 * r;
+    const d = `M${x0} ${y} A${r} ${r} 0 1 1 ${x1} ${y}`;
+    s += `<path d="M${x0 + 4} ${h} V${y} A${r - 4} ${r - 4} 0 1 1 ${x1 - 4} ${y} V${h}z" fill="${opts.inside || '#5E0610'}"/>`;
+    s += `<path d="${d}" stroke="#F6E7C8" stroke-width="12" fill="none"/>`;
+    s += `<path d="${d}" stroke="#B3121F" stroke-width="12" fill="none" stroke-dasharray="${(r * 4.19) / 14} ${(r * 4.19) / 14}"/>`;
+    s += `<rect x="${cx - step / 2 - 4}" y="${y}" width="8" height="${h - y}" fill="#E9D7B0"/>`;
+  }
+  svg.insertAdjacentHTML('beforeend', s);
+}
+function berlin(svg, w, h, scale = 1) {
+  // dark grey Bauhaus composition: fine gold lines, small primary shapes, golden Brandenburg Gate
+  const G = '#D9B54A', lw = 1.6;
+  let s = '';
+  s += `<line x1="${w * .03}" y1="${h * .3}" x2="${w * .44}" y2="${h * .3}" stroke="${G}" stroke-width="${lw}"/>`;
+  s += `<line x1="${w * .17}" y1="${h * .12}" x2="${w * .17}" y2="${h}" stroke="${G}" stroke-width="${lw}"/>`;
+  s += `<circle cx="${w * .17}" cy="${h * .62}" r="${44 * scale}" fill="none" stroke="${G}" stroke-width="${lw}"/>`;
+  s += `<circle cx="${w * .17}" cy="${h * .62}" r="${16 * scale}" fill="#FFCC00"/>`;
+  s += `<rect x="${w * .25}" y="${h * .3 - 30 * scale}" width="${30 * scale}" height="${30 * scale}" fill="#D40000"/>`;
+  s += `<line x1="${w * .62}" y1="${h * .55}" x2="${w * .97}" y2="${h * .55}" stroke="${G}" stroke-width="${lw}"/>`;
+  s += `<circle cx="${w * .92}" cy="${h * .55}" r="${5 * scale}" fill="${G}"/>`;
+  s += `<path d="M0 ${h} V${h - 34 * scale} h${44 * scale} v${-16 * scale} h${30 * scale} v${16 * scale} H${w * .36} V${h}z" fill="#3E3E46"/>`;
+  s += `<rect x="${w * .62}" y="${h - 46 * scale}" width="${70 * scale}" height="${46 * scale}" fill="#3E3E46"/>`;
+  // TV tower
+  const tx = w * .8, th = Math.min(160 * scale, h * .62);
+  s += `<rect x="${tx - 3 * scale}" y="${h - th}" width="${6 * scale}" height="${th}" fill="#C9CDD6"/><circle cx="${tx}" cy="${h - th * .75}" r="${13 * scale}" fill="#C9CDD6"/><rect x="${tx - 1}" y="${h - th - 18 * scale}" width="2" height="${18 * scale}" fill="#D40000"/>`;
+  s += `<path d="M${w * .28} ${h} l${22 * scale} ${-38 * scale} l${22 * scale} ${38 * scale}z" fill="#2E5BBF"/>`;
+  // Brandenburg Gate
+  const bx = w * .5, gw = 190 * scale, gh = 92 * scale, top = h - gh;
+  s += `<g fill="#FFCC00"><rect x="${bx - gw / 2}" y="${top}" width="${gw}" height="${12 * scale}"/><rect x="${bx - gw / 2 - 6 * scale}" y="${top + 12 * scale}" width="${gw + 12 * scale}" height="${6 * scale}"/>`;
+  for (let i = 0; i < 6; i++) s += `<rect x="${bx - gw / 2 + 6 * scale + i * (gw - 22 * scale) / 5}" y="${top + 18 * scale}" width="${10 * scale}" height="${gh - 18 * scale}"/>`;
+  s += `<rect x="${bx - 26 * scale}" y="${top - 12 * scale}" width="${52 * scale}" height="${12 * scale}"/><path d="M${bx - 14 * scale} ${top - 12 * scale} l${6 * scale} ${-14 * scale} h${16 * scale} l${6 * scale} ${14 * scale}z"/></g>`;
+  s += `<line x1="0" y1="${h - 1}" x2="${w}" y2="${h - 1}" stroke="${G}" stroke-width="${lw * 1.5}"/>`;
+  svg.insertAdjacentHTML('beforeend', s);
+}
+arches(document.getElementById('art-es-home'), 560, 170, 6);
+arches(document.getElementById('art-es-city'), 1000, 190, 11, { wallOp: .35 });
+berlin(document.getElementById('art-de-home'), 560, 170, .85);
+berlin(document.getElementById('art-de-city'), 1000, 190, 1);
+/* ===== English version ===== */
+const EN = {
+
+  "Pratiquer la langue, découvrir une culture": "Using the language, discovering a culture",
+  "Se débrouiller au quotidien, vivre une autre culture de l’intérieur, rencontrer des jeunes du pays et échanger avec eux.": "Managing everyday situations, experiencing another culture from the inside, meeting young people from the country and talking with them.",
+  "Recherche d’un lycée partenaire sur place, pour créer des échanges avec ses élèves": "Finding a partner school in each city to set up exchanges with its students",
+  "Une vraie rencontre": "A real encounter",
+  ", avec une langue, avec une culture et avec des élèves. Dans chaque ville, nous cherchons un lycée partenaire pour échanger avec ses élèves pendant l’année de 3e, puis les rencontrer sur place.": ", with a language, a culture and other students. In each city, we are looking for a partner school so our students can exchange with its students during 3e, then meet them on the trip.",
+  "Histoire-géographie et EMC": "History, geography and civics",
+  "À Cordoue, la Méditerranée médiévale et la rencontre de trois cultures (programme de 2de) ; à Berlin, les guerres mondiales, la Shoah, la guerre froide et la réunification (programme de 3e). Les élèves lisent une ville et ses cartes, observent le tourisme, et réfléchissent à la tolérance, à la mémoire et à la démocratie, avec un débat au retour.": "In Córdoba, the medieval Mediterranean and the meeting of three cultures (2de curriculum); in Berlin, the world wars, the Holocaust, the Cold War and reunification (3e curriculum). Students read a city and its maps, observe tourism, and reflect on tolerance, remembrance and democracy, with a debate on our return.",
+  "Concevoir un habitat bioclimatique à énergie positive adapté à Cordoue ou à Berlin : climat, culture et esthétique locales (arabesques et patios, ou Bauhaus). Les élèves comparent les solutions traditionnelles (murs épais, patios, ombre) aux techniques actuelles (isolation, panneaux solaires) et modélisent leur projet en 3D.": "Designing an energy-positive bioclimatic home suited to Córdoba or Berlin: local climate, culture and style (arabesques and patios, or Bauhaus). Students compare traditional solutions (thick walls, patios, shade) with modern techniques (insulation, solar panels) and model their project in 3D.",
+  "Créer le blog du voyage pour raconter l’expérience : textes, photos, code, et usage réfléchi de l’intelligence artificielle. Les élèves apprennent à publier une page web, à retoucher leurs photos et à vérifier ce que produit une IA.": "Creating the trip blog to tell the story: writing, photos, code, and thoughtful use of artificial intelligence. Students learn to publish a web page, edit their photos and check what an AI produces.",
+  "Et d’autres enseignements": "And other subjects",
+  "D’autres disciplines pourront se rattacher à la thématique du voyage au fil de l’année, selon les projets des équipes : musique, français, EPS…": "Other subjects may link up with the trip’s theme during the year, depending on teachers’ projects: music, French, PE…",
+  "Soir": "Evening",
+  "À préciser": "To be confirmed",
+  "Vol direct Oslo – Málaga, puis car jusqu’à Cordoue ; déjeuner à prévoir (pique-nique apporté ou option proposée par l’agence)": "Direct flight Oslo – Málaga, then coach to Córdoba; lunch to be arranged (packed lunch or an option offered by the travel agency)",
+  "Mosquée-cathédrale, visite commentée avec écouteurs ; pont romain": "Mosque-Cathedral, guided visit with headsets; Roman bridge",
+  "Installation et dîner dans les familles d’accueil": "Settling in and dinner with host families",
+  "Musée des Beaux-Arts": "Fine Arts Museum",
+  "Spectacle équestre « Pasión y Duende del Caballo Andaluz » aux Caballerizas Reales, à 20 h": "The “Pasión y Duende del Caballo Andaluz” horse show at the Caballerizas Reales, at 8 pm",
+  "Maison séfarade, visite guidée en français ; à midi, défi-jeu du marché de la Corredera et pique-nique tous ensemble": "Sephardic House, guided tour in French; at lunchtime, the Corredera market game and a group picnic",
+  "« Mi receta cordobesa » : on cuisine avec sa famille d’accueil": "“Mi receta cordobesa”: cooking with the host family",
+  "Suite de la visite, puis retour à Cordoue": "End of the visit, then back to Córdoba",
+  "Dîner en famille d’accueil": "Dinner with host families",
+  "Balade libre en petits groupes avec un défi photo « Mi Córdoba » : retrouver des lieux de la semaine et acheter un souvenir en espagnol, jusqu’au départ du car à 10 h": "Free walk in small groups with a “Mi Córdoba” photo challenge: find places from the week and buy a souvenir in Spanish, until the coach leaves at 10 am",
+  "Arrivée à Oslo": "Arrival in Oslo",
+  "Porte de Brandebourg, Mémorial aux Juifs assassinés d’Europe": "Brandenburg Gate, Memorial to the Murdered Jews of Europe",
+  "Coupole du Reichstag": "Reichstag dome",
+  "Palais des Larmes, Checkpoint Charlie ; East Side Gallery, croquis et photos": "Palace of Tears, Checkpoint Charlie; East Side Gallery, sketches and photos",
+  "Le troisième soir, chaque élève cuisine avec sa famille d’accueil (salmorejo, tortilla…), prend des photos et note la recette en espagnol. Au retour, les élèves refont ces recettes en Norvège pour un petit buffet partagé avec les familles, et les rassemblent dans un livret illustré.": "On the third evening, each student cooks with their host family (salmorejo, tortilla…), takes photos and writes down the recipe in Spanish. Back home, students cook these recipes again in Norway for a small buffet shared with families, and collect them in an illustrated booklet.",
+  "« El reto del mercado », le défi-jeu du marché": "“El reto del mercado”, the market game",
+  "Un grand jeu par équipes au marché de la Corredera : avec un petit budget et une carte de missions en espagnol (demander un conseil à un marchand, trouver un produit typique, rester dans le budget…), chaque équipe compose sa part d’un pique-nique andalou et gagne des points. Puis tout le groupe déjeune ensemble sur la place.": "A team game at the Corredera market: with a small budget and a mission card in Spanish (ask a stallholder for advice, find a local product, stay within budget…), each team puts together its share of an Andalusian picnic and earns points. Then the whole group has lunch together on the square.",
+  "Les élèves sont accueillis par groupes de deux dans des familles de Cordoue, en pension complète. C’est une vraie immersion dans la langue et la vie quotidienne espagnoles. Chaque matin et chaque soir, le groupe se retrouve à un point de rendez-vous.": "Students stay in pairs with families in Córdoba, with all meals included. It is a real immersion in Spanish language and daily life. Every morning and evening, the group meets at a set meeting point.",
+  "Cordoue : vol direct Norwegian Oslo-Gardermoen – Málaga, puis car privé jusqu’à Cordoue (environ 2 h). Ce car assure aussi la journée à Grenade et le retour à l’aéroport. Berlin : avion": "Córdoba: direct Norwegian flight Oslo-Gardermoen – Málaga, then a private coach to Córdoba (about 2 hours). The same coach covers the Granada day and the return to the airport. Berlin: plane",
+  "Adèle, Nicolas et Gilles, enseignants de l’équipe projet": "Adèle, Nicolas and Gilles, teachers from the project team",
+  "Octobre 2026": "October 2026",
+  "Validation du projet par le conseil d’établissement": "Project approved by the school board",
+  "Novembre 2026": "November 2026",
+  "Devis, choix des prestataires, recherche d’un établissement partenaire": "Quotes, choice of providers, search for a partner school",
+  "Décembre 2026 – mars 2027": "December 2026 – March 2027",
+  "Présentation du projet aux familles, coupon-réponse, premières actions de financement": "Project presented to families, reply form, first fundraising events",
+  "Des idées d’actions": "Fundraising ideas",
+  "Ces actions font pleinement partie du projet. Elles sont laissées à l’initiative des parents, qui en ont la charge principale, avec la participation des élèves. Plus il y a d’actions, plus le coût du voyage s’allège pour chaque famille.": "These events are a full part of the project. They are left to parents’ initiative, as parents are mainly responsible for them, with students taking part. The more events there are, the lower the cost for each family.",
+  "Simple et rapide à organiser": "Quick and easy to organise",
+  "Marché d’objets faits main": "Handmade crafts sale",
+  "Objets réalisés par les élèves": "Items made by students",
+  "Dans un commerce partenaire": "In a partner shop",
+  "Avec des lots offerts par des commerces": "With prizes donated by shops",
+  "Vêtements, livres, jeux": "Clothes, books, games",
+  "Les élèves cherchent des parrains": "Students find sponsors",
+  "Élèves, enseignants et parents": "Students, teachers and parents",
+  "Entreprises et commerces": "Companies and shops",
+  "La rentrée 2027": "September 2027",
+  "Envisagez-vous que votre enfant poursuive sa scolarité en 2de au Lycée français d’Oslo à la rentrée 2027 ?": "Do you plan for your child to continue in 2de at the Lycée français d’Oslo in September 2027?",
+  "Le voyage a lieu au début de la 2de : il concerne les élèves inscrits au lycée à cette date.": "The trip takes place at the start of 2de: it is for students enrolled at the lycée at that time.",
+  "Oui": "Yes",
+  "Non, il ou elle rejoindra un autre établissement, par exemple dans le système norvégien": "No, they will join another school, for example in the Norwegian system",
+  "Nous ne savons pas encore": "We don’t know yet",
+  "la scolarité prévue en 2de": "your plans for 2de",
+  "Scolarité en 2de au LFO : ": "2de at the LFO: ",
+  "Oui, au LFO": "Yes, at the LFO",
+  "Non, autre établissement": "No, another school",
+  "Ne sait pas encore": "Not sure yet",
+
+  "Matin et midi": "Morning and lunchtime",
+  "Vol direct Oslo – Málaga, puis car jusqu’à Cordoue ; déjeuner à prévoir (pique-nique apporté ou option proposée par l’agence)": "Direct flight Oslo – Málaga, then coach to Córdoba; lunch to be arranged (packed lunch or an option offered by the travel agency)",
+  "Mosquée-cathédrale, visite commentée avec écouteurs ; pont romain ; installation dans les familles d’accueil, premier atelier cuisine en famille": "Mosque-Cathedral, guided visit with headsets; Roman bridge; settling in with host families, first cooking session with the family",
+  "Maison séfarade, visite guidée en français ; défi du marché de la Corredera, puis pique-nique tous ensemble sur la plaza de la Corredera": "Sephardic House, guided tour in French; Corredera market challenge, then a group picnic on the Plaza de la Corredera",
+  "La cuisine, en deux temps": "Cooking, in two parts",
+  "« Mi receta cordobesa », en famille": "“Mi receta cordobesa”, with the host family",
+  "Un soir, chaque élève cuisine avec sa famille d’accueil (salmorejo, tortilla…), prend des photos et note la recette en espagnol. Une partie pourra être partagée lors du pique-nique. Au retour, les recettes formeront un petit livre illustré.": "One evening, each student cooks with their host family (salmorejo, tortilla…), takes photos and writes down the recipe in Spanish. Some of it can be shared at the picnic. Back home, the recipes will make a small illustrated book.",
+  "« El reto del mercado », le défi du marché": "“El reto del mercado”, the market challenge",
+  "Par équipes, avec un petit budget, les élèves achètent en espagnol au marché de la Corredera de quoi composer un pique-nique andalou : pain, tomates, fromage, olives, fruits. Puis tout le groupe déjeune ensemble sur la place.": "In teams, with a small budget, students shop in Spanish at the Corredera market for an Andalusian picnic: bread, tomatoes, cheese, olives, fruit. Then the whole group has lunch together on the square.",
+  "Notre objectif": "Our goal",
+  "Une rencontre avec des élèves de Cordoue": "Meeting students from Córdoba",
+  "Nous aimerions organiser une rencontre avec des élèves d’un lycée de Cordoue, autour d’activités sportives et de jeux, préparée par des échanges pendant l’année de 3e. Les contacts sont en cours : elle sera ajoutée au programme si elle se confirme.": "We would like to arrange a meeting with students from a secondary school in Córdoba, around sports and games, prepared through exchanges during 3e. We are in contact with schools: it will be added to the programme if confirmed.",
+  "Le déjeuner du premier jour n’est pas compris : prévoir un pique-nique pour le voyage.": "Lunch on the first day is not included: please pack a lunch for the journey.",
+  "Dans chaque ville, nous souhaitons organiser une rencontre avec des élèves d’un établissement local, préparée par des échanges pendant l’année de 3e.": "In each city, we would like to arrange a meeting with students from a local school, prepared through exchanges during 3e.",
+  "Voyage et, si possible, rencontre avec des élèves sur place": "The trip and, if possible, a meeting with local students",
+
+  "Vol direct Oslo – Málaga, puis car jusqu’à Cordoue": "Direct flight Oslo – Málaga, then coach to Córdoba",
+  "Mosquée-cathédrale, visite commentée avec écouteurs ; pont romain ; installation dans les familles d’accueil": "Mosque-Cathedral, guided visit with headsets; Roman bridge; settling in with host families",
+  "Rallye-jeu dans la ville, en espagnol ; promenade dans le quartier juif (Judería)": "City treasure hunt in Spanish; walk through the Jewish quarter (Judería)",
+  "Musée des Beaux-Arts ; à 20 h, spectacle équestre « Pasión y Duende del Caballo Andaluz » aux Caballerizas Reales": "Fine Arts Museum; at 8 pm, the “Pasión y Duende del Caballo Andaluz” horse show at the Caballerizas Reales",
+  "Maison séfarade, visite guidée en français ; rencontre avec des élèves d’un établissement de Cordoue (en préparation)": "Sephardic House, guided tour in French; meeting with students from a Córdoba school (being arranged)",
+  "Atelier de flamenco dans une école de danse ; centre de flamenco Posada del Potro": "Flamenco workshop in a dance school; Posada del Potro flamenco centre",
+  "Journée à Grenade : l’Alhambra, les palais nasrides et les jardins du Generalife": "Day in Granada: the Alhambra, the Nasrid Palaces and the Generalife gardens",
+  "Retour à Cordoue, soirée en famille d’accueil": "Back to Córdoba, evening with host families",
+  "Temps libre dans Cordoue": "Free time in Córdoba",
+  "Car jusqu’à Málaga, vol direct vers Oslo": "Coach to Málaga, direct flight to Oslo",
+  "Encore à l’étude": "Still being planned",
+  "Une activité cuisine": "A cooking activity",
+  "Préparer le salmorejo, la soupe froide de tomate typique de Cordoue, ou des tapas. Nous cherchons une formule simple et peu coûteuse.": "Making salmorejo, Córdoba’s cold tomato soup, or tapas. We are looking for a simple, low-cost option.",
+  "La rencontre avec des élèves de Cordoue": "Meeting students from Córdoba",
+  "Nous prenons contact avec un établissement de Cordoue pour organiser une rencontre d’environ une heure, préparée par des échanges pendant l’année de 3e.": "We are contacting a school in Córdoba to arrange a meeting of about an hour, prepared through exchanges during 3e.",
+  "Hébergement en familles d’accueil": "Staying with host families",
+  "Les élèves sont accueillis par groupes de deux dans des familles de Cordoue, en pension complète. C’est une vraie immersion dans la langue et la vie quotidienne espagnoles. Chaque matin et chaque soir, le groupe se retrouve à un point de rendez-vous.": "Students stay with families in Córdoba, with all meals included. It is a real immersion in Spanish language and daily life. Every morning and evening, the group meets at a set meeting point.",
+  "Dates à confirmer selon les vols directs : du 27 septembre au 1er octobre, ou du 28 septembre au 2 octobre 2027.": "Dates depend on direct flights: 27 September – 1 October, or 28 September – 2 October 2027.",
+  "Le vol aller part tôt, vers 6 h 30 : rendez-vous à l’aéroport d’Oslo vers 4 h 30.": "The outbound flight leaves early, around 6:30 am: meeting at Oslo airport around 4:30 am.",
+  "Une pièce d’identité en cours de validité est indispensable.": "A valid ID document is essential.",
+  "Cordoue : 27 sept. – 1er oct. ou 28 sept. – 2 oct. 2027, selon les vols. Berlin : à préciser": "Córdoba: 27 Sept. – 1 Oct. or 28 Sept. – 2 Oct. 2027, depending on flights. Berlin: to be confirmed",
+  "Cordoue : vol direct Oslo – Málaga, puis car. Berlin : avion": "Córdoba: direct flight Oslo – Málaga, then coach. Berlin: plane",
+  "Cordoue : en familles d’accueil, pension complète. Berlin : à préciser": "Córdoba: host families, all meals included. Berlin: to be confirmed",
+  "Voyage et rencontre avec des élèves sur place": "The trip, including a meeting with local students",
+  "Dans chaque ville, nous souhaitons organiser une rencontre avec des élèves d’un établissement local, préparée par des échanges pendant l’année de 3e.": "In each city, we are arranging a meeting with students from a local school, prepared through exchanges during 3e.",
+  "Vivre en famille d’accueil, rencontrer des élèves andalous, interroger des habitants pendant le rallye : la langue devient un outil. Objectif : franchir un palier du cadre européen, de A2 vers B1 ou de B1 vers B2 selon le niveau de chacun.": "Living with a host family, meeting Andalusian students, interviewing local people during the treasure hunt: the language becomes a tool. Goal: move up one level of the European framework, from A2 to B1 or from B1 to B2 depending on each student.",
+  "Atelier de flamenco et spectacle équestre où chevaux andalous et flamenco se répondent à Cordoue ; la vie musicale d’une grande capitale à Berlin.": "A flamenco workshop and a horse show where Andalusian horses and flamenco meet in Córdoba; the musical life of a great capital in Berlin.",
+  "Projet de voyage scolaire • 2027": "School trip project • 2027",
+  "Accueil": "Home",
+  "Pédagogie": "Learning",
+  "Cordoue": "Córdoba",
+  "Berlin": "Berlin",
+  "Modalités": "Practical details",
+  "Financement": "Funding",
+  "Coupon-réponse": "Reply form",
+  "Groupe espagnol": "Spanish group",
+  "Al-Andalus, la mosquée-cathédrale et la rencontre de trois cultures.": "Al-Andalus, the Mosque-Cathedral and the meeting of three cultures.",
+  "Découvrir le programme →": "See the programme →",
+  "Groupe allemand": "German group",
+  "Une capitale européenne, témoin de toute l’histoire du XXe siècle.": "A European capital that witnessed the whole of 20th-century history.",
+  "sept. – oct.": "Sept. – Oct.",
+  "Présentation du projet": "About the project",
+  "Un voyage préparé en 3e, vécu au début de la 2de": "A trip prepared in 3e, taken at the start of 2de",
+  "Nous proposons aux élèves qui entreront en 2de à la rentrée 2027 un voyage à forte dimension linguistique, culturelle et citoyenne. Il se prépare dès cette année : en classe, en finançant une partie du coût, et en correspondant avec des élèves d’un établissement de la ville visitée. Les élèves d’espagnol partiront à Cordoue, ceux d’allemand à Berlin.": "We are offering students who start 2de (the first year of lycée) in September 2027 a trip with a strong focus on languages, culture and citizenship. Preparation starts this year: in class, by raising part of the cost, and by corresponding with students from a school in the city we will visit. Students of Spanish will go to Córdoba, students of German to Berlin.",
+  "Période": "When",
+  "Septembre – octobre 2027": "September – October 2027",
+  "Durée": "Length",
+  "Environ 5 jours / 4 nuits": "About 5 days / 4 nights",
+  "Élèves": "Students",
+  "Futurs élèves de 2de (actuels 3e)": "Future 2de students (currently in 3e)",
+  "Coût maximal": "Maximum cost",
+  "700 € par élève, tout compris": "€700 per student, all inclusive",
+  "Pratiquer la langue en situation réelle": "Using the language in real situations",
+  "Échanger avec des jeunes du pays, se débrouiller au quotidien, comprendre et se faire comprendre.": "Talking with young people from the country, managing everyday situations, understanding and being understood.",
+  "Découvrir sur le terrain ce que l’on étudie": "Seeing for real what we study",
+  "Monuments, lieux de mémoire, quartiers et musées en lien direct avec les programmes de 3e et de 2de.": "Monuments, memorials, neighbourhoods and museums directly linked to the 3e and 2de curricula.",
+  "Réussir son entrée au lycée": "A good start at lycée",
+  "Un projet commun qui soude le groupe dès les premières semaines de 2de.": "A shared project that brings the group together in the first weeks of 2de.",
+  "Un pont entre la 3e et la 2de": "A bridge between 3e and 2de",
+  "En 3e • 2026-2027": "In 3e • 2026-2027",
+  "Découverte des villes et premiers travaux dans chaque matière": "Discovering the cities and first projects in each subject",
+  "Premiers échanges avec les élèves partenaires (messages, visioconférence)": "First exchanges with partner students (messages, video calls)",
+  "Actions de financement avec les familles": "Fundraising with families",
+  "En 2de • sept. – oct. 2027": "In 2de • Sept. – Oct. 2027",
+  "Voyage et journée avec l’établissement partenaire": "The trip, including a day at the partner school",
+  "Carnet de voyage, blog, capsules vidéo": "Travel journal, blog, short videos",
+  "Restitution aux familles au retour": "Presentation to families on our return",
+  "Une vraie rencontre.": "A real exchange.",
+  "Dans chaque ville, nous souhaitons organiser une rencontre avec des élèves d’un établissement local, préparée par des échanges pendant l’année de 3e.": "In each city, students will spend a day with students from a partner school, after corresponding with them during 3e.",
+  "Voir le projet pédagogique →": "See the learning project →",
+  "Projet pédagogique": "Learning project",
+  "Ce que chaque matière apporte au voyage": "What each subject brings to the trip",
+  "Toutes les disciplines participent, avant, pendant et après le séjour. Voici, en quelques lignes, ce que les élèves feront dans chacune.": "Every subject takes part, before, during and after the trip. Here, in a few lines, is what students will do in each one.",
+  "Toutes les matières": "All subjects",
+  "Espagnol": "Spanish",
+  "Échanger avec les correspondants andalous, interroger des habitants, commander, se repérer : la langue devient un outil. Objectif : franchir un palier du cadre européen, de A2 vers B1 ou de B1 vers B2 selon le niveau de chacun.": "Talking with Andalusian pen pals, interviewing local people, ordering, finding the way: the language becomes a tool. Goal: move up one level of the European framework, from A2 to B1 or from B1 to B2 depending on each student.",
+  "Allemand": "German",
+  "Les mêmes situations réelles à Berlin : échanges avec les correspondants, enquête dans un quartier, lecture de documents authentiques. Objectif : de A2 vers B1 ou de B1 vers B2 selon le niveau de chacun.": "The same real situations in Berlin: talking with pen pals, a small survey in a neighbourhood, reading authentic documents. Goal: from A2 to B1 or from B1 to B2 depending on each student.",
+  "Histoire": "History",
+  "À Cordoue, la Méditerranée médiévale et la rencontre de trois civilisations (programme de 2de). À Berlin, les guerres mondiales, la Shoah, la guerre froide et la réunification (programme de 3e).": "In Córdoba, the medieval Mediterranean and the meeting of three civilisations (2de curriculum). In Berlin, the world wars, the Holocaust, the Cold War and reunification (3e curriculum).",
+  "Géographie": "Geography",
+  "Observer une ville patrimoniale et touristique, puis une métropole européenne : lire et réaliser des cartes, comprendre le tourisme et les mobilités.": "Observing a heritage and tourist city, then a European metropolis: reading and drawing maps, understanding tourism and mobility.",
+  "Enseignement moral et civique": "Civic and moral education",
+  "Tolérance et vivre-ensemble à Cordoue, mémoire et démocratie à Berlin : des lieux qui font réfléchir, et un débat organisé au retour.": "Tolerance and living together in Córdoba, remembrance and democracy in Berlin: places that make students think, followed by a debate on our return.",
+  "Arts plastiques et histoire des arts": "Visual arts and art history",
+  "Arcs et décors géométriques de la mosquée-cathédrale, street art de l’East Side Gallery, architecture contemporaine : carnet de croquis et série de photos.": "Arches and geometric decoration of the Mosque-Cathedral, street art at the East Side Gallery, contemporary architecture: a sketchbook and a photo series.",
+  "Musique": "Music",
+  "Découvrir le flamenco et l’héritage musical andalou ; la vie musicale d’une grande capitale à Berlin.": "Discovering flamenco and Andalusia’s musical heritage; the musical life of a great capital in Berlin.",
+  "Mathématiques": "Mathematics",
+  "Reproduire les pavages et motifs andalous grâce aux transformations vues en 3e, prolongées par les vecteurs en 2de. Échelles, plans et suivi du budget du voyage.": "Recreating Andalusian tilings and patterns using the transformations studied in 3e, extended with vectors in 2de. Scales, maps and tracking the trip budget.",
+  "Technologie": "Technology",
+  "Concevoir un habitat bioclimatique à énergie positive adapté à Cordoue ou à Berlin : climat, culture et esthétique locales (arabesques et patios, ou Bauhaus).": "Designing an energy-positive bioclimatic home suited to Córdoba or Berlin: local climate, culture and style (arabesques and patios, or Bauhaus).",
+  "Sciences numériques et technologie": "Digital science and technology",
+  "Créer le blog du voyage pour raconter l’expérience : textes, photos, code, et usage réfléchi de l’intelligence artificielle.": "Creating the trip blog to tell the story: writing, photos, code, and thoughtful use of artificial intelligence.",
+  "Français": "French",
+  "Écrire un carnet de voyage et préparer une prise de parole pour la restitution aux familles.": "Writing a travel journal and preparing a talk for the presentation to families.",
+  "Le programme à Cordoue →": "The programme in Córdoba →",
+  "Capitale d’al-Andalus au Xe siècle, Cordoue fut l’une des plus grandes villes d’Europe. Son centre historique, classé au patrimoine mondial de l’UNESCO, permet de lire sur place la rencontre des cultures chrétienne, juive et musulmane. Ville à taille humaine et en grande partie piétonne, elle se prête bien à un séjour où les élèves gagnent en autonomie.": "Capital of al-Andalus in the 10th century, Córdoba was one of the largest cities in Europe. Its historic centre, a UNESCO World Heritage Site, shows on the ground how Christian, Jewish and Muslim cultures met. A human-scale city, largely pedestrian, it suits a trip where students become more independent.",
+  "Le programme envisagé": "Planned programme",
+  "JOUR": "DAY",
+  "Matin": "Morning",
+  "Vol vers Séville ou Málaga, puis train jusqu’à Cordoue": "Flight to Seville or Málaga, then train to Córdoba",
+  "Après-midi et soirée": "Afternoon and evening",
+  "Pont romain et tour de la Calahorra (musée d’al-Andalus) ; soirée tapas où chacun commande en espagnol": "Roman bridge and Calahorra Tower (al-Andalus museum); tapas evening where everyone orders in Spanish",
+  "Mosquée-cathédrale, en visite guidée ou théâtralisée, tôt le matin": "Mosque-Cathedral, guided or theatrical tour, early in the morning",
+  "Après-midi": "Afternoon",
+  "Jeu de piste en espagnol dans le quartier juif et la Calleja de las Flores : questions aux habitants, défis photo ; synagogue": "Treasure hunt in Spanish in the Jewish quarter and the Calleja de las Flores: questions for local people, photo challenges; synagogue",
+  "Journée avec l’établissement partenaire : cours partagés, match de foot ou de basket mixte": "Day at the partner school: shared lessons, mixed football or basketball match",
+  "Palais de Viana et ses patios avec les correspondants, observations pour le projet d’habitat en technologie": "Viana Palace and its patios with pen pals, observations for the technology housing project",
+  "Site archéologique de Médina Azahara, ville palatine du Xe siècle": "Medina Azahara archaeological site, a 10th-century palace city",
+  "Kayak sur le Guadalquivir jusqu’au pont romain ; soirée flamenco": "Kayaking on the Guadalquivir up to the Roman bridge; flamenco evening",
+  "Alcázar des Rois chrétiens et ses jardins": "Alcázar of the Christian Monarchs and its gardens",
+  "Retour": "Return",
+  "D’autres activités possibles": "Other possible activities",
+  "Multi-aventure à Almodóvar del Río": "Outdoor adventure in Almodóvar del Río",
+  "Escalade, tir à l’arc et kayak à 25 km de Cordoue, avec la visite d’un château qui a servi de décor à la série Game of Thrones.": "Climbing, archery and kayaking 25 km from Córdoba, with a visit to a castle used as a set for Game of Thrones.",
+  "Atelier cuisine": "Cooking workshop",
+  "Préparer le salmorejo, la soupe froide de tomate typique de Cordoue.": "Making salmorejo, the cold tomato soup typical of Córdoba.",
+  "Spectacles en soirée": "Evening shows",
+  "Spectacle équestre aux Caballerizas Reales, son et lumière dans les jardins de l’Alcázar, selon la programmation.": "Horse show at the Caballerizas Reales, sound and light show in the Alcázar gardens, depending on the schedule.",
+  "Excursion à Séville": "Day trip to Seville",
+  "À 45 minutes en train : Alcázar, Plaza de España et les Setas, immense structure en bois avec vue sur la ville.": "45 minutes by train: the Alcázar, Plaza de España and the Setas, a huge wooden structure with views over the city.",
+  "L’établissement partenaire": "The partner school",
+  "Nous cherchons un lycée public de Cordoue où l’on enseigne le français. Les élèves correspondront avec leurs camarades andalous dès la 3e. Si le partenariat le permet, ils pourraient être hébergés dans les familles des correspondants.": "We are looking for a state secondary school in Córdoba that teaches French. Students will correspond with their Andalusian peers from 3e onwards. If the partnership allows, they could stay with their pen pals’ families.",
+  "Bon à savoir": "Good to know",
+  "Il fait encore très chaud début septembre : nous visons plutôt fin septembre ou octobre.": "It is still very hot in early September, so we are aiming for late September or October.",
+  "Les visites de groupe se réservent longtemps à l’avance.": "Group visits must be booked well in advance.",
+  "Le programme à Berlin →": "The programme in Berlin →",
+  "Capitale d’un empire, puis d’une dictature, ville coupée en deux pendant la guerre froide et réunifiée en 1990 : Berlin permet de parcourir à pied l’histoire du XXe siècle étudiée en 3e. C’est aussi une métropole jeune et créative, idéale pour pratiquer l’allemand.": "Capital of an empire, then of a dictatorship, a city split in two during the Cold War and reunified in 1990: in Berlin, students can walk through the 20th-century history they study in 3e. It is also a young, creative city, ideal for practising German.",
+  "Vol vers Berlin": "Flight to Berlin",
+  "Porte de Brandebourg, Mémorial aux Juifs assassinés d’Europe ; coupole du Reichstag en soirée": "Brandenburg Gate, Memorial to the Murdered Jews of Europe; Reichstag dome in the evening",
+  "Mémorial du Mur, Bernauer Straße": "Berlin Wall Memorial, Bernauer Straße",
+  "Palais des Larmes, Checkpoint Charlie ; East Side Gallery, croquis et photos": "Palace of Tears, Checkpoint Charlie; East Side Gallery, sketches and photos",
+  "Journée avec l’établissement partenaire : cours partagés, activités en binômes": "Day at the partner school: shared lessons, activities in pairs",
+  "Découverte d’un quartier avec les correspondants, petite enquête en allemand": "Exploring a neighbourhood with pen pals, small survey in German",
+  "Topographie de la Terreur ou Musée juif": "Topography of Terror or Jewish Museum",
+  "Musée allemand de la Technique ou mémorial de la prison de la Stasi": "German Museum of Technology or Stasi prison memorial",
+  "Île aux Musées (Neues Museum) ou Potsdam": "Museum Island (Neues Museum) or Potsdam",
+  "Pour aller plus loin": "Going further",
+  "Mémorial de Sachsenhausen": "Sachsenhausen Memorial",
+  "À environ une heure de Berlin. Une visite forte, préparée avec soin en classe avant le départ.": "About an hour from Berlin. A powerful visit, carefully prepared in class before the trip.",
+  "Weimar": "Weimar",
+  "Goethe, Bach, le musée du Bauhaus et le mémorial de Buchenwald : une étape possible si le budget le permet.": "Goethe, Bach, the Bauhaus Museum and the Buchenwald Memorial: a possible stop if the budget allows.",
+  "Nous cherchons un établissement berlinois où l’on enseigne le français, par exemple le lycée franco-allemand (Französisches Gymnasium). Les échanges commenceront dès la 3e. Si le partenariat le permet, les élèves pourraient être hébergés dans les familles des correspondants.": "We are looking for a Berlin school that teaches French, for example the Franco-German lycée (Französisches Gymnasium). Exchanges will start in 3e. If the partnership allows, students could stay with their pen pals’ families.",
+  "La visite de la coupole du Reichstag est gratuite, sur inscription à l’avance.": "Visiting the Reichstag dome is free, with advance registration.",
+  "Les lieux de mémoire sont préparés en classe pour des élèves de 15 ans.": "Visits to memorial sites are prepared in class for 15-year-old students.",
+  "Les modalités du voyage →": "Practical details →",
+  "Modalités pratiques": "Practical details",
+  "Dates, organisation et prix": "Dates, organisation and price",
+  "Les informations ci-dessous seront précisées dès réception des devis des prestataires.": "The details below will be confirmed once we receive quotes from travel providers.",
+  "Dates": "Dates",
+  "Sept. – oct. 2027, dates précises après les devis": "Sept. – Oct. 2027, exact dates after the quotes",
+  "Transport": "Travel",
+  "Avion, puis transports en commun sur place": "Plane, then public transport on site",
+  "Hébergement": "Accommodation",
+  "Auberge de jeunesse, hôtel pour groupes, ou en famille chez les correspondants si le partenariat le permet": "Youth hostel, group hotel, or with pen pals’ families if the partnership allows",
+  "Encadrement": "Supervision",
+  "Enseignants de l’équipe projet": "Teachers from the project team",
+  "Prix maximal": "Maximum price",
+  "700 € : transport, hébergement, repas, visites, assurance": "€700: travel, accommodation, meals, visits, insurance",
+  "Documents": "Documents",
+  "Pièce d’identité valide, autorisations parentales, carte européenne d’assurance maladie ou équivalent": "Valid ID, parental consent forms, European Health Insurance Card or equivalent",
+  "Le calendrier": "Timeline",
+  "Novembre – décembre 2026": "November – December 2026",
+  "Présentation du projet aux familles, validation par l’établissement, premières actions": "Project presented to families, approval by the school, first fundraising events",
+  "Janvier – mars 2027": "January – March 2027",
+  "Devis, choix des prestataires, premiers échanges avec les établissements partenaires": "Quotes, choice of providers, first exchanges with the partner schools",
+  "Avril – juin 2027": "April – June 2027",
+  "Préparation en classe, correspondance, soirée culturelle, inscriptions définitives": "Preparation in class, correspondence, cultural evening, final registration",
+  "Réunion avant le départ, puis voyage": "Pre-departure meeting, then the trip",
+  "Au retour": "After the trip",
+  "Restitution aux familles : exposition, blog et présentations des élèves": "Presentation to families: exhibition, blog and student talks",
+  "Le coût et son financement →": "Cost and funding →",
+  "Coût et financement": "Cost and funding",
+  "Alléger le coût, ensemble": "Reducing the cost, together",
+  "Le coût maximal est de 700 € par élève. Grâce à des actions menées tout au long de l’année de 3e, nous visons à réduire la part payée par les familles.": "The maximum cost is €700 per student. Through fundraising throughout 3e, we aim to reduce the amount paid by families.",
+  "Exemple de répartition par élève": "Example breakdown per student",
+  "≈ 150 €": "≈ €150",
+  "actions": "fundraising",
+  "≈ 550 € à la charge des familles": "≈ €550 paid by families",
+  "0 €": "€0",
+  "700 € maximum": "€700 maximum",
+  "Un paiement étalé, par exemple en 5 fois": "Spread payments, for example in 5 instalments",
+  "110 €": "€110",
+  "janvier 2027": "January 2027",
+  "mars 2027": "March 2027",
+  "mai 2027": "May 2027",
+  "juin 2027": "June 2027",
+  "sept. 2027": "Sept. 2027",
+  "Ces montants sont une hypothèse de travail, ajustée dès réception des devis et selon le résultat des actions.": "These amounts are a working estimate, adjusted once we receive the quotes and depending on fundraising results.",
+  "Les actions possibles": "Fundraising ideas",
+  "Elles sont organisées par les familles volontaires, avec la participation des élèves.": "They are organised by volunteer families, with students taking part.",
+  "Vente de gâteaux et crêpes": "Cake and crêpe sale",
+  "Toute l’année": "All year",
+  "Potentiel :": "Potential:",
+  "Marché de Noël": "Christmas market",
+  "Nov. – déc. • objets réalisés par les élèves": "Nov. – Dec. • items made by students",
+  "Emballage de cadeaux": "Gift wrapping",
+  "Décembre • dans un commerce partenaire": "December • in a partner shop",
+  "Tombola ou loto": "Raffle or bingo",
+  "Hiver – printemps • lots offerts par des commerces": "Winter – spring • prizes donated by shops",
+  "Vide-grenier": "Flea market",
+  "Printemps": "Spring",
+  "Course parrainée": "Sponsored run",
+  "Printemps • les élèves cherchent des parrains": "Spring • students find sponsors",
+  "Soirée culturelle Espagne – Allemagne": "Spain – Germany cultural evening",
+  "Juin • élèves, enseignants et parents": "June • students, teachers and parents",
+  "Mécénat local": "Local sponsorship",
+  "Toute l’année • entreprises et commerces": "All year • companies and shops",
+  "Comment s’organiser": "How we will organise",
+  "Un parent référent par action, avec une date et un objectif annoncés.": "One lead parent per event, with a date and a target announced.",
+  "Une caisse unique gérée selon les règles de l’établissement.": "A single fund, managed under the school’s rules.",
+  "Un point régulier aux familles sur les sommes réunies.": "Regular updates to families on the amount raised.",
+  "Aucun élève ne doit renoncer au voyage pour des raisons financières.": "No student should miss the trip for financial reasons.",
+  "Des aides peuvent être sollicitées selon les règles de l’établissement. Vous pouvez le signaler, en toute confidentialité, dans le coupon-réponse.": "Financial help can be requested under the school’s rules. You can let us know, in confidence, in the reply form.",
+  "Remplir le coupon-réponse →": "Fill in the reply form →",
+  "Votre réponse": "Your reply",
+  "Ce coupon nous permet de connaître votre décision, d’arrêter le nombre de participants et d’organiser les actions de financement.": "This form tells us your decision, so we can confirm the number of participants and organise fundraising.",
+  "L’élève": "Student",
+  "Nom": "Surname",
+  "Prénom": "First name",
+  "Classe de 3e": "3e class",
+  "Langue vivante étudiée": "Language studied",
+  "→ voyage à Cordoue": "→ trip to Córdoba",
+  "→ voyage à Berlin": "→ trip to Berlin",
+  "Le responsable légal": "Parent or legal guardian",
+  "Nom et prénom": "Full name",
+  "E-mail": "Email",
+  "Téléphone": "Phone",
+  "Nous nous engageons fermement": "We firmly commit",
+  ": mon enfant participera au voyage, dans la limite d’un coût de 700 €.": ": my child will take part in the trip, at a cost of no more than €700.",
+  "Je sollicite un rendez-vous": "I would like a meeting",
+  "avec l’équipe avant de me déterminer.": "with the team before deciding.",
+  "Mon enfant ne participera pas": "My child will not take part",
+  "au voyage.": "in the trip.",
+  "Si vous le souhaitez, vous pouvez nous en indiquer la raison (facultatif)": "If you wish, you can tell us why (optional)",
+  "Les actions de financement": "Fundraising",
+  "Je peux aider à :": "I can help with:",
+  "Ventes de gâteaux": "Cake sales",
+  "Tombola ou loto (lots, organisation)": "Raffle or bingo (prizes, organisation)",
+  "Soirée culturelle": "Cultural evening",
+  "Mécénat : contacter une entreprise": "Sponsorship: contacting a company",
+  "Je souhaite être contacté(e), en toute confidentialité, au sujet des aides financières.": "I would like to be contacted, in confidence, about financial help.",
+  "Commentaire ou question": "Comment or question",
+  "Valider ma réponse": "Submit my reply",
+  "Merci ! Voici le récapitulatif de votre réponse": "Thank you! Here is a summary of your reply",
+  "Copier la réponse": "Copy reply",
+  "Envoyer par e-mail": "Send by email",
+  "Modifier": "Edit",
+  "Adresse de l’équipe projet :": "Project team address:",
+  "Lycée français d’Oslo • Projet de voyage Cordoue – Berlin 2027 • Document de présentation aux familles": "Lycée français d’Oslo • Córdoba – Berlin trip project 2027 • Information for families",
+  // attributes
+  "Rubriques": "Sections",
+  "Filtrer par destination": "Filter by destination",
+  "700 euros : environ 150 euros financés par les actions, environ 550 euros payés par les familles": "€700: about €150 raised through fundraising, about €550 paid by families",
+  "2 sur 3": "2 out of 3",
+  "3 sur 3": "3 out of 3",
+  "ex. 3e 1": "e.g. 3e 1",
+  // runtime strings
+  "Il manque : ": "Missing: ",
+  "le nom de l’élève": "the student’s surname",
+  "le prénom de l’élève": "the student’s first name",
+  "la classe": "the class",
+  "la langue étudiée": "the language studied",
+  "le nom du responsable légal": "the parent’s name",
+  "l’e-mail": "the email",
+  "votre réponse": "your reply",
+  "L’adresse e-mail ne semble pas valide.": "The email address does not look valid.",
+  "Coupon-réponse – Voyage Cordoue / Berlin 2027": "Reply form – Córdoba / Berlin trip 2027",
+  "Élève : ": "Student: ",
+  "Langue / destination : ": "Language / destination: ",
+  "Responsable légal : ": "Parent or guardian: ",
+  "Réponse : ": "Reply: ",
+  "Raison indiquée : ": "Reason given: ",
+  "Peut aider à : ": "Can help with: ",
+  "Souhaite être contacté(e) pour les aides : ": "Would like to be contacted about financial help: ",
+  "Commentaire : ": "Comment: ",
+  "oui": "yes",
+  "non": "no",
+  "Espagnol – Cordoue": "Spanish – Córdoba",
+  "Allemand – Berlin": "German – Berlin",
+  "Engagement ferme : participera au voyage": "Firm commitment: will take part in the trip",
+  "Sollicite un rendez-vous avant de se déterminer": "Would like a meeting before deciding",
+  "Ne participera pas": "Will not take part",
+  "Pour nous la transmettre, envoyez-la par e-mail ou copiez-la dans un message à l’équipe projet.": "To send it to us, email it or copy it into a message to the project team.",
+  "Votre réponse a bien été enregistrée. Vous pouvez en garder une copie.": "Your reply has been saved. You can keep a copy.",
+  "L’enregistrement automatique a échoué : merci de nous envoyer votre réponse par e-mail.": "Automatic saving failed: please send us your reply by email.",
+  "Copié !": "Copied!",
+  "Sélectionnez le texte pour le copier": "Select the text to copy it",
+  "Coupon-réponse voyage 2027 – ": "Reply form, 2027 trip – ",
+};
+
+let LANG = 'fr';
+try { LANG = localStorage.getItem('voyage-lang') || 'fr'; } catch (e) {}
+function t(str) { return LANG === 'en' && EN[str] !== undefined ? EN[str] : str; }
+const FLAG_GB = `<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>`;
+const FLAG_FR = `<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg>`;
+const TEXTS = [], ATTRS = [];
+(function collect() {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+    const p = n.parentElement;
+    if (!p || p.closest('script,style,svg,#lang-btn,#recap-text')) return NodeFilter.FILTER_REJECT;
+    return n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+  let n;
+  while ((n = w.nextNode())) {
+    const raw = n.textContent, m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    TEXTS.push({ n, raw, key: m[2].replace(/\s+/g, ' '), pre: m[1], post: m[3] });
+  }
+  document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(el => {
+    ['placeholder', 'aria-label', 'alt', 'title'].forEach(a => { if (el.hasAttribute(a) && el.id !== 'lang-btn') ATTRS.push({ el, a, raw: el.getAttribute(a) }); });
+  });
+})();
+function applyLang() {
+  TEXTS.forEach(o => { o.n.textContent = LANG === 'en' && EN[o.key] !== undefined ? o.pre + EN[o.key] + o.post : o.raw; });
+  ATTRS.forEach(o => o.el.setAttribute(o.a, t(o.raw)));
+  document.documentElement.lang = LANG;
+  document.title = LANG === 'en' ? 'Córdoba – Berlin Trip 2027' : 'Voyage Cordoue – Berlin 2027';
+  const btn = document.getElementById('lang-btn');
+  btn.innerHTML = LANG === 'en' ? `${FLAG_FR}<span class="lbl">Français</span>` : `${FLAG_GB}<span class="lbl">English</span>`;
+  btn.setAttribute('aria-label', LANG === 'en' ? 'Afficher le site en français' : 'View this site in English');
+}
+document.getElementById('lang-btn').addEventListener('click', () => {
+  LANG = LANG === 'en' ? 'fr' : 'en';
+  try { localStorage.setItem('voyage-lang', LANG); } catch (e) {}
+  applyLang();
+});
+applyLang();
+</script>
+</body>
+</html>
