@@ -85,7 +85,6 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
 .half:hover .go { background: rgba(255,255,255,.3); }
 .es { background: linear-gradient(160deg, #D21428 0%, #A8091A 70%); }
 .de { background: linear-gradient(160deg, #36363D 0%, #232328 75%); color: #fff; text-align: right; align-items: flex-end; }
-.de .city, .city-hero.de h2 { font-family: var(--font-bauhaus); font-weight: 700; text-transform: lowercase; letter-spacing: -.02em; }
 .half.de .go { border-color: var(--de-gold); }
 .city-hero.de, .city-hero.de h2 { color: #fff; }
 .de p { margin-left: auto; }
@@ -200,7 +199,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
 .qrhero { margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; border-radius: 22px; overflow: hidden; position: relative; min-height: 560px; box-shadow: 0 14px 40px rgba(20,30,60,.18); }
 .qrhero .half { padding-bottom: 180px; }
 .qrbox { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; background: #fff; border-radius: 22px; padding: 18px 18px 12px; box-shadow: 0 10px 34px rgba(0,0,0,.35); text-align: center; }
-.qrbox img { display: block; width: min(320px, 70vw); height: auto; image-rendering: pixelated; }
+.qrbox img { display: block; width: min(256px, 56vw); height: auto; image-rendering: pixelated; }
 .qrbox p { margin-top: 8px; font-family: var(--font-display); font-weight: 600; color: var(--navy); }
 @media (max-width: 760px) {
   .qrhero { grid-template-columns: 1fr; min-height: 0; }
@@ -296,7 +295,7 @@ footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
 
   <dl class="facts">
     <div class="fact"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="23" rx="4" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M4 14h26" stroke="#1F3A5F" stroke-width="2"/><path d="M11 4v6M23 4v6" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round"/></svg><div><dt>Période</dt><dd>Septembre – octobre 2027</dd></div></div>
-    <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M17 9v8l5 4" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><div><dt>Durée</dt><dd>Environ 5 jours / 4 nuits</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M17 9v8l5 4" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><div><dt>Durée</dt><dd>5 jours à Cordoue, 4 jours à Berlin</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><circle cx="12" cy="11" r="5" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><circle cx="23" cy="13" r="4" fill="#FFF3BF" stroke="#1F3A5F" stroke-width="2"/><path d="M3 29c1-6 5-9 9-9s8 3 9 9M19 29c.5-4 2.5-7 5-7s5 2 6 7" stroke="#1F3A5F" stroke-width="2" fill="none"/></svg><div><dt>Élèves</dt><dd>Futurs élèves de 2de (actuels 3e)</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#FFF3BF" stroke="#1F3A5F" stroke-width="2"/><text x="17" y="22.5" text-anchor="middle" font-size="15" font-weight="700" fill="#C60B1E" font-family="sans-serif">€</text></svg><div><dt>Coût maximal</dt><dd>700 € par élève, tout compris</dd></div></div>
   </dl>
@@ -402,25 +401,21 @@ footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
   <div class="block">
     <h3>Le programme envisagé</h3>
     <ol class="timeline">
-      <li class="day de-day"><div class="num"><div><small>JOUR</small>1</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Vol vers Berlin</div><div class="slot s-a"><b>Après-midi</b>Porte de Brandebourg, Mémorial aux Juifs assassinés d’Europe</div><div class="slot s-e"><b>Soir</b>Coupole du Reichstag</div></div></li>
-      <li class="day de-day"><div class="num"><div><small>JOUR</small>2</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Mémorial du Mur, Bernauer Straße</div><div class="slot s-a"><b>Après-midi</b>Palais des Larmes, Checkpoint Charlie ; East Side Gallery, croquis et photos</div><div class="slot s-e"><b>Soir</b>À préciser</div></div></li>
-      <li class="day de-day partner"><div class="num"><div><small>JOUR</small>3</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Journée avec l’établissement partenaire : cours partagés, activités en binômes</div><div class="slot s-a"><b>Après-midi</b>Découverte d’un quartier avec les correspondants, petite enquête en allemand</div><div class="slot s-e"><b>Soir</b>À préciser</div></div></li>
-      <li class="day de-day"><div class="num"><div><small>JOUR</small>4</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Topographie de la Terreur ou Musée juif</div><div class="slot s-a"><b>Après-midi</b>Musée allemand de la Technique ou mémorial de la prison de la Stasi</div><div class="slot s-e"><b>Soir</b>À préciser</div></div></li>
-      <li class="day de-day"><div class="num"><div><small>JOUR</small>5</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Île aux Musées (Neues Museum) ou Potsdam</div><div class="slot s-a"><b>Après-midi</b>Retour</div><div class="slot s-e"><b>Soir</b>Arrivée à Oslo</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>1</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Vol direct Oslo – Berlin (départ 7 h 30, arrivée 9 h 05), puis transports en commun ; déjeuner à prévoir</div><div class="slot s-a"><b>Après-midi</b>Topographie de la Terreur, visite guidée en français ; montée à la coupole du Reichstag</div><div class="slot s-e"><b>Soir</b>Installation et dîner dans les familles d’accueil</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>2</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Visite guidée à pied « Les grands classiques » de Berlin, en français (2 h 30)</div><div class="slot s-a"><b>Après-midi</b>Mémorial de la Résistance allemande, visite guidée en français ; centre d’information du Mémorial aux Juifs assassinés d’Europe</div><div class="slot s-e"><b>Soir</b>Dîner en famille d’accueil</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>3</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Mémorial de Berlin-Hohenschönhausen, ancienne prison de la Stasi, visite guidée en français</div><div class="slot s-a"><b>Après-midi</b>Deutsches Spy Museum, visite guidée ; découverte de la Potsdamer Platz</div><div class="slot s-e"><b>Soir</b>Dîner en famille d’accueil</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>4</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Centre de documentation du Mur de Berlin, visite commentée en français</div><div class="slot s-a"><b>Après-midi</b>DDR Museum ; East Side Gallery</div><div class="slot s-e"><b>Soir</b>Dîner libre, vol retour à 21 h 30, arrivée à Oslo vers 23 h 10</div></div></li>
     </ol>
   </div>
 
   <div class="block">
-    <h3>Pour aller plus loin</h3>
-    <div class="grid g2">
-      <div class="card act"><svg viewBox="0 0 44 44"><rect x="8" y="10" width="28" height="26" rx="3" fill="#F1F1F3" stroke="#1B1B1F" stroke-width="2"/><path d="M14 18h16M14 24h16M14 30h10" stroke="#D40000" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Mémorial de Sachsenhausen</h3><p>À environ une heure de Berlin. Une visite forte, préparée avec soin en classe avant le départ.</p></div></div>
-      <div class="card act"><svg viewBox="0 0 44 44"><circle cx="14" cy="16" r="8" fill="#FFCC00"/><rect x="22" y="8" width="14" height="14" fill="#D40000"/><path d="M8 38l10-14 10 14z" fill="#1B1B1F"/><rect x="28" y="26" width="8" height="12" fill="#1F3A5F"/></svg><div><h3>Weimar</h3><p>Goethe, Bach, le musée du Bauhaus et le mémorial de Buchenwald : une étape possible si le budget le permet.</p></div></div>
-    </div>
+    <h3>Notre objectif</h3>
+    <div class="card act"><svg viewBox="0 0 44 44"><path d="M4 8h22a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H14l-6 5v-5H4z" fill="#1B1B1F"/><path d="M18 22h18a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-2v4l-5-4H18z" fill="#FFCC00"/></svg><div><h3>Une rencontre avec des élèves de Berlin</h3><p>Nous aimerions organiser une rencontre avec des élèves d’un établissement berlinois où l’on enseigne le français, par exemple le lycée franco-allemand (Französisches Gymnasium), préparée par des échanges pendant l’année de 3e. Elle sera ajoutée au programme si elle se confirme.</p></div></div>
   </div>
 
   <div class="block grid g2">
-    <div class="card"><h3>L’établissement partenaire</h3><p>Nous cherchons un établissement berlinois où l’on enseigne le français, par exemple le lycée franco-allemand (Französisches Gymnasium). Les échanges commenceront dès la 3e. Si le partenariat le permet, les élèves pourraient être hébergés dans les familles des correspondants.</p></div>
-    <div class="card"><h3>Bon à savoir</h3><ul class="checklist"><li>La visite de la coupole du Reichstag est gratuite, sur inscription à l’avance.</li><li>Les lieux de mémoire sont préparés en classe pour des élèves de 15 ans.</li></ul></div>
+    <div class="card"><h3>Hébergement en familles d’accueil</h3><p>Les élèves sont accueillis dans des familles berlinoises, en pension complète. Les familles habitent à l’écart du centre : chaque matin et chaque soir, les élèves font seuls le trajet entre leur famille et le point de rendez-vous du groupe. Les enseignants logent dans une pension.</p></div>
+    <div class="card"><h3>Bon à savoir</h3><ul class="checklist"><li>Séjour de 4 jours et 3 nuits en octobre 2027, dates exactes à confirmer.</li><li>Rendez-vous à l’aéroport d’Oslo à 5 h 30 le premier jour ; retour à Oslo vers 23 h 10 le dernier jour.</li><li>Le déjeuner du premier jour et le dîner du dernier jour ne sont pas compris.</li><li>Le pass pour les transports en commun de Berlin est inclus.</li><li>La montée à la coupole du Reichstag dépend des autorités allemandes et peut être annulée au dernier moment.</li><li>Les lieux de mémoire sont préparés en classe avant le départ.</li></ul></div>
   </div>
   <div class="next"><a href="#modalites">Les modalités du voyage →</a></div>
 </section>
@@ -433,9 +428,9 @@ footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
     <p class="lead">Les informations ci-dessous seront précisées dès réception des devis des prestataires.</p>
   </div>
   <dl class="facts">
-    <div class="fact"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="23" rx="4" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M4 14h26" stroke="#1F3A5F" stroke-width="2"/><path d="M11 4v6M23 4v6" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round"/></svg><div><dt>Dates</dt><dd>Cordoue : 27 sept. – 1er oct. ou 28 sept. – 2 oct. 2027, selon les vols. Berlin : à préciser</dd></div></div>
-    <div class="fact"><svg viewBox="0 0 34 34"><path d="M3 20l28-9-4 6-21 7z" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><path d="M12 17l3-8 4-1-1 7" stroke="#C60B1E" stroke-width="2" fill="none"/></svg><div><dt>Transport</dt><dd>Cordoue : vol direct Norwegian Oslo-Gardermoen – Málaga, puis car privé jusqu’à Cordoue (environ 2 h). Ce car assure aussi la journée à Grenade et le retour à l’aéroport. Berlin : avion</dd></div></div>
-    <div class="fact"><svg viewBox="0 0 34 34"><path d="M5 30V14l12-9 12 9v16z" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="20" width="8" height="10" fill="#FFF3BF" stroke="#C60B1E" stroke-width="2"/></svg><div><dt>Hébergement</dt><dd>Cordoue : en familles d’accueil, pension complète. Berlin : à préciser</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="23" rx="4" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M4 14h26" stroke="#1F3A5F" stroke-width="2"/><path d="M11 4v6M23 4v6" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round"/></svg><div><dt>Dates</dt><dd>Cordoue : 27 sept. – 1er oct. ou 28 sept. – 2 oct. 2027, selon les vols. Berlin : 4 jours en octobre 2027, dates à confirmer</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><path d="M3 20l28-9-4 6-21 7z" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><path d="M12 17l3-8 4-1-1 7" stroke="#C60B1E" stroke-width="2" fill="none"/></svg><div><dt>Transport</dt><dd>Cordoue : vol direct Norwegian Oslo-Gardermoen – Málaga, puis car privé jusqu’à Cordoue (environ 2 h). Ce car assure aussi la journée à Grenade et le retour à l’aéroport. Berlin : vol direct Norwegian Oslo-Gardermoen – Berlin-Brandebourg, puis transports en commun (pass inclus)</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><path d="M5 30V14l12-9 12 9v16z" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="20" width="8" height="10" fill="#FFF3BF" stroke="#C60B1E" stroke-width="2"/></svg><div><dt>Hébergement</dt><dd>En familles d’accueil, en pension complète, à Cordoue comme à Berlin</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="10" r="6" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M5 31c1-7 6-11 12-11s11 4 12 11" stroke="#1F3A5F" stroke-width="2" fill="none"/><path d="M13 24l4 4 4-4" stroke="#C60B1E" stroke-width="2" fill="none"/></svg><div><dt>Encadrement</dt><dd>Iohanka, Simon, Adèle, Nicolas, Gilles, Louisa, etc. : une équipe de professeurs motivés :-)</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#FFF3BF" stroke="#1F3A5F" stroke-width="2"/><text x="17" y="22.5" text-anchor="middle" font-size="15" font-weight="700" fill="#C60B1E" font-family="sans-serif">€</text></svg><div><dt>Prix maximal</dt><dd>700 € : transport, hébergement, repas, visites, assurance</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><rect x="6" y="4" width="22" height="27" rx="3" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M11 12h12M11 17h12M11 22h7" stroke="#C60B1E" stroke-width="2" stroke-linecap="round"/></svg><div><dt>Documents</dt><dd>Pièce d’identité valide, autorisations parentales, carte européenne d’assurance maladie ou équivalent</dd></div></div>
@@ -801,6 +796,29 @@ berlin(document.getElementById('art-de-qr'), 560, 170, .85);
 berlin(document.getElementById('art-de-city'), 1000, 190, 1);
 /* ===== English version ===== */
 const EN = {
+
+  "Vol direct Oslo – Berlin (départ 7 h 30, arrivée 9 h 05), puis transports en commun ; déjeuner à prévoir": "Direct flight Oslo – Berlin (departs 7:30 am, arrives 9:05 am), then public transport; lunch to be arranged",
+  "Topographie de la Terreur, visite guidée en français ; montée à la coupole du Reichstag": "Topography of Terror, guided tour in French; visit to the Reichstag dome",
+  "Visite guidée à pied « Les grands classiques » de Berlin, en français (2 h 30)": "“Berlin classics” guided walking tour, in French (2.5 hours)",
+  "Mémorial de la Résistance allemande, visite guidée en français ; centre d’information du Mémorial aux Juifs assassinés d’Europe": "German Resistance Memorial, guided tour in French; information centre of the Memorial to the Murdered Jews of Europe",
+  "Mémorial de Berlin-Hohenschönhausen, ancienne prison de la Stasi, visite guidée en français": "Berlin-Hohenschönhausen Memorial, the former Stasi prison, guided tour in French",
+  "Deutsches Spy Museum, visite guidée ; découverte de la Potsdamer Platz": "German Spy Museum, guided tour; exploring Potsdamer Platz",
+  "Centre de documentation du Mur de Berlin, visite commentée en français": "Berlin Wall Documentation Centre, guided visit in French",
+  "DDR Museum ; East Side Gallery": "DDR Museum; East Side Gallery",
+  "Dîner libre, vol retour à 21 h 30, arrivée à Oslo vers 23 h 10": "Dinner not included, return flight at 9:30 pm, arrival in Oslo around 11:10 pm",
+  "Une rencontre avec des élèves de Berlin": "Meeting students from Berlin",
+  "Nous aimerions organiser une rencontre avec des élèves d’un établissement berlinois où l’on enseigne le français, par exemple le lycée franco-allemand (Französisches Gymnasium), préparée par des échanges pendant l’année de 3e. Elle sera ajoutée au programme si elle se confirme.": "We would like to arrange a meeting with students from a Berlin school that teaches French, for example the Franco-German lycée (Französisches Gymnasium), prepared through exchanges during 3e. It will be added to the programme if confirmed.",
+  "Les élèves sont accueillis dans des familles berlinoises, en pension complète. Les familles habitent à l’écart du centre : chaque matin et chaque soir, les élèves font seuls le trajet entre leur famille et le point de rendez-vous du groupe. Les enseignants logent dans une pension.": "Students stay with Berlin families, with all meals included. Families live outside the centre: every morning and evening, students travel on their own between their family and the group’s meeting point. Teachers stay at a guesthouse.",
+  "Séjour de 4 jours et 3 nuits en octobre 2027, dates exactes à confirmer.": "A 4-day, 3-night stay in October 2027; exact dates to be confirmed.",
+  "Rendez-vous à l’aéroport d’Oslo à 5 h 30 le premier jour ; retour à Oslo vers 23 h 10 le dernier jour.": "Meeting at Oslo airport at 5:30 am on the first day; back in Oslo around 11:10 pm on the last day.",
+  "Le déjeuner du premier jour et le dîner du dernier jour ne sont pas compris.": "Lunch on the first day and dinner on the last day are not included.",
+  "Le pass pour les transports en commun de Berlin est inclus.": "The Berlin public transport pass is included.",
+  "La montée à la coupole du Reichstag dépend des autorités allemandes et peut être annulée au dernier moment.": "The Reichstag dome visit depends on the German authorities and can be cancelled at the last minute.",
+  "Les lieux de mémoire sont préparés en classe avant le départ.": "Visits to memorial sites are prepared in class before the trip.",
+  "Cordoue : 27 sept. – 1er oct. ou 28 sept. – 2 oct. 2027, selon les vols. Berlin : 4 jours en octobre 2027, dates à confirmer": "Córdoba: 27 Sept. – 1 Oct. or 28 Sept. – 2 Oct. 2027, depending on flights. Berlin: 4 days in October 2027, dates to be confirmed",
+  "Cordoue : vol direct Norwegian Oslo-Gardermoen – Málaga, puis car privé jusqu’à Cordoue (environ 2 h). Ce car assure aussi la journée à Grenade et le retour à l’aéroport. Berlin : vol direct Norwegian Oslo-Gardermoen – Berlin-Brandebourg, puis transports en commun (pass inclus)": "Córdoba: direct Norwegian flight Oslo-Gardermoen – Málaga, then a private coach to Córdoba (about 2 hours). The same coach covers the Granada day and the return to the airport. Berlin: direct Norwegian flight Oslo-Gardermoen – Berlin-Brandenburg, then public transport (pass included)",
+  "En familles d’accueil, en pension complète, à Cordoue comme à Berlin": "With host families, all meals included, in both Córdoba and Berlin",
+  "5 jours à Cordoue, 4 jours à Berlin": "5 days in Córdoba, 4 days in Berlin",
   "Code QR": "QR code",
   "Projet de voyage scolaire": "School trip project",
   "Cordoue – Berlin 2027": "Córdoba – Berlin 2027",
