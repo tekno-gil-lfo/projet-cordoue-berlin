@@ -235,7 +235,7 @@ textarea { min-height: 90px; resize: vertical; }
 .opt input { margin-top: 4px; accent-color: var(--navy); }
 .opts { display: grid; gap: 8px; }
 .err { color: var(--es-red); font-weight: 600; }
-.btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; cursor: pointer; background: var(--navy); color: #fff; }
+.btn { display: inline-block; text-decoration: none; font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; cursor: pointer; background: var(--navy); color: #fff; }
 .btn.gold { background: var(--es-gold); color: var(--ink); }
 .btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
 .actions-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -516,78 +516,31 @@ footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
     <p class="lead">Ce coupon nous permet de connaître votre décision, d’arrêter le nombre de participants et d’organiser les actions de financement.</p>
   </div>
 
-  <form id="coupon" novalidate>
-    <fieldset>
-      <legend>L’élève</legend>
-      <div class="row">
-        <label class="f" for="el-nom">Nom<input type="text" id="el-nom" name="el-nom" autocomplete="family-name" required></label>
-        <label class="f" for="el-prenom">Prénom<input type="text" id="el-prenom" name="el-prenom" required></label>
-        <label class="f" for="el-classe">Classe de 3e<input type="text" id="el-classe" name="el-classe" placeholder="ex. 3e 1" required></label>
-      </div>
-      <div>
-        <p style="font-weight:600;margin-bottom:6px">Langue vivante étudiée</p>
-        <div class="row">
-          <label class="opt" for="lv-es"><input type="radio" id="lv-es" name="langue" value="Espagnol – Cordoue" required><span><strong>Espagnol</strong> → voyage à Cordoue</span></label>
-          <label class="opt" for="lv-de"><input type="radio" id="lv-de" name="langue" value="Allemand – Berlin"><span><strong>Allemand</strong> → voyage à Berlin</span></label>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>La rentrée 2027</legend>
-      <p style="font-weight:600">Envisagez-vous que votre enfant poursuive sa scolarité en 2de au Lycée français d’Oslo à la rentrée 2027 ?</p>
-      <p style="color:var(--muted);font-size:.95rem">Le voyage a lieu au début de la 2de : il concerne les élèves inscrits au lycée à cette date.</p>
-      <div class="opts">
-        <label class="opt" for="lfo1"><input type="radio" id="lfo1" name="lfo" value="Oui, au LFO" required><span>Oui</span></label>
-        <label class="opt" for="lfo2"><input type="radio" id="lfo2" name="lfo" value="Non, autre établissement"><span>Non, il ou elle rejoindra un autre établissement, par exemple dans le système norvégien</span></label>
-        <label class="opt" for="lfo3"><input type="radio" id="lfo3" name="lfo" value="Ne sait pas encore"><span>Nous ne savons pas encore</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Le responsable légal</legend>
-      <div class="row">
-        <label class="f" for="rl-nom">Nom et prénom<input type="text" id="rl-nom" name="rl-nom" autocomplete="name" required></label>
-        <label class="f" for="rl-mail">E-mail<input type="email" id="rl-mail" name="rl-mail" autocomplete="email" required></label>
-        <label class="f" for="rl-tel">Téléphone<input type="tel" id="rl-tel" name="rl-tel" autocomplete="tel"></label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Votre réponse</legend>
-      <div class="opts">
-        <label class="opt" for="r1"><input type="radio" id="r1" name="reponse" value="Engagement ferme : participera au voyage" required><span><strong>Nous nous engageons fermement</strong> : mon enfant participera au voyage, dans la limite d’un coût de 700 €.</span></label>
-        <label class="opt" for="r2"><input type="radio" id="r2" name="reponse" value="Sollicite un rendez-vous avant de se déterminer"><span><strong>Je sollicite un rendez-vous</strong> avec l’équipe avant de me déterminer.</span></label>
-        <label class="opt" for="r3"><input type="radio" id="r3" name="reponse" value="Ne participera pas"><span><strong>Mon enfant ne participera pas</strong> au voyage.</span></label>
-      </div>
-      <label class="f" for="motif" id="motif-wrap" hidden>Si vous le souhaitez, vous pouvez nous en indiquer la raison (facultatif)<textarea id="motif" name="motif"></textarea></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Les actions de financement</legend>
-      <p>Je peux aider à :</p>
-      <div class="row" id="help-list"></div>
-      <label class="opt" for="aide"><input type="checkbox" id="aide" name="aide" value="oui"><span>Je souhaite être contacté(e), en toute confidentialité, au sujet des aides financières.</span></label>
-      <label class="f" for="comment">Commentaire ou question<textarea id="comment" name="comment"></textarea></label>
-    </fieldset>
-
-    <div class="actions-row">
-      <button type="submit" class="btn gold">Valider ma réponse</button>
-      <span id="form-err" class="err" role="alert"></span>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Ce que l’on vous demande</h3>
+      <ul class="checklist">
+        <li>L’identité de l’élève et du responsable légal.</li>
+        <li>Si votre enfant sera au Lycée français d’Oslo en 2de à la rentrée 2027, avec une estimation si vous ne le savez pas encore.</li>
+        <li>Votre réponse : engagement ferme, demande de rendez-vous ou non-participation.</li>
+        <li>Votre aide possible pour les actions de financement, et si vous souhaitez être contacté(e) au sujet des aides.</li>
+      </ul>
+      <p style="margin-top:12px;color:var(--muted)">Le formulaire se remplit en quelques minutes, en français ou en anglais.</p>
     </div>
-  </form>
-
-  <div id="recap" class="card" aria-live="polite">
-    <h3>Merci ! Voici le récapitulatif de votre réponse</h3>
-    <p id="send-status" style="color:var(--muted)"></p>
-    <pre id="recap-text"></pre>
-    <div class="actions-row">
-      <button type="button" class="btn" id="copy-btn">Copier la réponse</button>
-      <a class="btn ghost" id="mail-btn" href="#">Envoyer par e-mail</a>
-      <button type="button" class="btn ghost" id="edit-btn">Modifier</button>
+    <div class="card gate">
+      <h3>Accéder au coupon-réponse</h3>
+      <div id="gate-form">
+        <label class="f" for="gate-code">Code d’accès communiqué par l’équipe<input type="text" id="gate-code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+        <div class="actions-row" style="margin-top:12px"><button type="button" class="btn" id="gate-btn">Valider le code</button><span id="gate-err" class="err" role="alert"></span></div>
+      </div>
+      <div id="gate-ok" hidden>
+        <p>Merci, le code est correct.</p>
+        <p style="margin-top:14px"><a class="btn gold" id="forms-link" href="https://forms.cloud.microsoft/e/TrFUxaKTCv" target="_blank" rel="noopener">Remplir le coupon-réponse →</a></p>
+        <p style="margin-top:10px;color:var(--muted);font-size:.92rem">Le formulaire s’ouvre dans Microsoft Forms.</p>
+      </div>
     </div>
-    <p style="margin-top:10px;color:var(--muted);font-size:.92rem">Adresse de l’équipe projet : <span id="mail-text"></span></p>
   </div>
+  <div class="next"><a href="#qr">Code QR et écran d’accueil →</a></div>
 </section>
 
 <!-- ================= QR ================= -->
@@ -716,69 +669,22 @@ const ACTIONS = [
 document.getElementById('actions').innerHTML = ACTIONS.map(([n, p, k]) => `
   <div class="card"><h3>${n}</h3><p style="color:var(--muted)">${p}</p>
   <p style="margin-top:8px">Potentiel : <span class="pot" aria-label="${k} sur 3">${'€'.repeat(k)}<i>${'€'.repeat(3 - k)}</i></span></p></div>`).join('');
-document.getElementById('help-list').innerHTML = ['Ventes de gâteaux', 'Marché d’objets faits main', 'Emballage de cadeaux', 'Tombola ou loto (lots, organisation)', 'Vide-grenier', 'Soirée culturelle', 'Mécénat : contacter une entreprise'].map((n, i) =>
-  `<label class="opt" for="h${i}"><input type="checkbox" id="h${i}" name="aider" value="${n}"><span>${n}</span></label>`).join('');
 
-/* ===== Form ===== */
-const form = document.getElementById('coupon');
-const recap = document.getElementById('recap');
-document.getElementById('mail-text').textContent = CONFIG.email;
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const err = document.getElementById('form-err');
-  const fd = new FormData(form);
-  const need = [['el-nom', 'le nom de l’élève'], ['el-prenom', 'le prénom de l’élève'], ['el-classe', 'la classe'], ['langue', 'la langue étudiée'], ['lfo', 'la scolarité prévue en 2de'], ['rl-nom', 'le nom du responsable légal'], ['rl-mail', 'l’e-mail'], ['reponse', 'votre réponse']];
-  const missing = need.filter(([k]) => !(fd.get(k) || '').toString().trim()).map(([, l]) => l);
-  if (missing.length) { err.textContent = t('Il manque : ') + missing.map(t).join(', ') + '.'; return; }
-  if (!/^\S+@\S+\.\S+$/.test(fd.get('rl-mail'))) { err.textContent = t('L’adresse e-mail ne semble pas valide.'); return; }
-  err.textContent = '';
-  const data = {
-    eleve: `${fd.get('el-prenom').trim()} ${fd.get('el-nom').trim().toUpperCase()}`,
-    classe: fd.get('el-classe').trim(),
-    langue: fd.get('langue'),
-    lfo: fd.get('lfo'),
-    responsable: fd.get('rl-nom').trim(),
-    email: fd.get('rl-mail').trim(),
-    telephone: (fd.get('rl-tel') || '').trim(),
-    reponse: fd.get('reponse'),
-    aide_actions: fd.getAll('aider'),
-    contact_aides: fd.get('aide') === 'oui',
-    motif: fd.get('reponse') === 'Ne participera pas' ? (fd.get('motif') || '').trim() : '',
-    commentaire: (fd.get('comment') || '').trim(),
-    date: new Date().toLocaleString('fr-FR'),
+
+/* ===== Access code ===== */
+(function () {
+  const H = -2029744047;
+  const hash = v => { let h = 5381; for (const c of v) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return h; };
+  const open = () => { document.getElementById('gate-form').hidden = true; document.getElementById('gate-ok').hidden = false; };
+  try { if (sessionStorage.getItem('voyage-gate') === '1') open(); } catch (e) {}
+  const check = () => {
+    const v = document.getElementById('gate-code').value.trim().toUpperCase().replace(/\s+/g, '');
+    if (hash(v) === H) { try { sessionStorage.setItem('voyage-gate', '1'); } catch (e) {} open(); document.getElementById('forms-link').focus(); }
+    else document.getElementById('gate-err').textContent = t('Code incorrect : vérifiez le code reçu avec le lien du site.');
   };
-  const text = [
-    t('Coupon-réponse – Voyage Cordoue / Berlin 2027'),
-    t('Élève : ') + `${data.eleve} (${data.classe})`,
-    t('Langue / destination : ') + t(data.langue),
-    t('Scolarité en 2de au LFO : ') + t(data.lfo),
-    t('Responsable légal : ') + `${data.responsable} – ${data.email}${data.telephone ? ' – ' + data.telephone : ''}`,
-    t('Réponse : ') + t(data.reponse),
-    data.motif ? t('Raison indiquée : ') + data.motif : '',
-    t('Peut aider à : ') + (data.aide_actions.length ? data.aide_actions.map(t).join(', ') : '—'),
-    t('Souhaite être contacté(e) pour les aides : ') + t(data.contact_aides ? 'oui' : 'non'),
-    data.commentaire ? t('Commentaire : ') + data.commentaire : '',
-  ].filter(Boolean).join('\n');
-  document.getElementById('recap-text').textContent = text;
-  document.getElementById('mail-btn').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(t('Coupon-réponse voyage 2027 – ') + data.eleve)}&body=${encodeURIComponent(text)}`;
-  const status = document.getElementById('send-status');
-  status.textContent = t('Pour nous la transmettre, envoyez-la par e-mail ou copiez-la dans un message à l’équipe projet.');
-  if (CONFIG.endpoint) {
-    try {
-      const r = await fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      status.textContent = t(r.ok ? 'Votre réponse a bien été enregistrée. Vous pouvez en garder une copie.' : 'L’enregistrement automatique a échoué : merci de nous envoyer votre réponse par e-mail.');
-    } catch { status.textContent = t('L’enregistrement automatique a échoué : merci de nous envoyer votre réponse par e-mail.'); }
-  }
-  form.style.display = 'none';
-  recap.classList.add('show');
-  recap.scrollIntoView({ block: 'start' });
-});
-document.getElementById('edit-btn').addEventListener('click', () => { recap.classList.remove('show'); form.style.display = ''; });
-document.getElementById('copy-btn').addEventListener('click', async e => {
-  try { await navigator.clipboard.writeText(document.getElementById('recap-text').textContent); e.target.textContent = t('Copié !'); }
-  catch { e.target.textContent = t('Sélectionnez le texte pour le copier'); }
-});
-
+  document.getElementById('gate-btn').addEventListener('click', check);
+  document.getElementById('gate-code').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+})();
 
 /* ===== Emblems Cordoue / Berlin ===== */
 const EMB_ES = `<svg viewBox="0 0 64 64" role="img" aria-label="Cordoue"><circle cx="32" cy="32" r="32" fill="#C60B1E"/><circle cx="32" cy="32" r="28" fill="none" stroke="#F1BF00" stroke-width="2"/><path d="M19 48V33a13 13 0 1 1 26 0v15z" fill="#5E0610"/><path d="M20.7 39.5A13.5 13.5 0 1 1 43.3 39.5" fill="none" stroke="#F6E7C8" stroke-width="6"/><path d="M20.7 39.5A13.5 13.5 0 1 1 43.3 39.5" fill="none" stroke="#B3121F" stroke-width="6" stroke-dasharray="4 4"/><rect x="16" y="39" width="4" height="11" fill="#E9D7B0"/><rect x="44" y="39" width="4" height="11" fill="#E9D7B0"/><rect x="13" y="50" width="38" height="3" fill="#F1BF00"/></svg>`;
@@ -788,6 +694,9 @@ const EMB_DE = `<svg viewBox="0 0 64 64" role="img" aria-label="Berlin"><circle 
   head.classList.add('emb');
   head.insertAdjacentHTML('beforeend', `<div class="emblems"><a href="#cordoue" title="Cordoue">${EMB_ES}</a><a href="#berlin" title="Berlin">${EMB_DE}</a></div>`);
 });
+document.querySelectorAll('input[name=lfo]').forEach(r => r.addEventListener('change', () => {
+  document.getElementById('proba-wrap').hidden = !document.getElementById('lfo3').checked;
+}));
 document.querySelectorAll('input[name=reponse]').forEach(r => r.addEventListener('change', () => {
   document.getElementById('motif-wrap').hidden = !document.getElementById('r3').checked;
 }));
@@ -849,6 +758,29 @@ berlin(document.getElementById('art-de-qr'), 560, 170, .85);
 berlin(document.getElementById('art-de-city'), 1000, 190, 1);
 /* ===== English version ===== */
 const EN = {
+
+  "Ce que l’on vous demande": "What we ask",
+  "L’identité de l’élève et du responsable légal.": "The student’s and the parent or guardian’s details.",
+  "Si votre enfant sera au Lycée français d’Oslo en 2de à la rentrée 2027, avec une estimation si vous ne le savez pas encore.": "Whether your child will be at the Lycée français d’Oslo in 2de in September 2027, with an estimate if you don’t know yet.",
+  "Votre réponse : engagement ferme, demande de rendez-vous ou non-participation.": "Your reply: firm commitment, request for a meeting, or not taking part.",
+  "Votre aide possible pour les actions de financement, et si vous souhaitez être contacté(e) au sujet des aides.": "How you could help with fundraising, and whether you would like to be contacted about financial help.",
+  "Le formulaire se remplit en quelques minutes, en français ou en anglais.": "The form takes a few minutes, in French or English.",
+  "Accéder au coupon-réponse": "Open the reply form",
+  "Code d’accès communiqué par l’équipe": "Access code given by the team",
+  "Valider le code": "Check code",
+  "Merci, le code est correct.": "Thank you, the code is correct.",
+  "Remplir le coupon-réponse →": "Fill in the reply form →",
+  "Le formulaire s’ouvre dans Microsoft Forms.": "The form opens in Microsoft Forms.",
+  "Code QR et écran d’accueil →": "QR code and home screen →",
+  "Code incorrect : vérifiez le code reçu avec le lien du site.": "Incorrect code: please check the code you received with the site link.",
+
+  "À combien estimez-vous la probabilité que votre enfant soit en 2de au Lycée français d’Oslo à la rentrée 2027 ?": "How likely is it that your child will be in 2de at the Lycée français d’Oslo in September 2027?",
+  "Cette estimation nous aide à fiabiliser le nombre d’élèves pour passer commande.": "This estimate helps us confirm student numbers before booking.",
+  "Environ 25 %": "About 25%",
+  "Environ 50 %": "About 50%",
+  "Environ 75 %": "About 75%",
+  "la probabilité estimée": "the estimated likelihood",
+  "probabilité": "likelihood",
 
   "Garder le projet sur son téléphone": "Keep the project on your phone",
   "Ajoutez le site à l’écran d’accueil de votre téléphone : il s’ouvrira d’un simple toucher, comme une application.": "Add the site to your phone’s home screen: it will open with a single tap, like an app.",
