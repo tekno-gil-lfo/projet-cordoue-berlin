@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Voyage 2027">
 <title>Voyage Cordoue – Berlin 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -209,6 +210,18 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
   .qrbox { position: relative; left: auto; top: auto; transform: none; order: 2; margin: -50px auto; width: fit-content; }
 }
 
+
+.pin { margin: 32px auto 0; max-width: 760px; text-align: center; }
+.pin h3 { font-size: 1.4rem; color: var(--navy); font-family: var(--font-display); }
+.pin > p { color: var(--muted); margin-top: 6px; }
+.pin-btns { display: flex; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.pin-btns button { font: inherit; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 999px; cursor: pointer; border: 2px solid var(--navy); background: #fff; color: var(--navy); }
+.pin-btns button svg { width: 18px; height: 26px; }
+.pin-btns button[aria-expanded="true"] { background: var(--navy); color: #fff; }
+.pin-panel { margin-top: 16px; text-align: left; }
+.pin-panel ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.pin-panel .tip { margin-top: 12px; color: var(--muted); font-size: .95rem; }
+
 /* form */
 form { display: grid; gap: 18px; }
 fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: 18px 20px 20px; margin: 0; display: grid; gap: 14px; }
@@ -295,7 +308,7 @@ footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
 
   <dl class="facts">
     <div class="fact"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="23" rx="4" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M4 14h26" stroke="#1F3A5F" stroke-width="2"/><path d="M11 4v6M23 4v6" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round"/></svg><div><dt>Période</dt><dd>Septembre – octobre 2027</dd></div></div>
-    <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M17 9v8l5 4" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><div><dt>Durée</dt><dd>5 jours à Cordoue, 4 jours à Berlin</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M17 9v8l5 4" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><div><dt>Durée</dt><dd>5 jours / 4 nuits</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><circle cx="12" cy="11" r="5" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><circle cx="23" cy="13" r="4" fill="#FFF3BF" stroke="#1F3A5F" stroke-width="2"/><path d="M3 29c1-6 5-9 9-9s8 3 9 9M19 29c.5-4 2.5-7 5-7s5 2 6 7" stroke="#1F3A5F" stroke-width="2" fill="none"/></svg><div><dt>Élèves</dt><dd>Futurs élèves de 2de (actuels 3e)</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#FFF3BF" stroke="#1F3A5F" stroke-width="2"/><text x="17" y="22.5" text-anchor="middle" font-size="15" font-weight="700" fill="#C60B1E" font-family="sans-serif">€</text></svg><div><dt>Coût maximal</dt><dd>700 € par élève, tout compris</dd></div></div>
   </dl>
@@ -403,9 +416,15 @@ footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
     <ol class="timeline">
       <li class="day de-day"><div class="num"><div><small>JOUR</small>1</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Vol direct Oslo – Berlin (départ 7 h 30, arrivée 9 h 05), puis transports en commun ; déjeuner à prévoir</div><div class="slot s-a"><b>Après-midi</b>Topographie de la Terreur, visite guidée en français ; montée à la coupole du Reichstag</div><div class="slot s-e"><b>Soir</b>Installation et dîner dans les familles d’accueil</div></div></li>
       <li class="day de-day"><div class="num"><div><small>JOUR</small>2</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Visite guidée à pied « Les grands classiques » de Berlin, en français (2 h 30)</div><div class="slot s-a"><b>Après-midi</b>Mémorial de la Résistance allemande, visite guidée en français ; centre d’information du Mémorial aux Juifs assassinés d’Europe</div><div class="slot s-e"><b>Soir</b>Dîner en famille d’accueil</div></div></li>
-      <li class="day de-day"><div class="num"><div><small>JOUR</small>3</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Mémorial de Berlin-Hohenschönhausen, ancienne prison de la Stasi, visite guidée en français</div><div class="slot s-a"><b>Après-midi</b>Deutsches Spy Museum, visite guidée ; découverte de la Potsdamer Platz</div><div class="slot s-e"><b>Soir</b>Dîner en famille d’accueil</div></div></li>
-      <li class="day de-day"><div class="num"><div><small>JOUR</small>4</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Centre de documentation du Mur de Berlin, visite commentée en français</div><div class="slot s-a"><b>Après-midi</b>DDR Museum ; East Side Gallery</div><div class="slot s-e"><b>Soir</b>Dîner libre, vol retour à 21 h 30, arrivée à Oslo vers 23 h 10</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>3</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Mémorial de Berlin-Hohenschönhausen, ancienne prison de la Stasi, visite guidée en français</div><div class="slot s-a"><b>Après-midi</b>Deutsches Spy Museum, visite guidée ; Potsdamer Platz ; Neue Nationalgalerie</div><div class="slot s-e"><b>Soir</b>Dîner en famille d’accueil</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>4</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Centre de documentation du Mur de Berlin, visite commentée en français</div><div class="slot s-a"><b>Après-midi</b>Karl-Marx-Allee ; DDR Museum ; East Side Gallery</div><div class="slot s-e"><b>Soir</b>Dîner en famille d’accueil</div></div></li>
+      <li class="day de-day"><div class="num"><div><small>JOUR</small>5</div></div><div class="body"><div class="slot s-m"><b>Matin</b>Visite de Berlin à vélo « Les oasis de Berlin »</div><div class="slot s-a"><b>Après-midi</b>À préciser (bagages en consigne à la gare)</div><div class="slot s-e"><b>Soir</b>Vol retour à 21 h 30, arrivée à Oslo vers 23 h 10 ; dîner non compris</div></div></li>
     </ol>
+  </div>
+
+  <div class="block">
+    <h3>Encore à l’étude</h3>
+    <div class="card act"><svg viewBox="0 0 44 44"><rect x="17" y="4" width="10" height="16" rx="3" fill="#1B1B1F"/><rect x="19" y="20" width="6" height="4" fill="#9FB4D1"/><path d="M8 34c6-8 10 4 16-4s10 2 14-4" stroke="#D40000" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 40c8-5 14 2 22-3" stroke="#FFCC00" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><h3>Un atelier graffiti</h3><p>Un atelier de street art encadré par un artiste, en même temps que la découverte de l’East Side Gallery. Nous étudions sa faisabilité et son coût.</p></div></div>
   </div>
 
   <div class="block">
@@ -415,7 +434,7 @@ footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
 
   <div class="block grid g2">
     <div class="card"><h3>Hébergement en familles d’accueil</h3><p>Les élèves sont accueillis dans des familles berlinoises, en pension complète. Les familles habitent à l’écart du centre : chaque matin et chaque soir, les élèves font seuls le trajet entre leur famille et le point de rendez-vous du groupe. Les enseignants logent dans une pension.</p></div>
-    <div class="card"><h3>Bon à savoir</h3><ul class="checklist"><li>Séjour de 4 jours et 3 nuits en octobre 2027, dates exactes à confirmer.</li><li>Rendez-vous à l’aéroport d’Oslo à 5 h 30 le premier jour ; retour à Oslo vers 23 h 10 le dernier jour.</li><li>Le déjeuner du premier jour et le dîner du dernier jour ne sont pas compris.</li><li>Le pass pour les transports en commun de Berlin est inclus.</li><li>La montée à la coupole du Reichstag dépend des autorités allemandes et peut être annulée au dernier moment.</li><li>Les lieux de mémoire sont préparés en classe avant le départ.</li></ul></div>
+    <div class="card"><h3>Bon à savoir</h3><ul class="checklist"><li>Séjour de 5 jours et 4 nuits, du lundi 27 septembre au vendredi 1er octobre 2027.</li><li>Rendez-vous à l’aéroport d’Oslo à 5 h 30 le premier jour ; retour à Oslo vers 23 h 10 le dernier jour.</li><li>Le déjeuner du premier jour et le dîner du dernier jour ne sont pas compris.</li><li>Le pass pour les transports en commun de Berlin est inclus ; le dernier jour, les bagages sont laissés en consigne (quelques euros, à la charge des participants).</li><li>La montée à la coupole du Reichstag dépend des autorités allemandes et peut être annulée au dernier moment.</li><li>Les lieux de mémoire sont préparés en classe avant le départ.</li></ul></div>
   </div>
   <div class="next"><a href="#modalites">Les modalités du voyage →</a></div>
 </section>
@@ -428,7 +447,7 @@ footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
     <p class="lead">Les informations ci-dessous seront précisées dès réception des devis des prestataires.</p>
   </div>
   <dl class="facts">
-    <div class="fact"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="23" rx="4" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M4 14h26" stroke="#1F3A5F" stroke-width="2"/><path d="M11 4v6M23 4v6" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round"/></svg><div><dt>Dates</dt><dd>Cordoue : 27 sept. – 1er oct. ou 28 sept. – 2 oct. 2027, selon les vols. Berlin : 4 jours en octobre 2027, dates à confirmer</dd></div></div>
+    <div class="fact"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="23" rx="4" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M4 14h26" stroke="#1F3A5F" stroke-width="2"/><path d="M11 4v6M23 4v6" stroke="#C60B1E" stroke-width="2.5" stroke-linecap="round"/></svg><div><dt>Dates</dt><dd>Cordoue : 27 sept. – 1er oct. ou 28 sept. – 2 oct. 2027, selon les vols. Berlin : du 27 septembre au 1er octobre 2027</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><path d="M3 20l28-9-4 6-21 7z" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><path d="M12 17l3-8 4-1-1 7" stroke="#C60B1E" stroke-width="2" fill="none"/></svg><div><dt>Transport</dt><dd>Cordoue : vol direct Norwegian Oslo-Gardermoen – Málaga, puis car privé jusqu’à Cordoue (environ 2 h). Ce car assure aussi la journée à Grenade et le retour à l’aéroport. Berlin : vol direct Norwegian Oslo-Gardermoen – Berlin-Brandebourg, puis transports en commun (pass inclus)</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><path d="M5 30V14l12-9 12 9v16z" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="20" width="8" height="10" fill="#FFF3BF" stroke="#C60B1E" stroke-width="2"/></svg><div><dt>Hébergement</dt><dd>En familles d’accueil, en pension complète, à Cordoue comme à Berlin</dd></div></div>
     <div class="fact"><svg viewBox="0 0 34 34"><circle cx="17" cy="10" r="6" fill="#E9EFF7" stroke="#1F3A5F" stroke-width="2"/><path d="M5 31c1-7 6-11 12-11s11 4 12 11" stroke="#1F3A5F" stroke-width="2" fill="none"/><path d="M13 24l4 4 4-4" stroke="#C60B1E" stroke-width="2" fill="none"/></svg><div><dt>Encadrement</dt><dd>Iohanka, Simon, Adèle, Nicolas, Gilles, Louisa, etc. : une équipe de professeurs motivés :-)</dd></div></div>
@@ -589,6 +608,32 @@ footer .tri span { width: 26px; height: 5px; border-radius: 3px; }
       <svg class="art" id="art-de-qr" viewBox="0 0 560 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
     </div>
   </div>
+  <div class="pin">
+    <h3>Garder le projet sur son téléphone</h3>
+    <p>Ajoutez le site à l’écran d’accueil de votre téléphone : il s’ouvrira d’un simple toucher, comme une application.</p>
+    <div class="pin-btns">
+      <button type="button" id="pin-ios-btn" aria-expanded="false" aria-controls="pin-ios"><svg viewBox="0 0 18 26" aria-hidden="true"><rect x="1" y="1" width="16" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="21" r="1.5" fill="currentColor"/></svg><span>iPhone</span></button>
+      <button type="button" id="pin-android-btn" aria-expanded="false" aria-controls="pin-android"><svg viewBox="0 0 18 26" aria-hidden="true"><rect x="1" y="1" width="16" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="21" r="1.5" fill="currentColor"/></svg><span>Android</span></button>
+    </div>
+    <div class="card pin-panel" id="pin-ios" hidden>
+      <ol>
+        <li>Ouvrez le site dans Safari, en scannant le code QR ou avec le lien reçu.</li>
+        <li>Touchez le bouton Partager, un carré avec une flèche vers le haut, en bas de l’écran.</li>
+        <li>Faites défiler et choisissez « Sur l’écran d’accueil ».</li>
+        <li>Touchez « Ajouter » en haut à droite.</li>
+      </ol>
+      <p class="tip">L’icône du projet apparaît alors avec vos applications.</p>
+    </div>
+    <div class="card pin-panel" id="pin-android" hidden>
+      <ol>
+        <li>Ouvrez le site dans Chrome, en scannant le code QR ou avec le lien reçu.</li>
+        <li>Touchez le menu, les trois points en haut à droite.</li>
+        <li>Choisissez « Ajouter à l’écran d’accueil » (ou « Installer l’application »).</li>
+        <li>Confirmez avec « Ajouter ».</li>
+      </ol>
+      <p class="tip">L’icône du projet apparaît alors avec vos applications.</p>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -747,6 +792,14 @@ document.querySelectorAll('input[name=reponse]').forEach(r => r.addEventListener
   document.getElementById('motif-wrap').hidden = !document.getElementById('r3').checked;
 }));
 
+
+/* ===== Pin to home screen ===== */
+[['pin-ios-btn','pin-ios'],['pin-android-btn','pin-android']].forEach(([b,p],i,all)=>{
+  document.getElementById(b).addEventListener('click',()=>{
+    all.forEach(([b2,p2])=>{ const open = b2===b && document.getElementById(p2).hidden; document.getElementById(p2).hidden=!open; document.getElementById(b2).setAttribute('aria-expanded', open); });
+  });
+});
+
 /* ===== Illustrations ===== */
 const NS = 'http://www.w3.org/2000/svg';
 function arches(svg, w, h, n, opts = {}) {
@@ -796,6 +849,30 @@ berlin(document.getElementById('art-de-qr'), 560, 170, .85);
 berlin(document.getElementById('art-de-city'), 1000, 190, 1);
 /* ===== English version ===== */
 const EN = {
+
+  "Garder le projet sur son téléphone": "Keep the project on your phone",
+  "Ajoutez le site à l’écran d’accueil de votre téléphone : il s’ouvrira d’un simple toucher, comme une application.": "Add the site to your phone’s home screen: it will open with a single tap, like an app.",
+  "Ouvrez le site dans Safari, en scannant le code QR ou avec le lien reçu.": "Open the site in Safari, by scanning the QR code or with the link you received.",
+  "Touchez le bouton Partager, un carré avec une flèche vers le haut, en bas de l’écran.": "Tap the Share button, a square with an upward arrow, at the bottom of the screen.",
+  "Faites défiler et choisissez « Sur l’écran d’accueil ».": "Scroll down and choose “Add to Home Screen”.",
+  "Touchez « Ajouter » en haut à droite.": "Tap “Add” in the top right corner.",
+  "L’icône du projet apparaît alors avec vos applications.": "The project icon then appears with your apps.",
+  "Ouvrez le site dans Chrome, en scannant le code QR ou avec le lien reçu.": "Open the site in Chrome, by scanning the QR code or with the link you received.",
+  "Touchez le menu, les trois points en haut à droite.": "Tap the menu, the three dots in the top right corner.",
+  "Choisissez « Ajouter à l’écran d’accueil » (ou « Installer l’application »).": "Choose “Add to Home screen” (or “Install app”).",
+  "Confirmez avec « Ajouter ».": "Confirm with “Add”.",
+
+  "Deutsches Spy Museum, visite guidée ; Potsdamer Platz ; Neue Nationalgalerie": "German Spy Museum, guided tour; Potsdamer Platz; Neue Nationalgalerie",
+  "Karl-Marx-Allee ; DDR Museum ; East Side Gallery": "Karl-Marx-Allee; DDR Museum; East Side Gallery",
+  "Visite de Berlin à vélo « Les oasis de Berlin »": "Bike tour of Berlin, “Berlin’s oases”",
+  "À préciser (bagages en consigne à la gare)": "To be confirmed (luggage left in station lockers)",
+  "Vol retour à 21 h 30, arrivée à Oslo vers 23 h 10 ; dîner non compris": "Return flight at 9:30 pm, arrival in Oslo around 11:10 pm; dinner not included",
+  "Un atelier graffiti": "A graffiti workshop",
+  "Un atelier de street art encadré par un artiste, en même temps que la découverte de l’East Side Gallery. Nous étudions sa faisabilité et son coût.": "A street art workshop led by an artist, alongside the visit to the East Side Gallery. We are looking into whether it is feasible and what it would cost.",
+  "Séjour de 5 jours et 4 nuits, du lundi 27 septembre au vendredi 1er octobre 2027.": "A 5-day, 4-night stay, from Monday 27 September to Friday 1 October 2027.",
+  "Le pass pour les transports en commun de Berlin est inclus ; le dernier jour, les bagages sont laissés en consigne (quelques euros, à la charge des participants).": "The Berlin public transport pass is included; on the last day, luggage is left in lockers (a few euros, paid by participants).",
+  "Cordoue : 27 sept. – 1er oct. ou 28 sept. – 2 oct. 2027, selon les vols. Berlin : du 27 septembre au 1er octobre 2027": "Córdoba: 27 Sept. – 1 Oct. or 28 Sept. – 2 Oct. 2027, depending on flights. Berlin: 27 September – 1 October 2027",
+  "5 jours / 4 nuits": "5 days / 4 nights",
 
   "Vol direct Oslo – Berlin (départ 7 h 30, arrivée 9 h 05), puis transports en commun ; déjeuner à prévoir": "Direct flight Oslo – Berlin (departs 7:30 am, arrives 9:05 am), then public transport; lunch to be arranged",
   "Topographie de la Terreur, visite guidée en français ; montée à la coupole du Reichstag": "Topography of Terror, guided tour in French; visit to the Reichstag dome",
